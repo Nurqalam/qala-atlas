@@ -11,18 +11,18 @@
 **Вариант А — файл `qala-atlas-demo.bundle`** (пришлют в мессенджере, GitHub не нужен):
 
 ```bat
-git fetch C:\путь\к\qala-atlas-demo.bundle akimat-demo-prep:akimat-demo-prep
-git checkout akimat-demo-prep
+git fetch C:\путь\к\qala-atlas-demo.bundle akimat-demo-prep
+git checkout -B akimat-demo-prep FETCH_HEAD
 ```
 
 **Вариант Б — через GitHub** (если тебя добавили в репозиторий):
 
 ```bat
-git fetch https://github.com/Nurqalam/qala-atlas.git akimat-demo-prep:akimat-demo-prep
-git checkout akimat-demo-prep
+git fetch https://github.com/Nurqalam/qala-atlas.git akimat-demo-prep
+git checkout -B akimat-demo-prep FETCH_HEAD
 ```
 
-Вернуться к своей версии: `git checkout -`. Зависимости не менялись, `npm ci` не нужен.
+Те же две команды подходят и для повторного обновления, когда ветка уже открыта. Вернуться к своей версии: `git checkout -`. Зависимости не менялись, `npm ci` не нужен.
 
 Если удобнее, отдай эту памятку своему Codex, он выполнит шаги сам.
 
