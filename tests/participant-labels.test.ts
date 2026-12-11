@@ -40,6 +40,24 @@ test('hidden participants stay hidden and unchanged state is returned as is', ()
   assert.equal(original.works[0].responsibility!.executorLabel, 'ksk@synthetic.invalid', 'The stored record is not mutated');
 });
 
+test('a request names its assignee by organization in the card and in the assignment history', () => {
+  const request = { id: 'request-1', assigneeId: 'member-ksk', assigneeLabel: 'ksk@synthetic.invalid', history: [
+    { id: 'h-1', kind: 'submitted', text: 'Следы влаги у соединения.' },
+    { id: 'h-2', kind: 'assigned', text: 'Назначен исполнитель', assigneeId: 'member-lift', assigneeLabel: 'lift@synthetic.invalid' },
+    { id: 'h-3', kind: 'assigned', text: 'Назначен исполнитель', assigneeId: 'member-ksk', assigneeLabel: 'ksk@synthetic.invalid' },
+  ] };
+  const original = { works: [], requests: [request] } as unknown as WorkspaceState;
+  const result = labelAssignedOrganizations(original, organizations, new Map([['ORG-KSK', 'КСК «Каспий-Тест»']])).requests![0];
+  assert.equal(result.assigneeLabel, 'КСК «Каспий-Тест»');
+  assert.deepEqual(result.history.map(entry => entry.assigneeLabel), [undefined, 'lift@synthetic.invalid', 'КСК «Каспий-Тест»'],
+    'History is relabeled per entry; an organization this reader does not receive keeps the stored label');
+  assert.equal(result.assigneeId, 'member-ksk', 'Identifiers are untouched');
+  assert.equal(request.assigneeLabel, 'ksk@synthetic.invalid', 'The stored request is not mutated');
+  assert.equal(request.history[2].assigneeLabel, 'ksk@synthetic.invalid');
+  const owner = { works: [], requests: [{ ...request, assigneeId: 'owner', assigneeLabel: 'Владелец пространства', history: [] }] } as unknown as WorkspaceState;
+  assert.equal(labelAssignedOrganizations(owner, organizations, new Map([['ORG-KSK', 'КСК «Каспий-Тест»']])), owner, 'The owner keeps its label');
+});
+
 test('participant organizations are read for one workspace without emails or principals', async () => {
   const seen: { sql: string; values: unknown[] } = { sql: '', values: [] };
   const db = { prepare(sql: string) { seen.sql = sql; return { bind(...values: unknown[]) { seen.values = values; return this; },
