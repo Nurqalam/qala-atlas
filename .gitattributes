@@ -1,0 +1,19 @@
+# Keep source checkouts byte-stable across Linux and Windows.
+* text=auto eol=lf
+
+# Vendored PDF.js resources must remain the exact bytes of the pinned package.
+public/pdfjs/** -text
+
+# Binary assets never receive line-ending conversion.
+*.pdf -text
+*.glb -text
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.webp -text
+*.gif -text
+*.ico -text
+*.woff -text
+*.woff2 -text
+*.ttf -text
+*.wasm -text

@@ -1,0 +1,487 @@
+{
+  "version": "0.28.0",
+  "classification": "УЧЕБНЫЙ ДОКУМЕНТ. НЕ ДЛЯ РЕАЛЬНЫХ ОПЕРАЦИЙ",
+  "originals": [
+    {
+      "key": "D-H1-PASSPORT",
+      "entityId": "CS28-H1",
+      "title": "Паспорт дома Т-1",
+      "caseIds": [
+        "CS28-H1-C01",
+        "CS28-H1-C02"
+      ],
+      "filename": "D-H1-PASSPORT.pdf",
+      "mime": "application/pdf",
+      "bytes": 52922,
+      "sha256": "b682b2728976a257e2e81cf3b7523b6c6c027463b3a01310ed01d86a102c59ae"
+    },
+    {
+      "key": "D-H1-LIFT-PASSPORT",
+      "entityId": "LIFT-H1-01",
+      "title": "Паспорт лифта Т-1 № 1",
+      "caseIds": [
+        "CS28-H1-C01"
+      ],
+      "filename": "D-H1-LIFT-PASSPORT.pdf",
+      "mime": "application/pdf",
+      "bytes": 52790,
+      "sha256": "f782806bc67b9a3ef7ea175fe74cec0c0ab0b8cf85fb56abcccad739373555af"
+    },
+    {
+      "key": "D-H1-LIFT-CONTRACT",
+      "entityId": "LIFT-H1-01",
+      "title": "Договор обслуживания двери лифта",
+      "caseIds": [
+        "CS28-H1-C01"
+      ],
+      "filename": "D-H1-LIFT-CONTRACT.pdf",
+      "mime": "application/pdf",
+      "bytes": 52441,
+      "sha256": "b081c0d351a86d9360135f5f19c18d215aba26f2b682fba2f042cda6ed220a54"
+    },
+    {
+      "key": "D-H1-LIFT-ACT-v1",
+      "entityId": "LIFT-H1-01",
+      "title": "Отчёт о регулировке двери, редакция 1",
+      "caseIds": [
+        "CS28-H1-C01"
+      ],
+      "filename": "D-H1-LIFT-ACT-v1.pdf",
+      "mime": "application/pdf",
+      "bytes": 52280,
+      "sha256": "98b0dcddc8cc6fa294eb02513ecd38e260e9f618ac940bd345d9170006378138"
+    },
+    {
+      "key": "D-H1-LIFT-ACT-v2",
+      "entityId": "LIFT-H1-01",
+      "title": "Отчёт о регулировке двери, редакция 2",
+      "caseIds": [
+        "CS28-H1-C01"
+      ],
+      "filename": "D-H1-LIFT-ACT-v2.pdf",
+      "mime": "application/pdf",
+      "bytes": 52643,
+      "sha256": "8b22bbc03544eaab8d515e2c11535c4cafd1fab7c8c79d4302d6310fab5db74c"
+    },
+    {
+      "key": "D-H1-ROOF-INSPECTION",
+      "entityId": "CS28-H1",
+      "title": "Осмотр кровли и фасадного шва Т-1",
+      "caseIds": [
+        "CS28-H1-C02"
+      ],
+      "filename": "D-H1-ROOF-INSPECTION.pdf",
+      "mime": "application/pdf",
+      "bytes": 52429,
+      "sha256": "9d625fa46d8d20e068cc4af7d92f8f6494aed465c385eac44955b2bf370e3ebf"
+    },
+    {
+      "key": "D-H1-ROOF-ESTIMATE",
+      "entityId": "CS28-H1",
+      "title": "Смета локальной герметизации Т-1",
+      "caseIds": [
+        "CS28-H1-C02"
+      ],
+      "filename": "D-H1-ROOF-ESTIMATE.pdf",
+      "mime": "application/pdf",
+      "bytes": 52539,
+      "sha256": "9ddf553385d7c2d26a3da88d4507994f4cd304b601794f017d3b753ddf7b38ba"
+    },
+    {
+      "key": "D-H1-ROOF-PROGRESS",
+      "entityId": "CS28-H1",
+      "title": "Промежуточный отчёт кровли Т-1",
+      "caseIds": [
+        "CS28-H1-C02"
+      ],
+      "filename": "D-H1-ROOF-PROGRESS.pdf",
+      "mime": "application/pdf",
+      "bytes": 52171,
+      "sha256": "f4253f42118ce97ba02292d60de936464840bef9906252c6dee078406407ec2e"
+    },
+    {
+      "key": "D-H2-WATER-BOUNDARY",
+      "entityId": "CS28-H2",
+      "title": "Граница водяного ввода Т-2",
+      "caseIds": [
+        "CS28-H2-C01"
+      ],
+      "filename": "D-H2-WATER-BOUNDARY.pdf",
+      "mime": "application/pdf",
+      "bytes": 52659,
+      "sha256": "4074ea76537b053a9a8a0f8a180c0ce41521f4927b13d4b45dff903dcecdb0e3"
+    },
+    {
+      "key": "D-H2-WATER-INSPECTION",
+      "entityId": "CS28-H2",
+      "title": "Осмотр утечки на вводе Т-2",
+      "caseIds": [
+        "CS28-H2-C01"
+      ],
+      "filename": "D-H2-WATER-INSPECTION.pdf",
+      "mime": "application/pdf",
+      "bytes": 52203,
+      "sha256": "0ea212b3822c5ddfbad2b179724ddd75de88ee9a188c1f41e4a40701e9a0bb4a"
+    },
+    {
+      "key": "D-H2-WATER-ACT",
+      "entityId": "CS28-H2",
+      "title": "Отчёт по вводу воды Т-2",
+      "caseIds": [
+        "CS28-H2-C01"
+      ],
+      "filename": "D-H2-WATER-ACT.pdf",
+      "mime": "application/pdf",
+      "bytes": 52557,
+      "sha256": "d24f1a0c7187762e5bcdf24f7c4abaac6309175e35738e00d99243e72d719f51"
+    },
+    {
+      "key": "D-H2-YARD-PROTOCOL",
+      "entityId": "CS28-H2",
+      "title": "Протокол учебного собрания Т-2",
+      "caseIds": [
+        "CS28-H2-C02"
+      ],
+      "filename": "D-H2-YARD-PROTOCOL.pdf",
+      "mime": "application/pdf",
+      "bytes": 52760,
+      "sha256": "c08235278c27dcc35f5c804bc1eee4e555a54472ac9bf0e8f1a99674919bccdc"
+    },
+    {
+      "key": "D-H2-YARD-SCHEDULE",
+      "entityId": "CS28-H2",
+      "title": "График освещения и доступного маршрута",
+      "caseIds": [
+        "CS28-H2-C02"
+      ],
+      "filename": "D-H2-YARD-SCHEDULE.pdf",
+      "mime": "application/pdf",
+      "bytes": 52780,
+      "sha256": "3d4cc1351455decb522a384a3f4a80e420405729f9e5fe09c87ae11bef816380"
+    },
+    {
+      "key": "D-H2-YARD-SERVICE",
+      "entityId": "CS28-H2",
+      "title": "Условия содержания двора Т-2",
+      "caseIds": [
+        "CS28-H2-C02"
+      ],
+      "filename": "D-H2-YARD-SERVICE.pdf",
+      "mime": "application/pdf",
+      "bytes": 52491,
+      "sha256": "e02ef6b7c8745786c71e2ec4d1b6171a3be4fbfb72d84d0912f962333e546ddf"
+    },
+    {
+      "key": "D-H3-LIFT-REGULATION",
+      "entityId": "LIFT-H3-01",
+      "title": "Регламент двух лифтов Т-3",
+      "caseIds": [
+        "CS28-H3-C01"
+      ],
+      "filename": "D-H3-LIFT-REGULATION.pdf",
+      "mime": "application/pdf",
+      "bytes": 52004,
+      "sha256": "a54e1b9e6f58e81273cd6280478729ef1e7029f64cb25dbbe6dc714d122f4fe9"
+    },
+    {
+      "key": "D-H3-LIFT-INSPECTION",
+      "entityId": "LIFT-H3-01",
+      "title": "Осмотр лифтов Т-3",
+      "caseIds": [
+        "CS28-H3-C01"
+      ],
+      "filename": "D-H3-LIFT-INSPECTION.pdf",
+      "mime": "application/pdf",
+      "bytes": 52516,
+      "sha256": "294f2e481e2061f31d5b3f38f5e705fcbc2aec8015373e670ed344447e7fa660"
+    },
+    {
+      "key": "D-H3-LIFT-REPORT",
+      "entityId": "LIFT-H3-01",
+      "title": "Отчёт лифтов Т-3, на уточнении",
+      "caseIds": [
+        "CS28-H3-C01"
+      ],
+      "filename": "D-H3-LIFT-REPORT.pdf",
+      "mime": "application/pdf",
+      "bytes": 52572,
+      "sha256": "a9a567dd518c7bcf5338b6bb5977191d69b14ee614c54faf70c006ee346c4e7d"
+    },
+    {
+      "key": "D-H3-HEAT-TERMS",
+      "entityId": "CS28-H3",
+      "title": "Условия учебного учёта тепла",
+      "caseIds": [
+        "CS28-H3-C02"
+      ],
+      "filename": "D-H3-HEAT-TERMS.pdf",
+      "mime": "application/pdf",
+      "bytes": 52685,
+      "sha256": "f321cb57d9d40ac0de5f27a6d6eedbc970a4bbf0b722896499cab09d4b88f429"
+    },
+    {
+      "key": "D-H3-METER-VERIFICATION",
+      "entityId": "METER-H3-HEAT",
+      "title": "Учебные сведения прибора тепла",
+      "caseIds": [
+        "CS28-H3-C02"
+      ],
+      "filename": "D-H3-METER-VERIFICATION.pdf",
+      "mime": "application/pdf",
+      "bytes": 52881,
+      "sha256": "bb59cdf0a34e04228cd2bd10136ba26226452a19e22359940b6b9f0c869de09c"
+    },
+    {
+      "key": "D-H3-FINANCIAL-REPORT",
+      "entityId": "CS28-H3",
+      "title": "Учебный финансовый отчёт Т-3",
+      "caseIds": [
+        "CS28-H3-C02"
+      ],
+      "filename": "D-H3-FINANCIAL-REPORT.pdf",
+      "mime": "application/pdf",
+      "bytes": 52434,
+      "sha256": "91a6b901c800d7764bf0253f0314961fa129aeafb40913ad209b80e07f6f3cd1"
+    },
+    {
+      "key": "D-H4-LAND-v1",
+      "entityId": "CS28-H4",
+      "title": "Сведения участка Т-4, редакция 1",
+      "caseIds": [
+        "CS28-H4-C01"
+      ],
+      "filename": "D-H4-LAND-v1.pdf",
+      "mime": "application/pdf",
+      "bytes": 52144,
+      "sha256": "1e664a3efb0082636dc573fc691273773440e0b4d854d390001b15dd9fb9647e"
+    },
+    {
+      "key": "D-H4-LAND-v2",
+      "entityId": "CS28-H4",
+      "title": "Сведения участка Т-4, редакция 2",
+      "caseIds": [
+        "CS28-H4-C01"
+      ],
+      "filename": "D-H4-LAND-v2.pdf",
+      "mime": "application/pdf",
+      "bytes": 52549,
+      "sha256": "2c81b52470cbe796df0824588bbf8040c2e5425da513ee952f79841171c00543"
+    },
+    {
+      "key": "D-H4-AUTHORITY",
+      "entityId": "CS28-H4",
+      "title": "Учебное основание представителя Т-4",
+      "caseIds": [
+        "CS28-H4-C01"
+      ],
+      "filename": "D-H4-AUTHORITY.pdf",
+      "mime": "application/pdf",
+      "bytes": 52553,
+      "sha256": "ceeb075bddd6738ff6fcd062b9066fd315b4d45acd61c8b29b6c981925a7d7fa"
+    },
+    {
+      "key": "D-H4-TECH-REVIEW",
+      "entityId": "CS28-H4",
+      "title": "Проверка технических сведений Т-4",
+      "caseIds": [
+        "CS28-H4-C01"
+      ],
+      "filename": "D-H4-TECH-REVIEW.pdf",
+      "mime": "application/pdf",
+      "bytes": 52401,
+      "sha256": "c59cd8f6e7bdf8f0469542fb943ca0ff731fef54caeb3efaa8bb2baf26f32b11"
+    },
+    {
+      "key": "D-H4-SAFETY-CHECK",
+      "entityId": "CS28-H4",
+      "title": "Осмотр входа и эвакуации Т-4",
+      "caseIds": [
+        "CS28-H4-C02"
+      ],
+      "filename": "D-H4-SAFETY-CHECK.pdf",
+      "mime": "application/pdf",
+      "bytes": 52942,
+      "sha256": "38ed437b6b717e871a323dafd408a3f6aa197adbad0cb34156a6bb1611bed492"
+    },
+    {
+      "key": "D-H4-ACCESS-PLAN",
+      "entityId": "CS28-H4",
+      "title": "План доступного входа Т-4",
+      "caseIds": [
+        "CS28-H4-C02"
+      ],
+      "filename": "D-H4-ACCESS-PLAN.pdf",
+      "mime": "application/pdf",
+      "bytes": 52352,
+      "sha256": "8d3370e7c0e7a07f8a0879e34da027961d611e6ed4297c734f2795bf2ec83d35"
+    },
+    {
+      "key": "D-H4-SERVICE",
+      "entityId": "CS28-H4",
+      "title": "Условия осмотра входа Т-4",
+      "caseIds": [
+        "CS28-H4-C02"
+      ],
+      "filename": "D-H4-SERVICE.pdf",
+      "mime": "application/pdf",
+      "bytes": 52534,
+      "sha256": "92862ed66892646db0725b8f87cc142c0307950ff75d83dba3423009fe0ae342"
+    },
+    {
+      "key": "D-SHOP-LAND",
+      "entityId": "CS28-SHOP",
+      "title": "Участок отдельного магазина Т-М1",
+      "caseIds": [
+        "CS28-SHOP-C01"
+      ],
+      "filename": "D-SHOP-LAND.pdf",
+      "mime": "application/pdf",
+      "bytes": 52205,
+      "sha256": "3880f2c6a401e76c023c0e11e54b9784598ccb6e4989f634f98496a4cda897f6"
+    },
+    {
+      "key": "D-SHOP-WATER-CONTRACT",
+      "entityId": "CS28-SHOP",
+      "title": "Договор ввода воды магазина",
+      "caseIds": [
+        "CS28-SHOP-C01"
+      ],
+      "filename": "D-SHOP-WATER-CONTRACT.pdf",
+      "mime": "application/pdf",
+      "bytes": 51959,
+      "sha256": "fbca038920fe27dc4cd7fcee44933dcc25244f093fe4d83419e400d7bd02d43e"
+    },
+    {
+      "key": "D-SHOP-WATER-ACT",
+      "entityId": "CS28-SHOP",
+      "title": "Отчёт по вводу магазина",
+      "caseIds": [
+        "CS28-SHOP-C01"
+      ],
+      "filename": "D-SHOP-WATER-ACT.pdf",
+      "mime": "application/pdf",
+      "bytes": 52698,
+      "sha256": "7947121fa22f19cb0a9ef483adacccfbf33a844281329a9d15f6ce6cd7ec432c"
+    },
+    {
+      "key": "D-SHOP-SERVICE",
+      "entityId": "CS28-SHOP",
+      "title": "Услуги учебного магазина",
+      "caseIds": [
+        "CS28-SHOP-C02"
+      ],
+      "filename": "D-SHOP-SERVICE.pdf",
+      "mime": "application/pdf",
+      "bytes": 52317,
+      "sha256": "b3088be7600ce1716a3665765183add8baab4f3aed066ce9fde8f72a6cbeb305"
+    },
+    {
+      "key": "D-SHOP-OPERATING-INFO",
+      "entityId": "CS28-SHOP",
+      "title": "Сведения о работе магазина",
+      "caseIds": [
+        "CS28-SHOP-C02"
+      ],
+      "filename": "D-SHOP-OPERATING-INFO.pdf",
+      "mime": "application/pdf",
+      "bytes": 52483,
+      "sha256": "023acdbb8a760f57856b6f8c7a05cbf4d1a77d34bc05504f89d50dc04449546f"
+    },
+    {
+      "key": "D-OFFICE-LAND",
+      "entityId": "CS28-OFFICE",
+      "title": "Участок офисного здания Т-Ю1",
+      "caseIds": [
+        "CS28-OFFICE-C01"
+      ],
+      "filename": "D-OFFICE-LAND.pdf",
+      "mime": "application/pdf",
+      "bytes": 53230,
+      "sha256": "dfb52cd1eab44fd405be0dc910def4e2225e769e4b1ed90f189e880460948bd2"
+    },
+    {
+      "key": "D-OFFICE-LEASE-v1",
+      "entityId": "CS28-OFFICE",
+      "title": "Основание пользования офисом, редакция 1",
+      "caseIds": [
+        "CS28-OFFICE-C01"
+      ],
+      "filename": "D-OFFICE-LEASE-v1.pdf",
+      "mime": "application/pdf",
+      "bytes": 53516,
+      "sha256": "197ab81865d9ff904bf7eaca2762a32e7aeaca3c3eea10c1b9f0223cce6d3e39"
+    },
+    {
+      "key": "D-OFFICE-LEASE-v2",
+      "entityId": "CS28-OFFICE",
+      "title": "Основание пользования офисом, редакция 2",
+      "caseIds": [
+        "CS28-OFFICE-C01"
+      ],
+      "filename": "D-OFFICE-LEASE-v2.pdf",
+      "mime": "application/pdf",
+      "bytes": 52977,
+      "sha256": "2d044adc5c62d8b73eb95616a4d6d4b17a67f37847fda1113c3982d459fa7160"
+    },
+    {
+      "key": "D-OFFICE-AUTHORITY",
+      "entityId": "CS28-OFFICE",
+      "title": "Основание представителя офиса",
+      "caseIds": [
+        "CS28-OFFICE-C01"
+      ],
+      "filename": "D-OFFICE-AUTHORITY.pdf",
+      "mime": "application/pdf",
+      "bytes": 52794,
+      "sha256": "83bc353a3678acc2ff90151991b9c32c1a709f628d94623a0d54d1882af15198"
+    },
+    {
+      "key": "D-OFFICE-HVAC-PASSPORT",
+      "entityId": "HVAC-OFFICE-01",
+      "title": "Паспорт вентиляции офиса",
+      "caseIds": [
+        "CS28-OFFICE-C02"
+      ],
+      "filename": "D-OFFICE-HVAC-PASSPORT.pdf",
+      "mime": "application/pdf",
+      "bytes": 52378,
+      "sha256": "5d93a341f3d6d15c672dd303cba02c2c31d06f5a0e3aab20631739ff23fd0f16"
+    },
+    {
+      "key": "D-OFFICE-HVAC-CONTRACT",
+      "entityId": "CS28-OFFICE",
+      "title": "Договор обслуживания вентиляции офиса",
+      "caseIds": [
+        "CS28-OFFICE-C02"
+      ],
+      "filename": "D-OFFICE-HVAC-CONTRACT.pdf",
+      "mime": "application/pdf",
+      "bytes": 52448,
+      "sha256": "824186a318dbfd683903be8f3eb0dc5617aeb644b662e16173aec9691289d3f7"
+    },
+    {
+      "key": "D-OFFICE-HVAC-REPORT",
+      "entityId": "CS28-OFFICE",
+      "title": "Промежуточный отчёт вентиляции офиса",
+      "caseIds": [
+        "CS28-OFFICE-C02"
+      ],
+      "filename": "D-OFFICE-HVAC-REPORT.pdf",
+      "mime": "application/pdf",
+      "bytes": 52452,
+      "sha256": "c2728a004e61d4f35da227826acd45b5959373eba5e287be73423d922b6e22a4"
+    },
+    {
+      "key": "D-OFFICE-EQUIPMENT",
+      "entityId": "CS28-OFFICE",
+      "title": "Учебный импорт оборудования офиса",
+      "caseIds": [
+        "CS28-OFFICE-C02"
+      ],
+      "filename": "D-OFFICE-EQUIPMENT.csv",
+      "mime": "text/csv",
+      "bytes": 370,
+      "sha256": "17380be8f76af56ef81a6c587e5bfb30013446fa05f2a389aa731b91cecc86b4"
+    }
+  ]
+}

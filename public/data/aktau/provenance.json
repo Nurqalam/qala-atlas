@@ -1,0 +1,220 @@
+{
+  "datasetId": "aktau-overture-2026-11-18-osm-boundary-v1",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "© OpenStreetMap contributors; Overture Maps Foundation; Microsoft ML Building Footprints; TomTom",
+  "release": "2026-11-18.0",
+  "rawInputs": [
+    {
+      "filename": "nominatim-aktau.json",
+      "bytes": 14576,
+      "sha256": "de229b7734b94672779ad770f4462593b0c5cdf9f064907454db5efdc0499572"
+    },
+    {
+      "filename": "aktau-overpass-raw.json",
+      "bytes": 37213843,
+      "sha256": "7558c0a4d2b5e2da7f8f6b6ccf36de3cd5724cbaf3352f8542335ed2dfce6083"
+    },
+    {
+      "filename": "aktau-overture-buildings-raw.json",
+      "bytes": 38785057,
+      "sha256": "a7bd4ffed2a0208f2261d5d7918390f46d0e52ff806ec930385fd111cfb1e962"
+    },
+    {
+      "filename": "aktau-overture-building_part-raw.json",
+      "bytes": 23272,
+      "sha256": "c36c0131d3175592b6ff2400c00497b2304ed09231212a31bfbb588b99f9dc01"
+    },
+    {
+      "filename": "aktau-overture-segment-raw.json",
+      "bytes": 6967925,
+      "sha256": "f98871e4b3e33bf632a832b2c0c417f3d48441d1201b9109491208893c10445d"
+    },
+    {
+      "filename": "aktau-overture-water-raw.json",
+      "bytes": 121609,
+      "sha256": "09b225787891b0d0aace81f2ca210e749295d8e1b1345ee4fc172c12ed8a795b"
+    },
+    {
+      "filename": "aktau-overture-land_use-raw.json",
+      "bytes": 479723,
+      "sha256": "ebd6d4892bd190399167eb0e795c45674c7e6fad6c98fb1875a983e5a1712dca"
+    }
+  ],
+  "queries": {
+    "aktau-overture-building_part-query.sql": "SELECT id,height,min_height,num_floors,min_floor,is_underground,names,sources,building_id,version, ST_AsGeoJSON(geometry) AS geometry FROM read_parquet('s3://overturemaps-us-west-2/release/2026-11-18.0/theme=buildings/type=building_part/*', hive_partitioning=1) WHERE bbox.xmin<=51.4261645 AND bbox.xmax>=51.0333475 AND bbox.ymin<=43.8869578 AND bbox.ymax>=43.3560099",
+    "aktau-overture-land_use-query.sql": "SELECT id,names,subtype,class,sources,source_tags,version, ST_AsGeoJSON(ST_Intersection(geometry, ST_MakeEnvelope(51.0333475,43.3560099,51.4261645,43.8869578))) AS geometry FROM read_parquet('s3://overturemaps-us-west-2/release/2026-11-18.0/theme=base/type=land_use/*', hive_partitioning=1) WHERE bbox.xmin<=51.4261645 AND bbox.xmax>=51.0333475 AND bbox.ymin<=43.8869578 AND bbox.ymax>=43.3560099",
+    "aktau-overture-query.sql": "SELECT id, ST_AsGeoJSON(geometry) AS geometry, height,min_height,num_floors,subtype,class,names,sources,has_parts,version FROM read_parquet('s3://overturemaps-us-west-2/release/2026-11-18.0/theme=buildings/type=building/*', hive_partitioning=1) WHERE bbox.xmin<=51.4261645 AND bbox.xmax>=51.0333475 AND bbox.ymin<=43.8869578 AND bbox.ymax>=43.3560099",
+    "aktau-overture-segment-query.sql": "SELECT id,names,subtype,class,sources,version, ST_AsGeoJSON(geometry) AS geometry FROM read_parquet('s3://overturemaps-us-west-2/release/2026-11-18.0/theme=transportation/type=segment/*', hive_partitioning=1) WHERE bbox.xmin<=51.4261645 AND bbox.xmax>=51.0333475 AND bbox.ymin<=43.8869578 AND bbox.ymax>=43.3560099 AND subtype='road'",
+    "aktau-overture-water-query.sql": "SELECT id,names,subtype,class,sources,source_tags,version, ST_AsGeoJSON(ST_Intersection(geometry, ST_MakeEnvelope(51.0333475,43.3560099,51.4261645,43.8869578))) AS geometry FROM read_parquet('s3://overturemaps-us-west-2/release/2026-11-18.0/theme=base/type=water/*', hive_partitioning=1) WHERE bbox.xmin<=51.4261645 AND bbox.xmax>=51.0333475 AND bbox.ymin<=43.8869578 AND bbox.ymax>=43.3560099"
+  },
+  "downloads": [
+    {
+      "url": "https://nominatim.openstreetmap.org/search?q=Aktau%2C%20Kazakhstan&format=jsonv2&polygon_geojson=1",
+      "retrievedAt": "2026-11-26T15:21:18.614882+00:00",
+      "licence": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors",
+      "copyrightUrl": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "endpoint": "https://overpass.private.coffee/api/interpreter",
+      "retrievedAt": "2026-11-26T15:22:20.646181+00:00",
+      "query": "[out:json][timeout:90];(way[building](43.35,51.02,43.90,51.44);relation[building](43.35,51.02,43.90,51.44);way[highway](43.35,51.02,43.90,51.44);way[natural=coastline](43.35,51.02,43.90,51.44);way[natural=water](43.35,51.02,43.90,51.44);relation[natural=water](43.35,51.02,43.90,51.44);way[landuse~\"forest|grass|recreation_ground\"](43.35,51.02,43.90,51.44);way[leisure=park](43.35,51.02,43.90,51.44););out geom;",
+      "osmBase": {
+        "timestamp_osm_base": "2026-07-28T02:16:18Z",
+        "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+      },
+      "bytes": 37213843
+    },
+    {
+      "url": "s3://overturemaps-us-west-2/release/2026-11-18.0/theme=buildings/type=building_part/*",
+      "release": "2026-11-18.0",
+      "fetchedAt": "2026-11-26T15:31:36.006537+00:00",
+      "query": "SELECT id,height,min_height,num_floors,min_floor,is_underground,names,sources,building_id,version, ST_AsGeoJSON(geometry) AS geometry FROM read_parquet('s3://overturemaps-us-west-2/release/2026-11-18.0/theme=buildings/type=building_part/*', hive_partitioning=1) WHERE bbox.xmin<=51.4261645 AND bbox.xmax>=51.0333475 AND bbox.ymin<=43.8869578 AND bbox.ymax>=43.3560099",
+      "rows": [
+        [
+          29
+        ]
+      ],
+      "seconds": 12.9
+    },
+    {
+      "url": "s3://overturemaps-us-west-2/release/2026-11-18.0/theme=base/type=land_use/*",
+      "release": "2026-11-18.0",
+      "fetchedAt": "2026-11-26T15:31:52.227388+00:00",
+      "query": "SELECT id,names,subtype,class,sources,source_tags,version, ST_AsGeoJSON(ST_Intersection(geometry, ST_MakeEnvelope(51.0333475,43.3560099,51.4261645,43.8869578))) AS geometry FROM read_parquet('s3://overturemaps-us-west-2/release/2026-11-18.0/theme=base/type=land_use/*', hive_partitioning=1) WHERE bbox.xmin<=51.4261645 AND bbox.xmax>=51.0333475 AND bbox.ymin<=43.8869578 AND bbox.ymax>=43.3560099",
+      "rows": [
+        [
+          619
+        ]
+      ],
+      "seconds": 1.7
+    },
+    {
+      "url": "s3://overturemaps-us-west-2/release/2026-11-18.0/theme=buildings/type=building/*",
+      "release": "2026-11-18.0",
+      "fetchedAt": "2026-11-26T15:28:11.456062+00:00",
+      "query": "SELECT id, ST_AsGeoJSON(geometry) AS geometry, height,min_height,num_floors,subtype,class,names,sources,has_parts,version FROM read_parquet('s3://overturemaps-us-west-2/release/2026-11-18.0/theme=buildings/type=building/*', hive_partitioning=1) WHERE bbox.xmin<=51.4261645 AND bbox.xmax>=51.0333475 AND bbox.ymin<=43.8869578 AND bbox.ymax>=43.3560099",
+      "rows": [
+        [
+          65341
+        ]
+      ],
+      "seconds": 21.4,
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    {
+      "url": "s3://overturemaps-us-west-2/release/2026-11-18.0/theme=transportation/type=segment/*",
+      "release": "2026-11-18.0",
+      "fetchedAt": "2026-11-26T15:31:47.819523+00:00",
+      "query": "SELECT id,names,subtype,class,sources,version, ST_AsGeoJSON(geometry) AS geometry FROM read_parquet('s3://overturemaps-us-west-2/release/2026-11-18.0/theme=transportation/type=segment/*', hive_partitioning=1) WHERE bbox.xmin<=51.4261645 AND bbox.xmax>=51.0333475 AND bbox.ymin<=43.8869578 AND bbox.ymax>=43.3560099 AND subtype='road'",
+      "rows": [
+        [
+          12886
+        ]
+      ],
+      "seconds": 11.8
+    },
+    {
+      "url": "s3://overturemaps-us-west-2/release/2026-11-18.0/theme=base/type=water/*",
+      "release": "2026-11-18.0",
+      "fetchedAt": "2026-11-26T15:31:50.538718+00:00",
+      "query": "SELECT id,names,subtype,class,sources,source_tags,version, ST_AsGeoJSON(ST_Intersection(geometry, ST_MakeEnvelope(51.0333475,43.3560099,51.4261645,43.8869578))) AS geometry FROM read_parquet('s3://overturemaps-us-west-2/release/2026-11-18.0/theme=base/type=water/*', hive_partitioning=1) WHERE bbox.xmin<=51.4261645 AND bbox.xmax>=51.0333475 AND bbox.ymin<=43.8869578 AND bbox.ymax>=43.3560099",
+      "rows": [
+        [
+          54
+        ]
+      ],
+      "seconds": 2.7
+    }
+  ],
+  "providersWithinBoundary": {
+    "Microsoft ML Buildings": 9003,
+    "OpenStreetMap": 8526
+  },
+  "layerProviders": {
+    "roads": {
+      "features": 6795,
+      "featuresByProvider": {
+        "OpenStreetMap": 6731,
+        "TomTom": 64
+      },
+      "sourceVersions": [
+        {
+          "provider": "OpenStreetMap",
+          "version": "2026-11-07",
+          "sourceRecords": 7461
+        },
+        {
+          "provider": "TomTom",
+          "version": "2645",
+          "sourceRecords": 64
+        }
+      ]
+    },
+    "water": {
+      "features": 35,
+      "featuresByProvider": {
+        "OpenStreetMap": 35
+      },
+      "sourceVersions": [
+        {
+          "provider": "OpenStreetMap",
+          "version": "2026-11-01T00:00:00.000Z",
+          "sourceRecords": 35
+        }
+      ]
+    },
+    "landUse": {
+      "features": 524,
+      "featuresByProvider": {
+        "OpenStreetMap": 524
+      },
+      "sourceVersions": [
+        {
+          "provider": "OpenStreetMap",
+          "version": "2026-11-01T00:00:00.000Z",
+          "sourceRecords": 524
+        }
+      ]
+    }
+  },
+  "buildingSourceVersions": [
+    {
+      "provider": "Microsoft ML Buildings",
+      "version": "2026-08-11",
+      "count": 9003
+    },
+    {
+      "provider": "OpenStreetMap",
+      "version": "2026-11-01T00:00:00.000Z",
+      "count": 8526
+    }
+  ],
+  "processing": {
+    "projection": "Local equirectangular, R=6378137 m, origin [51.17,43.65], x east, z south; geometry rounded to 0.1 m. Approximate display/area projection, not a cadastral measurement.",
+    "selection": "Polygon representative point covered by OSM administration 5515125; preserve full selected building footprint; clip roads/land use to administration, water to coverage rectangle.",
+    "parts": "15 parents with has_parts rendered as single LOD1 volumes; separate building_part extract preserved outside public assets, not counted as independent buildings.",
+    "height": "height: высота из источника; levels: этажность × 3 м; assumed: 9 м, для гаражей и сараев 3 м. Условную высоту можно отключить. Все объёмы без рельефа и текстур.",
+    "catalogShards": "FNV-1a 32-bit over UTF-8 ID, modulo 64, lower-case 2-digit hex filename."
+  },
+  "audit": {
+    "buildingsOutsideBoundary": 47812,
+    "buildingsWithAddressFromOsmSnapshot": 5005,
+    "buildingsWithName": 317,
+    "buildingsWithCourtyardHoles": 6,
+    "buildingsWithPartsSimplifiedToEnvelope": 15,
+    "acceptedBuildingsCrossingBoundary": 12,
+    "overlappingWaterAreasRemoved": 1
+  },
+  "statistics": {
+    "buildings": 17529,
+    "roads": 6795,
+    "areas": 559,
+    "height": 80,
+    "levels": 2813,
+    "assumed": 14636
+  },
+  "labels": 87
+}

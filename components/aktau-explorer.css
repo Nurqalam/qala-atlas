@@ -1,0 +1,264 @@
+.aktau-explorer{--aktau-ink:#223e40;--aktau-muted:#627779;--aktau-border:#dde7e5;color:var(--aktau-ink)}
+.aktau-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:22px}.aktau-kicker{display:flex;align-items:center;gap:8px;color:#218471;font-size:10px;font-weight:750;letter-spacing:1.5px;margin-bottom:13px}.aktau-kicker>span,.aktau-live-dot{width:7px;height:7px;border-radius:50%;background:#26aa8b;display:inline-block}.aktau-heading h1{font-size:42px;line-height:1.14;letter-spacing:-1.4px;font-weight:720}.aktau-heading h1>span{font-size:22px;letter-spacing:-.4px;font-weight:400;color:#7a9191;margin-left:14px}.aktau-heading p{font-size:14px;line-height:1.6;color:var(--aktau-muted);margin-top:12px}.aktau-heading>.button{white-space:nowrap;font-size:13px;background:white}.aktau-data-line{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:20px;font-size:12px;color:#627a78}.aktau-data-line>span{display:flex;align-items:center;gap:7px}.aktau-data-line b{color:#2d5550}.aktau-data-line .aktau-coverage-note{margin-left:auto;font-size:11px;color:#85928d}.aktau-layout{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:20px;align-items:start}.aktau-map-panel{background:white;border:1px solid var(--aktau-border);border-radius:13px;box-shadow:0 5px 28px #214f4310;min-width:0;overflow:visible}.aktau-map-toolbar{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid #e8eeeb;position:relative;z-index:8}.aktau-search{position:relative;display:flex;align-items:center;gap:9px;flex:1;min-width:0;border:1px solid #e0e9e5;border-radius:8px;background:#f8faf9;padding:9px 10px;color:#75928b;height:40px}.aktau-search>input{background:none;border:0;outline:0;min-width:0;width:100%;font-size:13px;color:#2e4d43}.aktau-search>input:focus-visible{outline:0}.aktau-search:focus-within{outline:2px solid #73c9b6;outline-offset:1px}.aktau-search .icon-button{height:25px;width:24px}.aktau-search-results{position:absolute;z-index:25;left:-1px;top:46px;width:440px;max-width:calc(100vw - 65px);background:white;box-shadow:0 12px 40px #1e4c432e;border:1px solid #dde9e2;border-radius:10px;overflow-y:auto;max-height:385px;color:#2e4d43}.aktau-search-caption{padding:12px 15px;border-bottom:1px solid #edf2ee;font-size:11px;color:#789087;font-weight:600;letter-spacing:.2px}.aktau-search-results>button{display:flex;gap:11px;align-items:center;width:100%;padding:12px 15px;text-align:left;border-bottom:1px solid #f0f3f1}.aktau-search-results>button:hover{background:#f0f8f3}.aktau-search-results>button>span{display:block;min-width:0;flex:1}.aktau-search-results strong{display:block;font-size:13px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}.aktau-search-results small{display:block;font-size:11px;color:#7d8d84;line-height:1.5;margin-top:3px}.aktau-search-results>p{font-size:13px;padding:18px;line-height:1.7}.aktau-layer-control{position:relative}.aktau-layers{position:absolute;right:-10px;top:42px;width:245px;border:1px solid #dde7e1;background:#fff;padding:14px;border-radius:9px;box-shadow:0 10px 35px #24413926;z-index:25}.aktau-layers>div{display:flex;align-items:center;justify-content:space-between;font-size:13px;margin-bottom:8px}.aktau-layers label{display:flex;align-items:center;gap:9px;padding:9px 1px;font-size:13px}.aktau-layers input,.aktau-view-options input{accent-color:#158773;width:15px;height:15px}.aktau-view-options{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fafcfb;padding:9px 16px;border-bottom:1px solid #e9efec;font-size:11px;position:relative;z-index:2}.aktau-view-options>button{display:flex;align-items:center;gap:6px;color:#6e8276}.aktau-view-options>button.active{color:#13836e;font-weight:650}.aktau-view-options>label{display:flex;align-items:center;gap:6px;cursor:pointer;color:#6e8276}.aktau-map-panel .aktau-city-scene{height:550px;min-height:480px}.aktau-map-bottom{padding:12px 15px;display:flex;flex-direction:column;gap:10px;border-top:1px solid #e1e9e5;border-radius:0 0 13px 13px;font-size:11px;color:#71887d;background:white}.aktau-map-bottom>span{display:flex;gap:5px;align-items:center}.aktau-map-bottom .aktau-attribution{font-size:10px;color:#87968c;display:block;line-height:1.5}.aktau-attribution a:hover{text-decoration:underline}.aktau-height-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px}.aktau-height-legend>span{display:flex;align-items:center;gap:5px}.aktau-height-legend i,.aktau-height-row>i{display:block;width:7px;height:7px;border-radius:2px;flex-shrink:0}.aktau-height-bar>.height-height,.aktau-height-legend .height-height,.aktau-height-row>.height-height{background:#238f8b}.aktau-height-bar>.height-levels,.aktau-height-legend .height-levels,.aktau-height-row>.height-levels{background:#6b8fc4}.aktau-height-bar>.height-assumed,.aktau-height-legend .height-assumed,.aktau-height-row>.height-assumed{background:#d4b483}.aktau-card{background:#fff;border:1px solid var(--aktau-border);border-radius:13px;padding:22px;box-shadow:0 5px 25px #214f4308;max-height:747px;overflow:auto;scrollbar-width:thin;scrollbar-color:#dbe5de transparent}.aktau-card-kicker{display:flex;align-items:center;justify-content:space-between;font-size:9px;font-weight:700;letter-spacing:1.1px;color:#84948b;margin-bottom:18px;min-height:20px}.aktau-card-kicker .icon-button{width:24px;height:24px;margin:-5px}.aktau-card h2{font-size:23px;line-height:1.4;letter-spacing:-.5px;font-weight:650;margin-bottom:13px;color:#2d4e48;overflow-wrap:anywhere}.aktau-card>p{font-size:13px;line-height:1.75;color:#71857a}.aktau-big-number{font-size:45px;line-height:1.1;font-weight:650;letter-spacing:-1.8px;margin:27px 0 26px;color:#218770}.aktau-big-number>span{display:block;letter-spacing:0;font-size:12px;font-weight:400;color:#789081;margin-top:9px}.aktau-height-summary{border-top:1px solid #e8ede9;padding-top:22px}.aktau-card h3{font-size:13px;font-weight:650;margin-bottom:12px}.aktau-height-bar{display:flex;height:6px;border-radius:8px;overflow:hidden;gap:2px;margin-bottom:16px}.aktau-height-row{display:flex;align-items:center;gap:7px;font-size:11px;margin:10px 0;color:#738276}.aktau-height-row>span{flex:1}.aktau-height-row>b{font-size:12px;color:#4f695a;font-weight:600}.aktau-height-summary>.text-button{font-size:11px;margin-top:10px}.aktau-neighborhoods{border-top:1px solid #e8ede9;margin-top:22px;padding-top:20px}.aktau-neighborhoods>div{display:flex;flex-wrap:wrap;gap:6px}.aktau-neighborhoods button{display:flex;align-items:center;gap:4px;border:1px solid #e4ece5;background:#f8faf8;padding:6px 8px;font-size:10px;border-radius:5px;line-height:1.6}.aktau-neighborhoods button:hover{background:#e8f4ed;border-color:#bad8c7}.aktau-scope{display:flex;align-items:flex-start;gap:9px;padding-top:20px;margin-top:20px;border-top:1px solid #e8ede9;color:#859288}.aktau-scope>p{font-size:11px;line-height:1.7}.aktau-scope>svg{margin-top:2px;color:#769e85}.aktau-object-icon{display:flex;align-items:center;justify-content:center;background:#e9f4ee;color:#218770;width:52px;height:52px;border:1px solid #d2e7da;border-radius:13px;margin-bottom:15px}.aktau-card .aktau-object-address{display:flex;gap:6px;align-items:flex-start;font-size:12px;line-height:1.6;margin-bottom:14px}.aktau-object-address>svg{margin-top:3px}.aktau-height-tag{display:flex;align-items:center;gap:6px;width:max-content;border:1px solid #deeee9;color:#3c877e;font-size:10px;font-weight:600;padding:6px 8px;border-radius:5px;background:#eef8f4;margin-bottom:20px}.aktau-height-tag.height-levels{background:#eef3fb;border-color:#dae3f2;color:#5077a8}.aktau-height-tag.height-assumed{background:#fcf6eb;border-color:#eee2c9;color:#a18347}.aktau-height-tag>i{display:block;width:5px;height:5px;border-radius:50%;background:currentColor}.aktau-facts{display:grid;gap:14px;margin:0 0 22px}.aktau-facts>div{padding-bottom:13px;border-bottom:1px solid #edf1ed}.aktau-facts dt{font-size:11px;color:#839486;margin-bottom:5px}.aktau-facts dd{margin:0;font-size:14px;color:#425e4c;font-weight:550;line-height:1.5;overflow-wrap:anywhere}.aktau-facts dd>small{display:block;font-size:10px;font-weight:400;color:#8b968b;margin-top:3px;line-height:1.55}.aktau-facts dd.aktau-coordinates{font-size:12px;font-variant-numeric:tabular-nums}.aktau-card .button{font-size:12px;gap:8px;padding:11px 12px;white-space:normal;line-height:1.5}.aktau-passport-link{padding-top:22px;margin-top:20px;border-top:1px solid #e4ede5}.aktau-passport-link p{font-size:12px;line-height:1.7;color:#768a79;margin:0 0 14px}.aktau-passport-link>small{font-size:11px;line-height:1.6;color:#788f7d}.aktau-passport-link .aktau-save-error{background:#fff2e7;border-radius:5px;padding:9px;color:#9b673e;font-size:11px;margin:12px 0 0}.aktau-object-source{margin-top:20px;font-size:10px;color:#89958a;overflow-wrap:anywhere;line-height:1.6}.aktau-object-source>span{display:block;font-size:9px;margin-bottom:5px}.aktau-object-source>a{display:flex;align-items:center;gap:5px;color:#559173}.aktau-object-source>small{display:block;font-size:10px;margin-top:5px}.aktau-next-layer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px 5px 8px}.aktau-next-layer>div{display:flex;align-items:center;gap:14px}.aktau-next-icon{color:#76a08c;background:#e8f0eb;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;flex-shrink:0}.aktau-next-layer h3{font-size:13px;color:#486657;font-weight:600;margin-bottom:5px}.aktau-next-layer p{font-size:12px;color:#849387;line-height:1.6}.aktau-next-layer>.text-button{font-size:11px;white-space:nowrap}.aktau-source-dialog{padding:0 28px 28px;color:#48614f;line-height:1.75;font-size:14px}.aktau-source-intro{display:flex;align-items:flex-start;gap:12px;background:#edf6f0;padding:17px;border-radius:8px;margin-bottom:23px}.aktau-source-intro>svg{color:#3b9370;margin-top:3px}.aktau-source-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 0 20px;border-bottom:1px solid #e3ece4}.aktau-source-grid dt{font-size:11px;color:#849686}.aktau-source-grid dd{margin:5px 0 0;overflow-wrap:anywhere;font-size:13px}.aktau-source-dialog h3{font-size:15px;margin:23px 0 9px;color:#38513e}.aktau-source-dialog ul{margin:14px 0 0;padding-left:20px}.aktau-source-dialog li{margin:9px 0;font-size:13px}.aktau-layer-dates{display:grid;gap:10px;padding:17px;background:#f7faf7;border-radius:8px}.aktau-layer-dates>div{display:grid;grid-template-columns:120px 1fr;gap:15px;font-size:12px}.aktau-layer-dates dt{color:#719077}.aktau-layer-dates dd{margin:0}.aktau-source-list>div{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;border-bottom:1px solid #e6ede6;padding:12px 0;font-size:13px}.aktau-source-list a{display:flex;align-items:center;gap:6px;color:#2f8e6e}.aktau-source-list a:last-child{font-size:11px;color:#8b988b}.aktau-source-downloads{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 18px}.aktau-license-note{display:flex;align-items:flex-start;gap:7px;font-size:11px;color:#839785}.aktau-license-note svg{margin-top:2px}.aktau-loading{display:flex;min-height:520px;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#559780;text-align:center;padding:30px}.aktau-loading h1{font-size:42px;color:#294d43;letter-spacing:-1px}.aktau-loading p{max-width:420px;color:#7c8f84;font-size:15px;line-height:1.7}.real-passport-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;min-width:0}.real-passport-context{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:18px 20px;min-width:0}.real-passport-context h2{flex:1 1 260px;min-width:0;font-size:22px;line-height:1.4;margin:0;overflow-wrap:anywhere}.real-passport-context p{flex:1 1 100%;max-width:90ch;font-size:15px;line-height:1.7;color:var(--muted);margin:0}.real-passport-layout .passport{width:100%;min-width:0}.real-passport-layout .passport-body{max-height:none;overflow:visible}.real-passport-context>.aktau-object-icon{width:44px;height:44px;margin:0;flex-shrink:0}.real-passport-context>.eyebrow{max-width:160px;margin:0;font-size:11px;line-height:1.6;color:var(--muted)}.real-passport-context>.button{white-space:normal;max-width:100%;line-height:1.45;text-align:center}.aktau-topbar-label{font-size:12px;margin-left:auto;color:#6a8b7c;display:flex;align-items:center;gap:8px}.aktau-page-content{padding-top:27px}
+@media(min-width:1650px){.aktau-layout{grid-template-columns:minmax(0,1fr) 340px}.aktau-map-panel .aktau-city-scene{height:640px}.aktau-card{max-height:837px;padding:25px}.aktau-card h2{font-size:25px}.aktau-card>p,.aktau-height-row{font-size:13px}.aktau-card h3{font-size:14px}.aktau-facts dd{font-size:15px}.aktau-facts dt{font-size:12px}.aktau-passport-link p{font-size:13px}.aktau-neighborhoods button{font-size:12px}}
+@media(max-width:1250px){.aktau-layout{grid-template-columns:minmax(0,1fr) 272px;gap:15px}.aktau-card{padding:18px}.aktau-heading h1>span{display:block;font-size:18px;margin:8px 0 0;letter-spacing:0}.aktau-heading h1{font-size:37px}.aktau-data-line{gap:12px;font-size:11px}.aktau-data-line .aktau-coverage-note{display:none}.aktau-map-toolbar{padding:10px;gap:6px}.aktau-search{padding:8px}.aktau-search>input{font-size:12px}.aktau-map-panel .aktau-city-scene{height:545px}.aktau-card h2{font-size:21px}.aktau-view-options{padding:9px 11px;font-size:10px;gap:7px}.aktau-view-options>button svg{display:none}.aktau-next-layer>.text-button{display:none}.real-passport-layout{grid-template-columns:1fr}}
+@media(max-width:1020px){.aktau-layout{grid-template-columns:minmax(0,1fr)}.aktau-card{max-height:none;display:block;padding:24px}.aktau-card h2>br{display:none}.aktau-big-number{font-size:38px}.aktau-height-summary,.aktau-neighborhoods{max-width:550px}.aktau-facts{grid-template-columns:1fr 1fr;gap:20px}.aktau-card>.button,.aktau-passport-link{max-width:500px}.aktau-card .aktau-scope{max-width:550px}.aktau-heading>.button{font-size:12px;padding:10px}.aktau-map-panel .aktau-city-scene{height:540px}.aktau-card .aktau-object-source{max-width:600px}}
+@media(max-width:760px){.aktau-heading{gap:10px;align-items:flex-start;margin-bottom:18px}.aktau-heading h1{font-size:37px}.aktau-heading h1>span{font-size:15px;line-height:1.5;margin-top:5px}.aktau-heading p{font-size:12px;max-width:270px;margin-top:9px;line-height:1.7}.aktau-kicker{font-size:8px;letter-spacing:1px;margin-bottom:12px}.aktau-heading>.button{font-size:0;padding:10px;margin-top:22px;border-radius:8px;gap:0}.aktau-heading>.button svg{width:18px;height:18px}.aktau-data-line{font-size:10px;gap:8px 15px;margin-bottom:16px}.aktau-data-line>span{gap:5px}.aktau-data-line svg{width:13px}.aktau-map-toolbar{gap:7px}.aktau-search-results{width:calc(100vw - 60px);max-width:none;left:-1px}.aktau-map-toolbar .segmented button{font-size:11px;padding:5px 9px}.aktau-map-toolbar .icon-button{width:28px}.aktau-search{height:37px}.aktau-search>input{font-size:12px}.aktau-map-panel .aktau-city-scene{height:480px;min-height:420px}.aktau-view-options{font-size:10px;padding:8px 10px;line-height:1.5}.aktau-view-options input{width:13px;height:13px}.aktau-map-bottom{padding:10px;gap:8px;font-size:10px}.aktau-map-bottom .aktau-attribution{font-size:9px}.aktau-height-legend{font-size:9px;gap:6px}.aktau-card h2{font-size:24px}.aktau-card>p{font-size:14px}.aktau-card h3{font-size:14px}.aktau-facts dt{font-size:12px}.aktau-facts dd{font-size:15px}.aktau-facts dd>small{font-size:11px}.aktau-card .button{font-size:14px}.aktau-passport-link p{font-size:13px}.aktau-next-layer{padding-top:18px}.aktau-next-layer h3{font-size:12px;line-height:1.5}.aktau-next-layer p{font-size:11px}.aktau-next-icon{width:37px;height:37px}.aktau-source-dialog{padding:0 20px 20px;font-size:13px}.aktau-source-intro{padding:13px;gap:9px}.aktau-source-intro svg{width:18px}.aktau-source-grid{grid-template-columns:1fr}.aktau-layer-dates>div{grid-template-columns:1fr;gap:3px}.aktau-source-list>div{flex-direction:column;gap:6px}.aktau-source-downloads .button{font-size:12px}.aktau-topbar-label{font-size:11px;line-height:1.5;margin-right:auto;margin-left:0}.aktau-card-kicker{font-size:10px}.aktau-object-source>span{font-size:10px}.real-passport-context{padding:22px}.real-passport-layout{gap:17px}.aktau-search-caption{font-size:11px}.aktau-search-results strong{font-size:13px}.aktau-search-results small{font-size:11px}}
+
+.real-passport-layout .overview-facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.real-passport-layout .overview-facts>div{min-width:0}.real-passport-layout .overview-facts dd{overflow-wrap:anywhere}.real-passport-layout .source-note span{overflow-wrap:anywhere}
+
+
+/* City navigation uses concise labels; source detail stays inside the map information panel. */
+.aktau-v6 .aktau-heading h1{font-size:clamp(2rem,3vw,2.625rem)}
+.aktau-v6 .aktau-heading p{font-size:1rem;max-width:700px;line-height:1.65}
+.aktau-v6 .aktau-heading>.button{font-size:.9375rem}
+.aktau-v6 .aktau-kicker{font-size:.8125rem;letter-spacing:1.1px}
+.aktau-v6 .aktau-place-trail{flex-wrap:wrap;line-height:1.5}
+.aktau-v6 .aktau-place-trail>span{min-width:0;overflow-wrap:anywhere;font-size:.875rem;color:#56708c}
+.aktau-v6 .aktau-card-kicker{font-size:.8125rem;letter-spacing:.65px}
+.aktau-v6 .aktau-card>p{font-size:1rem;line-height:1.65}
+.aktau-v6 .aktau-card h3,.aktau-v6 .aktau-facts dt{font-size:.875rem}
+.aktau-v6 .aktau-facts dd{font-size:1rem}
+.aktau-v6 .aktau-facts dd>small{font-size:.8125rem}
+.aktau-v6 .aktau-card .button{font-size:.9375rem;min-height:44px}
+.aktau-v6 .aktau-search>input{font-size:1rem}
+.aktau-v6 .aktau-search-results strong{font-size:.9375rem}
+.aktau-v6 .aktau-search-results small{font-size:.8125rem}
+.aktau-v6 .aktau-map-bottom{font-size:.8125rem}
+.aktau-v6 .aktau-map-bottom .aktau-attribution{font-size:.75rem}
+.aktau-v6 .aktau-source-dialog{font-size:1rem}
+.aktau-map-metadata{margin:0 0 22px;display:grid;gap:0}
+.aktau-map-metadata>div{display:grid;grid-template-columns:minmax(145px,.6fr) minmax(0,1fr);gap:18px;padding:12px 0;border-bottom:1px solid #e1e7ef}
+.aktau-map-metadata dt{color:#62768c;font-size:.9375rem}
+.aktau-map-metadata dd{margin:0;font-size:1rem;line-height:1.65;color:#213f5f}
+.aktau-map-detail{margin:20px 0;padding:15px 17px;border:1px solid #dce5ee;border-radius:9px;background:#f7f9fc;color:#47617b;line-height:1.7}
+.offline-model-note.aktau-map-detail{display:block}
+.aktau-map-detail>summary{font-size:.9375rem;font-weight:650;cursor:pointer}
+.aktau-map-detail>p{font-size:.9375rem;margin:12px 0 0}
+.aktau-map-detail summary:focus-visible{outline:3px solid #79a8eb;outline-offset:3px}
+@media(max-width:760px){.aktau-v6 .aktau-heading>.button{font-size:.875rem;gap:6px;margin-top:0}.aktau-v6 .aktau-heading{flex-wrap:wrap}.aktau-v6 .aktau-heading p{font-size:.9375rem;max-width:100%}.aktau-v6 .aktau-search>input{font-size:.9375rem}.aktau-map-metadata>div{grid-template-columns:1fr;gap:4px}.aktau-map-detail{padding:13px 14px}}
+
+.caspian-engineering {
+  margin: 8px 14px 12px;
+  min-width: 0;
+  padding: 8px 12px 12px;
+  border: 1px solid #cedce7;
+  border-radius: 9px;
+  background: #f7fafc;
+}
+.caspian-engineering > legend { padding: 0 5px; color: #244052; font-weight: 650; font-size: .86rem; }
+.caspian-layer-list { display: flex; flex-wrap: wrap; gap: 5px 15px; }
+.caspian-layer-list label, .caspian-depth-control { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; }
+.caspian-layer-swatch { width: 12px; height: 4px; border-radius: 1px; }
+.caspian-depth-control { margin: 8px 12px 0 0; }
+.caspian-depth-control select, .caspian-interior select { border: 1px solid #c6d6e2; border-radius: 6px; padding: 5px; background: #fff; }
+.caspian-engineering > small { display: inline-block; color: #445e70; margin-top: 7px; }
+.caspian-interior {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  padding: 10px 14px; border-top: 1px solid #cfe5df; background: #eef9f6; font-size: .85rem;
+}
+.caspian-interior > div { display: grid; gap: 2px; margin-right: auto; }
+.caspian-interior > div span { color: #416765; font-size: .77rem; }
+.caspian-interior ul { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 5px; list-style: none; margin: 0; padding: 0; }
+.caspian-interior li button, .caspian-card-links button {
+  cursor: pointer; text-align: left; color: #214d6b; background: #fafdff;
+  border: 1px solid #cadce7; border-radius: 7px; padding: 6px 8px; overflow-wrap: anywhere;
+}
+.caspian-interior li button:hover, .caspian-card-links button:hover { background: #e9f4fc; }
+.caspian-card-links { display: grid; gap: 5px; margin-bottom: 14px; }
+.caspian-card-links h3 { margin: 0 0 4px; }
+.caspian-card-links small { display: block; color: #566e80; margin-top: 3px; }
+
+/* Keep the map tools and full object passport usable at every width. */
+.aktau-heading { flex-wrap: wrap; align-items: flex-start; gap: 16px; }
+.aktau-heading > div { flex: 1 1 300px; min-width: 0; }
+.aktau-heading h1 { overflow-wrap: anywhere; }
+.aktau-heading > .button { white-space: normal; line-height: 1.45; }
+.aktau-layout > *, .aktau-map-panel, .aktau-card { min-width: 0; }
+.aktau-map-toolbar { flex-wrap: wrap; gap: 10px; }
+.aktau-search { flex: 1 1 260px; }
+.aktau-map-toolbar .button { white-space: normal; font-size: 14px; }
+.aktau-map-toolbar .segmented { flex-shrink: 0; }
+.aktau-view-options { flex-wrap: wrap; gap: 10px 16px; font-size: 13px; }
+.aktau-view-options > button, .aktau-view-options > label { min-width: 0; text-align: left; line-height: 1.5; }
+.aktau-view-options svg, .aktau-view-options input { flex-shrink: 0; }
+.aktau-layers { max-width: calc(100vw - 48px); max-height: min(540px, 70dvh); overflow-y: auto; overscroll-behavior: contain; }
+.aktau-map-bottom > span, .aktau-data-line > span { min-width: 0; overflow-wrap: anywhere; }
+.aktau-next-layer, .aktau-next-layer > div { flex-wrap: wrap; min-width: 0; }
+.aktau-next-layer > .text-button { white-space: normal; }
+.aktau-source-grid > div, .aktau-layer-dates > div { min-width: 0; }
+.aktau-source-list > div { flex-wrap: wrap; }
+.aktau-source-list a { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.real-passport-layout .section-selector { grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); }
+.real-passport-layout .source-note { max-width: 100%; }
+.caspian-direct-card > p { max-width: 90ch; }
+.caspian-card-links { min-width: 0; }
+@media (max-width: 760px) {
+  .aktau-heading > div { flex-basis: 100%; }
+  .aktau-map-toolbar .aktau-search { flex-basis: 100%; }
+  .aktau-source-dialog { padding-inline: 18px; }
+  .aktau-source-grid { grid-template-columns: minmax(0, 1fr); }
+  .aktau-layer-dates > div { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .real-passport-context { padding: 16px; gap: 12px; }
+  .real-passport-context h2 { flex-basis: 100%; font-size: 21px; }
+  .real-passport-context > .button { flex: 1 1 180px; }
+  .real-passport-layout .section-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) {
+  .real-passport-layout .section-selector { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* A single concise training summary on wide screens; all links stay visible. */
+@media (min-width: 1100px) {
+  .aktau-explorer .caspian-map-counts { order: 1; flex: 0 1 auto; gap: 6px; }
+  .aktau-explorer .caspian-map-counts span { padding: 4px 7px; }
+  .aktau-explorer .caspian-map-filters { gap: 8px 12px; padding: 6px 12px; }
+  .aktau-explorer .caspian-map-filters > .button { min-height: 34px; padding: 7px 11px; font-size: 13px; }
+  .aktau-explorer .caspian-engineering { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 6px 12px 10px; padding: 7px 10px 10px; }
+  .aktau-explorer .caspian-layer-list { flex: 1 1 600px; gap: 5px 12px; }
+  .aktau-explorer .caspian-depth-control, .aktau-explorer .caspian-engineering > small { margin: 0; }
+}
+
+/* Match the city-card hero when the object gallery contains one photograph. */
+.aktau-card .object-media-gallery > button:only-child { grid-column: 1 / -1; }
+.aktau-card .object-media-gallery > button:only-child img { display: block; width: 100%; height: 200px; object-fit: cover; }
+
+/* A single control surface for the city map and the engineering view. */
+.aktau-v6.aktau-explorer {
+  --aktau-ink: var(--ink);
+  --aktau-muted: var(--muted);
+  --aktau-border: var(--border);
+  --aktau-teal: var(--teal);
+}
+.aktau-v6 .aktau-heading {
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin-bottom: 14px;
+}
+.aktau-v6 .aktau-heading h1 { font-size: clamp(1.65rem, 2.6vw, 2.19rem); letter-spacing: -.028em; }
+.aktau-v6 .aktau-heading p { margin-top: 6px; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.aktau-v6 .aktau-heading-actions {
+  flex: 0 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.aktau-v6 .aktau-heading-actions .button { padding: 7px 10px; font-size: .82rem; }
+.aktau-v6 .aktau-layout { grid-template-columns: minmax(0, 1fr) minmax(250px, 302px); gap: 15px; }
+.aktau-v6 .aktau-map-panel,
+.aktau-v6 .aktau-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
+}
+.aktau-v6 .aktau-map-toolbar { gap: 7px; padding: 9px; background: var(--surface-subtle); }
+.aktau-v6 .aktau-map-toolbar .aktau-search { min-width: 0; }
+.aktau-v6 .aktau-map-toolbar .aktau-search > input { font-size: .9rem; }
+.aktau-v6 .aktau-search:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.aktau-v6 .aktau-layer-control > button { min-height: 35px; }
+.aktau-v6 .aktau-layers[hidden] { display: none; }
+.aktau-v6 .aktau-layers { max-width: calc(100vw - 42px); color: var(--ink); border-radius: var(--radius); }
+.aktau-v6 .aktau-object-filters { border-bottom: 1px solid var(--border); }
+.aktau-v6 :is(.aktau-object-filters, .aktau-map-legend, .caspian-card-links) > summary {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  list-style: none;
+  color: var(--teal-hover);
+  font-size: .82rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.aktau-v6 :is(.aktau-object-filters, .aktau-map-legend, .caspian-card-links) > summary::-webkit-details-marker { display: none; }
+.aktau-v6 :is(.aktau-object-filters, .aktau-map-legend)[open] > summary svg { transform: rotate(180deg); }
+.aktau-v6 .aktau-object-filters .aktau-map-categories { border-bottom: 0; padding: 2px 9px 9px; }
+
+.caspian-direct-card {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 12px 0;
+}
+.aktau-v6 .caspian-map-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 5px 9px;
+  border-bottom: 1px solid var(--border);
+  font-size: .82rem;
+}
+.aktau-v6 .caspian-map-filters label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  gap: 6px;
+}
+.aktau-v6 .caspian-map-filters select {
+  flex: 0 1 auto;
+  max-width: 100%;
+  min-width: 0;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+}
+.aktau-v6 .caspian-engineering > .caspian-map-filters {
+  border-bottom: 0;
+  padding-inline: 0;
+}
+
+.aktau-v6 .caspian-engineering { margin: 8px; padding: 7px 8px; border-color: var(--border); background: var(--surface-subtle); }
+.aktau-v6 .caspian-depth-control { display: flex; flex-wrap: wrap; }
+.aktau-v6 .caspian-depth-control .segmented { display: flex; flex-wrap: wrap; }
+.aktau-v6 .caspian-depth-control button { min-height: 29px; white-space: normal; }
+.aktau-v6 .aktau-map-panel .aktau-city-scene { height: clamp(385px, 60dvh, 720px); min-height: 385px; }
+.aktau-v6 .aktau-map-bottom { flex-wrap: wrap; align-items: flex-start; gap: 5px 10px; padding: 5px 9px; }
+.aktau-v6 .aktau-map-legend { flex: 0 1 auto; min-width: 0; }
+.aktau-v6 .aktau-map-legend > summary { padding: 4px 4px 4px 0; }
+.aktau-v6 .aktau-map-legend[open] { flex-basis: 100%; }
+.aktau-v6 .aktau-map-legend > div { display: grid; gap: 7px; padding: 5px 0; }
+.aktau-v6 .aktau-city-stats { margin: 0; gap: 8px 14px; flex-wrap: wrap; }
+.aktau-v6 .aktau-map-bottom .aktau-attribution { color: var(--muted); max-width: 100%; overflow-wrap: anywhere; }
+.aktau-v6 .aktau-card { padding: 15px; max-height: min(780px, calc(100dvh - 107px)); }
+.aktau-v6 .aktau-card-kicker { margin-bottom: 8px; color: var(--teal-hover); font-size: .77rem; letter-spacing: .01em; }
+.aktau-v6 .aktau-card h2 { font-size: 1.31rem; color: var(--ink); letter-spacing: -.017em; overflow-wrap: anywhere; }
+.aktau-v6 .aktau-card > p { font-size: .91rem; color: var(--muted); line-height: 1.48; }
+.aktau-v6 .aktau-card .aktau-object-address { margin-bottom: 7px; }
+.aktau-v6 .aktau-card-primary .button,
+.aktau-v6 .aktau-card > .aktau-open-passport { min-height: 39px; margin: 5px 0 9px; font-size: .9rem; }
+.aktau-v6 .aktau-card .object-media-gallery > button:only-child img { height: clamp(115px, 21dvh, 170px); }
+.aktau-v6 .aktau-card .caspian-card-links { margin-top: 8px; border-block-start: 1px solid var(--border); }
+.aktau-v6 .aktau-card .caspian-card-links > summary { padding-inline: 0; width: 100%; }
+.aktau-v6 .aktau-card .caspian-card-links > summary::after { content: '+'; margin-left: auto; }
+.aktau-v6 .aktau-card .caspian-card-links[open] > summary::after { content: '−'; }
+.aktau-v6 .aktau-card-actions { display: grid; gap: 6px; margin-top: 8px; }
+.aktau-v6 .aktau-card-actions .button { margin: 0; min-height: 35px; padding: 7px 9px; font-size: .84rem; }
+
+@media (max-width: 1130px) {
+  .aktau-v6 .aktau-layout { grid-template-columns: minmax(0, 1fr) minmax(215px, 264px); }
+}
+@media (max-width: 760px) {
+  .aktau-v6 .aktau-layout { grid-template-columns: minmax(0, 1fr); }
+  .aktau-v6 .aktau-layer-control { position: static; }
+  .aktau-v6 .aktau-layers { top: 100%; right: 9px; }
+  .aktau-v6 .aktau-card { max-height: none; }
+  .aktau-v6 .aktau-map-panel .aktau-city-scene { height: clamp(350px, 54dvh, 500px); min-height: 350px; }
+}
+@media (max-width: 460px) {
+  .aktau-v6 .aktau-heading-actions .button { flex: 1 1 135px; min-height: 42px; }
+  .aktau-v6 .aktau-map-toolbar .aktau-search { flex-basis: 100%; }
+  .aktau-v6 .aktau-search-results { width: 100%; max-width: calc(100vw - 46px); }
+  .aktau-v6 .caspian-layer-list label { overflow-wrap: anywhere; }
+}
+.aktau-explorer .aktau-asset-status{display:flex;align-items:center;flex-wrap:wrap;gap:.625rem;min-height:2.25rem;color:var(--muted,#526974);font-size:.875rem}
+.aktau-explorer .aktau-map-pending{display:grid;place-items:center;padding:1rem;background:var(--surface-subtle,#eff5f7)}
+.aktau-explorer .aktau-map-pending .aktau-asset-status{justify-content:center;text-align:center}

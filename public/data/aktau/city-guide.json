@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-26",
+  "sources": [
+    {
+      "id": "city-genplan",
+      "title": "Генеральный план Актау: основные положения, редакция 2025 года",
+      "publisher": "Правительство Республики Казахстан",
+      "url": "https://primeminister.kz/assets/media/609.pdf",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "note": "Приложение к постановлению №609 от 13.08.2025. Это дата акта; дата публикации файла отдельно не установлена. Исходный год — 01.01.2023; первая очередь — 2028; расчётный срок — 2040. Показатели раздела «Современное состояние» не являются обследованием 2026 года."
+    },
+    {
+      "id": "city-genplan-map",
+      "title": "Генеральный план и опорный план Актау",
+      "publisher": "Аппарат акима города Актау",
+      "url": "https://www.gov.kz/org/akimat-goroda-aktau/documents/details/999849?lang=ru",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "publishedAt": "2026-04-20",
+      "note": "Карточка обновлена 23.07.2026. Содержит опорный план, генеральный план, схему транспорта и поперечные профили улиц. Дата публикации не равна дате съёмки."
+    },
+    {
+      "id": "city-kzsa",
+      "title": "Услуги Каспий жылу, су арнасы",
+      "publisher": "ГКП «Каспий жылу, су арнасы»",
+      "url": "https://www.caspiyarnasy.kz/ru/",
+      "kind": "official",
+      "checkedAt": "2026-11-26"
+    },
+    {
+      "id": "city-kzsa-tariff-july",
+      "title": "Объявление о тарифах КЖСА с 1 июля 2026",
+      "publisher": "ГКП «Каспий жылу, су арнасы»",
+      "url": "https://www.caspiyarnasy.kz/ru/info/anons/?title=vnimaniyu_potrebiteley!_162",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "publishedAt": "2026-06-04",
+      "note": "Опубликованные ставки услуг предприятия без НДС. Не являются подтверждением поставщика и конечного начисления конкретного дома. Для водоотведения найдено пересечение с публикацией о временном компенсирующем тарифе."
+    },
+    {
+      "id": "city-kzsa-tariff-may",
+      "title": "Временный компенсирующий тариф водоотведения",
+      "publisher": "ГКП «Каспий жылу, су арнасы»",
+      "url": "https://www.caspiyarnasy.kz/ru/info/anons/?title=vnimaniyu_potrebiteley!_379",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "publishedAt": "2026-04-20",
+      "note": "В публикации указан тариф 86,10 тенге/м³ без НДС с 01.05.2026 сроком на год. Статус после июльской публикации не установлен."
+    },
+    {
+      "id": "city-kzsa-contract",
+      "title": "Публичный договор КЖСА 2026",
+      "publisher": "ГКП «Каспий жылу, су арнасы»",
+      "url": "https://www.caspiyarnasy.kz/ru/shart?title=publichnyii%CC%86_dogovora_kjsa_2026_695",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "publishedAt": "2026-02-09",
+      "note": "Файл содержит форму договора водоотведения на казахском и русском языках. Это опубликованная форма, а не заполненный договор дома. Юридическая актуальность всех ссылок формы отдельно не подтверждена."
+    },
+    {
+      "id": "city-kzsa-contacts",
+      "title": "Контакты и диспетчерская КЖСА",
+      "publisher": "ГКП «Каспий жылу, су арнасы»",
+      "url": "https://www.caspiyarnasy.kz/ru/contacts",
+      "kind": "official",
+      "checkedAt": "2026-11-26"
+    },
+    {
+      "id": "city-mrek-tariffs",
+      "title": "Тарифы АО МРЭК",
+      "publisher": "АО «Мангистауская региональная электросетевая компания»",
+      "url": "https://www.mrek.kz/kompaniya/tarifyi.html",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "note": "На странице отдельно опубликованы снабжение и передача электроэнергии. Для справочника взята бытовая категория снабжения с 01.10.2026; тариф передачи к ней автоматически не прибавляется."
+    },
+    {
+      "id": "city-mrek-conclusion",
+      "title": "Мотивированное заключение по снабжению электроэнергией",
+      "publisher": "ДКРЕМ по Мангистауской области; опубликовано АО МРЭК",
+      "url": "https://www.mrek.kz/assets/app/img/doc/tarif/%D0%9C%D0%BE%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5%20%D0%B7%D0%B0%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5_2026-10.pdf",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "note": "Документ №47-02-08/667 от 25.09.2026. Это дата заключения; дата публикации файла отдельно не установлена. Страница поставщика связывает его с тарифами с 01.10.2026."
+    },
+    {
+      "id": "city-epd",
+      "title": "Запуск единого платёжного документа Актау",
+      "publisher": "Аппарат акима города Актау",
+      "url": "https://www.gov.kz/org/akimat-goroda-aktau/press/news/details/687213?lang=ru",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "publishedAt": "2024-01-16",
+      "note": "Историческая публикация о запуске ЕПД; не подтверждает состав и платежи конкретного лицевого счёта в 2026 году."
+    },
+    {
+      "id": "city-gradoplan",
+      "title": "Проекты 3D-карт: Актау",
+      "publisher": "GRADO Plan",
+      "url": "https://gradoplan.kz/",
+      "kind": "promotional",
+      "checkedAt": "2026-11-26",
+      "note": "В публичном каталоге указан Актау, обновление 10.02.2026, и слои основного чертежа, функционального зонирования, ограничений, инженерных сетей, участков. Полнота существующей застройки и лицензия на импорт не подтверждены."
+    },
+    {
+      "id": "city-gradoplan-description",
+      "title": "Назначение цифровой карты GRADOPLAN",
+      "publisher": "Проектная фирма GRADO",
+      "url": "https://pfgrado.kz/uslugi/cifrovaya-karta-gradoplan/",
+      "kind": "promotional",
+      "checkedAt": "2026-11-26",
+      "note": "Разработчик описывает визуализацию архитектурных проектов и будущей застройки. Это не доказательство полной текущей фотограмметрии Актау."
+    },
+    {
+      "id": "city-smartgeo",
+      "title": "Smart GeoHub — геоинформационный портал Актау",
+      "publisher": "Управление цифровых технологий Мангистауской области",
+      "url": "https://www.gov.kz/memleket/entities/maidd/press/article/details/25681",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "publishedAt": "2020-11-01",
+      "note": "Официальная карточка 2020 года сообщает о системе пространственных и атрибутивных данных и поставщике ТОО KeyHorse. Работа системы и доступ к ней в 2026 году отдельно не проверены. Открытый городской 3D-файл в публикации не предоставлен."
+    },
+    {
+      "id": "city-nipd",
+      "title": "Национальная инфраструктура пространственных данных",
+      "publisher": "Управление цифровых технологий области Жетісу; официальный материал МЦРИАП",
+      "url": "https://www.gov.kz/org/zhetysu-digital/press/news/details/929970?lang=ru",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "publishedAt": "2025-02-03",
+      "note": "Официально описаны планы городов и аэросъёмка масштаба 1:2000, геопортал map.gov.kz. Наличие этих материалов не подтверждает предоставление полного 3D-mesh Актау."
+    },
+    {
+      "id": "city-2gis",
+      "title": "Карта и справочник Актау",
+      "publisher": "2ГИС",
+      "url": "https://info.2gis.kz/aktau/products/2gis",
+      "kind": "map",
+      "checkedAt": "2026-11-26",
+      "note": "Поставщик заявляет 3D-модели знаковых зданий. Данные не импортированы; лицензия на самостоятельное распространение моделей не получена."
+    },
+    {
+      "id": "city-google-coverage",
+      "title": "Покрытие Photorealistic 3D Maps",
+      "publisher": "Google Maps Platform",
+      "url": "https://developers.google.com/maps/documentation/javascript/3d/coverage",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "note": "Полное покрытие Актау в этой проверке не подтверждено. Глобальный рельеф не означает наличие детальной 3D-застройки."
+    },
+    {
+      "id": "city-google-policy",
+      "title": "Правила использования Map Tiles API",
+      "publisher": "Google Maps Platform",
+      "url": "https://developers.google.com/maps/documentation/tile/policies",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "note": "Сервисная интеграция и самостоятельная выгрузка различаются. Массовый экспорт и распространение картографического содержимого вне разрешённых условий не допускаются."
+    }
+  ],
+  "documents": [
+    {
+      "id": "city-genplan-text",
+      "title": "Генеральный план Актау — 42 страницы",
+      "description": "Основные положения: застройка, дороги, водоснабжение, канализация, электричество, тепло и газ. Редакция 2025 года; исходные показатели 2023 года и планы до 2040 отделены в тексте.",
+      "scope": "city",
+      "sourceId": "city-genplan",
+      "kind": "pdf",
+      "url": "https://primeminister.kz/assets/media/609.pdf",
+      "documentDate": "2025-08-13",
+      "localPath": "/data/aktau/evidence/city-genplan-2025.pdf",
+      "sha256": "09fb1d9a3b154ca2f29fd089615841c3cfe212d45506e2ebebaaedc3496c74b8"
+    },
+    {
+      "id": "city-support-plan",
+      "title": "Опорный план Актау",
+      "description": "Крупноформатный картографический лист из официальной карточки генплана, обновлённой 23.07.2026. Оригинал около 51 МБ; открывается на сайте акимата. Это картографический документ, не фотограмметрическая модель.",
+      "scope": "city",
+      "sourceId": "city-genplan-map",
+      "kind": "pdf",
+      "url": "https://www.gov.kz/api/v1/public/assets/2026/7/23/298dc0f515ca9196fe71e62ae9a7d383_original.51187567.pdf",
+      "documentDate": "2026-07-23"
+    },
+    {
+      "id": "city-planning-drawings",
+      "title": "Графические материалы генплана",
+      "description": "Официальная карточка с основным чертежом, схемой транспорта и поперечными профилями улиц. Проектные решения следует читать как планы, не как завершённые работы.",
+      "scope": "city",
+      "sourceId": "city-genplan-map",
+      "kind": "page",
+      "url": "https://www.gov.kz/org/akimat-goroda-aktau/documents/details/999849?lang=ru",
+      "documentDate": "2026-04-20"
+    },
+    {
+      "id": "city-kzsa-contract-form",
+      "title": "Публичный договор водоотведения КЖСА",
+      "description": "Реальная опубликованная форма на казахском и русском языках: предмет услуги, ответственность, учёт и расчёты. Поля потребителя не заполнены; документ не подтверждает договор выбранного дома.",
+      "scope": "city",
+      "sourceId": "city-kzsa-contract",
+      "kind": "docx",
+      "url": "https://www.caspiyarnasy.kz/download.php?fi_id=4896",
+      "documentDate": "2026-02-09",
+      "localPath": "/data/aktau/evidence/city-kzsa-public-contract-2026.docx",
+      "sha256": "590809285519d9d7189e21e1a1cf4529892be6b97e1cb673e8909a97098c5d7d"
+    },
+    {
+      "id": "city-mrek-retail-order",
+      "title": "Электроснабжение — мотивированное заключение",
+      "description": "Двухстраничный документ ДКРЕМ от 25.09.2026, размещённый на официальной странице МРЭК как основание тарифов с 01.10.2026.",
+      "scope": "city",
+      "sourceId": "city-mrek-conclusion",
+      "kind": "pdf",
+      "url": "https://www.mrek.kz/assets/app/img/doc/tarif/%D0%9C%D0%BE%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5%20%D0%B7%D0%B0%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5_2026-10.pdf",
+      "documentDate": "2026-09-25",
+      "localPath": "/data/aktau/evidence/city-mrek-retail-tariffs-2026-10.pdf",
+      "sha256": "dd0e2d5b7e17007f05f021c048bf91d7b0fcf6d760d2aa72fd1c071fd13b9d65"
+    },
+    {
+      "id": "city-kzsa-july-notice",
+      "title": "КЖСА — объявление о тарифах с 01.07.2026",
+      "description": "Опубликованные ставки по пяти регулируемым услугам. Ставки без НДС; конечное начисление дому и коллизия по канализации требуют отдельной сверки.",
+      "scope": "city",
+      "sourceId": "city-kzsa-tariff-july",
+      "kind": "page",
+      "url": "https://www.caspiyarnasy.kz/ru/info/anons/?title=vnimaniyu_potrebiteley!_162",
+      "documentDate": "2026-06-04"
+    },
+    {
+      "id": "city-kzsa-may-notice",
+      "title": "КЖСА — временный тариф водоотведения",
+      "description": "Публикация о 86,10 тенге/м³ с 01.05.2026 на один год. Сохранена рядом с июльским объявлением, поскольку периоды пересекаются.",
+      "scope": "city",
+      "sourceId": "city-kzsa-tariff-may",
+      "kind": "page",
+      "url": "https://www.caspiyarnasy.kz/ru/info/anons/?title=vnimaniyu_potrebiteley!_379",
+      "documentDate": "2026-04-20"
+    }
+  ],
+  "providers": [
+    {
+      "id": "kzsa",
+      "name": "ГКП «Каспий жылу, су арнасы»",
+      "service": "Распределение воды и тепла; водоотведение",
+      "description": "На сайте предприятия описаны доставка питьевой, технической и горячей воды, передача тепла и водоотведение Актау. Диспетчерская: +7 (7292) 60-53-18, +7 (7292) 60-53-16. Адрес: 22 микрорайон, здание 43.",
+      "url": "https://www.caspiyarnasy.kz/ru/contacts",
+      "sourceIds": [
+        "city-kzsa",
+        "city-kzsa-contacts"
+      ],
+      "applicability": "Городская справочная запись. Договор и точка подключения выбранного дома не установлены."
+    },
+    {
+      "id": "maek",
+      "name": "ТОО «МАЭК»",
+      "service": "Производство электроэнергии, тепла и воды",
+      "description": "В генплане МАЭК указан как источник централизованного электроснабжения и тепла, а также опреснения воды. Привязка к конкретному дому требует документов подключения.",
+      "url": "https://www.maek.kz/",
+      "sourceIds": [
+        "city-genplan",
+        "city-kzsa",
+        "city-epd"
+      ],
+      "applicability": "Роль в городской системе подтверждена генпланом. Тарифы и договор конкретного дома не подтверждены."
+    },
+    {
+      "id": "mrek",
+      "name": "АО «МРЭК»",
+      "service": "Электроснабжение и передача электроэнергии",
+      "description": "Официальная страница отдельно публикует тарифы снабжения и передачи; доступно мотивированное заключение для снабжения с 01.10.2026.",
+      "url": "https://www.mrek.kz/kompaniya/tarifyi.html",
+      "sourceIds": [
+        "city-mrek-tariffs",
+        "city-mrek-conclusion"
+      ],
+      "applicability": "Тариф относится к потребителям соответствующей категории АО МРЭК. Поставщик и категория выбранного дома должны быть подтверждены договором."
+    },
+    {
+      "id": "mangystau-erc",
+      "name": "ТОО «Мангистау ЕРЦ»",
+      "service": "Единый платёжный документ",
+      "description": "Акимат сообщил о запуске ЕПД в январе 2024 года с услугами МАЭК и КЖСА. Лицевые счета и начисления в этот справочник не загружены.",
+      "url": "https://www.gov.kz/org/akimat-goroda-aktau/press/news/details/687213?lang=ru",
+      "sourceIds": [
+        "city-epd"
+      ],
+      "applicability": "Подтверждено сообщение о запуске городского сервиса. Не является доступом к счёту дома или жителя."
+    }
+  ],
+  "modelOptions": [
+    {
+      "id": "gradoplan",
+      "title": "GRADOPLAN — карта Актау",
+      "url": "https://gradoplan.kz/",
+      "status": "Найден публичный 3D-проект",
+      "description": "В каталоге есть основной чертёж Актау, зонирование, планировочные ограничения, инженерные сети и земельные участки. Это архитектурный проект; полнота текущего города, исходные даты и разрешение на перенос модели пока не установлены.",
+      "sourceIds": [
+        "city-gradoplan",
+        "city-gradoplan-description"
+      ]
+    },
+    {
+      "id": "smartgeo",
+      "title": "Smart GeoHub",
+      "url": "https://www.gov.kz/memleket/entities/maidd/press/article/details/25681",
+      "status": "Официальное описание ГИС · 2020",
+      "description": "Официальная карточка 2020 года описывает пространственные и атрибутивные данные Актау. Работа системы и доступ к ней в 2026 году отдельно не проверены. Для подключения нужны доступные слои, формат и условия от владельца; свободный полный 3D-файл не найден.",
+      "sourceIds": [
+        "city-smartgeo"
+      ]
+    },
+    {
+      "id": "nipd",
+      "title": "Государственный геопортал НИПД",
+      "url": "https://map.gov.kz/",
+      "status": "Официальная картография и ортофото",
+      "description": "Государственный источник планов и ортофотоматериалов, включая масштаб 1:2000 для городов. Материалы полезны для проверки геометрии; подробная трёхмерная застройка всего Актау не подтверждена.",
+      "sourceIds": [
+        "city-nipd"
+      ]
+    },
+    {
+      "id": "2gis",
+      "title": "2ГИС — Актау",
+      "url": "https://2gis.kz/aktau",
+      "status": "Карта, справочник и отдельные 3D-здания",
+      "description": "Поставщик заявляет детальную карту и модели знаковых зданий. Интеграция возможна через предусмотренные поставщиком сервисы; модели и база в QALA Atlas не перенесены.",
+      "sourceIds": [
+        "city-2gis"
+      ]
+    },
+    {
+      "id": "google-3d",
+      "title": "Google Photorealistic 3D",
+      "url": "https://developers.google.com/maps/documentation/javascript/3d/coverage",
+      "status": "Покрытие Актау не подтверждено",
+      "description": "Глобальное наличие рельефа не означает 3D-покрытие зданий города. Допустимое использование связано с сервисом и его условиями; самостоятельная выгрузка готового города не получена.",
+      "sourceIds": [
+        "city-google-coverage",
+        "city-google-policy"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "city-name",
+      "label": "Город",
+      "value": "Актау, административный центр Мангистауской области",
+      "section": "identity",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-genplan"
+      ]
+    },
+    {
+      "id": "city-plan-years",
+      "label": "Горизонт генерального плана",
+      "value": "Исходный год: 2023 · первая очередь: 2028 · расчётный срок: 2040",
+      "section": "timeline",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-genplan"
+      ],
+      "note": "Периоды планирования не показывают фактическую готовность объектов сегодня."
+    },
+    {
+      "id": "city-water-systems",
+      "label": "Водоснабжение",
+      "value": "Три системы: питьевая вода; техническая и противопожарная; горячая вода",
+      "section": "services",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-genplan"
+      ],
+      "note": "Описание исходного состояния в генплане 2025 года, глава 10, §1, стр.18."
+    },
+    {
+      "id": "city-water-length",
+      "label": "Водопроводные сети",
+      "value": "318,3 км",
+      "section": "technical",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-genplan"
+      ],
+      "note": "Показатель исходного состояния генплана, стр.18. Это длина городских сетей, не трубопровода выбранного дома; актуальность на 2026 год отдельно не проверена."
+    },
+    {
+      "id": "city-sewer-length",
+      "label": "Канализационные сети КЖСА",
+      "value": "175,7 км",
+      "section": "technical",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-genplan"
+      ],
+      "note": "На балансе КЖСА по разделу исходного состояния генплана, стр.19. Не является исполнительной схемой сети."
+    },
+    {
+      "id": "city-sewer-stations",
+      "label": "Канализационные насосные станции",
+      "value": "46 КНС",
+      "section": "technical",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-genplan"
+      ],
+      "note": "Показатель раздела исходного состояния, стр.19. Дата утверждения документа — 2025, базовый год планирования — 2023."
+    },
+    {
+      "id": "city-sewer-topology",
+      "label": "Водоотведение города",
+      "value": "Смешанная самотечная и напорная схема; южно-центральная и северная системы",
+      "section": "services",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-genplan"
+      ],
+      "note": "Генплан, стр.19. Связь конкретного дома с КНС не установлена."
+    },
+    {
+      "id": "city-heat",
+      "label": "Теплоснабжение",
+      "value": "Централизованное от МАЭК и децентрализованное от отдельных источников",
+      "section": "services",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-genplan"
+      ],
+      "note": "Генплан, стр.22–23. Тип отопления выбранного дома определяется отдельно."
+    },
+    {
+      "id": "city-gas",
+      "label": "Газоснабжение",
+      "value": "Магистраль «Жанаозен — Актау», ГРС-1 и ГРС-2",
+      "section": "services",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-genplan"
+      ],
+      "note": "Описание городской системы, стр.23–24. Наличие газового ввода в выбранный дом не подтверждено."
+    },
+    {
+      "id": "city-kzsa-drinking",
+      "label": "КЖСА: распределение питьевой воды",
+      "value": "153,12 тенге/м³ без НДС",
+      "section": "services",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-kzsa-tariff-july"
+      ],
+      "note": "Публикация от 04.06.2026: с 01.07.2026. Это ставка услуги распределения, а не полный платёж за воду и не назначенный тариф дома."
+    },
+    {
+      "id": "city-kzsa-hot",
+      "label": "КЖСА: распределение горячей воды",
+      "value": "207,90 тенге/м³ без НДС",
+      "section": "services",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-kzsa-tariff-july"
+      ],
+      "note": "Публикация от 04.06.2026: с 01.07.2026. Применимость к дому и состав конечной стоимости не установлены."
+    },
+    {
+      "id": "city-kzsa-heat",
+      "label": "КЖСА: передача и распределение тепла",
+      "value": "1 689,37 тенге/Гкал без НДС",
+      "section": "services",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-kzsa-tariff-july"
+      ],
+      "note": "Публикация от 04.06.2026: с 01.07.2026. Это отдельная услуга передачи, не итоговый тариф отопления квартиры."
+    },
+    {
+      "id": "city-kzsa-technical",
+      "label": "КЖСА: распределение технической воды",
+      "value": "73,24 тенге/м³ без НДС",
+      "section": "services",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-kzsa-tariff-july"
+      ],
+      "note": "Публикация от 04.06.2026: с 01.07.2026. Применимость к конкретному дому не установлена."
+    },
+    {
+      "id": "city-kzsa-sewer-conflict",
+      "label": "КЖСА: тариф водоотведения требует сверки",
+      "value": "86,10 и 112,37 тенге/м³ без НДС — пересекающиеся публикации",
+      "section": "services",
+      "scope": "city",
+      "status": "conflict",
+      "sourceIds": [
+        "city-kzsa-tariff-may",
+        "city-kzsa-tariff-july"
+      ],
+      "note": "20.04.2026 объявлены 86,10 с 01.05.2026 на год; 04.06.2026 объявлены 112,37 с 01.07.2026. Последующее действие приказов не подтверждено, ставка для расчёта не выбрана."
+    },
+    {
+      "id": "city-mrek-residential",
+      "label": "МРЭК: бытовое электроснабжение",
+      "value": "23,15 тенге/кВт·ч без НДС",
+      "section": "services",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-mrek-tariffs",
+        "city-mrek-conclusion"
+      ],
+      "note": "С 01.10.2026 для бытовой категории потребителей МРЭК по публикации поставщика. Не назначается автоматически дому; тариф передачи отдельно не прибавляется."
+    },
+    {
+      "id": "city-kzsa-dispatch",
+      "label": "Диспетчерская КЖСА",
+      "value": "+7 (7292) 60-53-18 · +7 (7292) 60-53-16",
+      "section": "management",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-kzsa-contacts"
+      ],
+      "note": "Публичные рабочие контакты со страницы предприятия, проверены 26.11.2026."
+    },
+    {
+      "id": "city-kzsa-office",
+      "label": "КЖСА: адрес офиса",
+      "value": "Актау, 22 микрорайон, здание 43",
+      "section": "management",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-kzsa-contacts"
+      ]
+    },
+    {
+      "id": "city-epd-launch",
+      "label": "Единый платёжный документ",
+      "value": "Запуск в январе 2024; в публикации указаны МАЭК и КЖСА",
+      "section": "timeline",
+      "scope": "city",
+      "status": "official",
+      "sourceIds": [
+        "city-epd"
+      ],
+      "note": "Историческое сообщение акимата. Состав текущей квитанции конкретного дома этим не подтверждён."
+    }
+  ]
+}

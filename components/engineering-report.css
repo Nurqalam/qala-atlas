@@ -1,0 +1,43 @@
+.engineering-report { padding: 0 1rem 1rem; }
+.engineering-report-filters { display: flex; flex-wrap: wrap; align-items: start; gap: 1rem; margin: 0.75rem 0; }
+.engineering-report-filters .form-field:first-child { flex: 1 1 230px; min-width: 0; }
+.engineering-report-filters select { width: 100%; min-height: 4rem; }
+.engineering-report-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; flex-basis: 100%; }
+.engineering-report-print h2 { font-size: 1.2rem; margin-block: 0.8rem 0.35rem; }
+.engineering-report-print p { margin-block: 0.4rem; overflow-wrap: anywhere; }
+.engineering-report-group { margin-top: 1rem; }
+.engineering-report-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.6rem; margin: 0.75rem 0; }
+.engineering-report-counts > div { padding: 0.55rem 0.65rem; border: 1px solid var(--border, #dbe3e8); border-radius: 0.45rem; }
+.engineering-report-counts dt { font-size: 0.82rem; }
+.engineering-report-counts dd { margin: 0.15rem 0 0; font-size: 1.05rem; font-weight: 650; }
+.engineering-report-table { overflow-x: auto; margin: 0.95rem 0; }
+.engineering-report-table table { width: 100%; min-width: 640px; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+.engineering-report-table th { white-space: nowrap; overflow-wrap: normal; }
+.engineering-report-table caption { text-align: left; font-size: 1rem; font-weight: 650; padding-bottom: 0.4rem; }
+.engineering-report-table :is(th, td) { padding: 0.45rem; border-block-end: 1px solid var(--border, #dbe3e8); overflow-wrap: anywhere; }
+.engineering-report-table .engineering-report-open { color: inherit; font: inherit; text-align: left; text-decoration: underline; border: 0; background: none; padding: 0; }
+.engineering-report-original { display: block; font-weight: normal; margin-top: 0.25rem; }
+.engineering-report-notes { padding-inline-start: 1.25rem; font-size: 0.85rem; line-height: 1.5; }
+@media print {
+  @page { margin: 12mm; }
+  body:has(dialog[open] .engineering-report-print) { overflow: visible !important; background: white; }
+  body:has(dialog[open] .engineering-report-print) .city-app { display: block; height: auto; overflow: visible; }
+  body:has(dialog[open] .engineering-report-print) .city-app > :not(dialog:has(.engineering-report-print)),
+  dialog[open]:has(.engineering-report-print) > .modal-head,
+  .engineering-report-print ~ *, .engineering-report-filters, .engineering-report-original { display: none !important; }
+  dialog[open]:has(.engineering-report-print) {
+    position: static !important; display: block !important; inset: auto;
+    width: auto; max-width: none; height: auto; max-height: none; overflow: visible;
+    margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none;
+    color: black; background: white;
+  }
+  dialog[open]:has(.engineering-report-print)::backdrop { display: none; }
+  .engineering-report-print { width: auto; overflow: visible; }
+  .engineering-report-table { overflow: visible; }
+  .engineering-report-table table { min-width: 0; }
+  .engineering-report-table th { white-space: normal; }
+  .engineering-report-table caption, .engineering-report-print h3 { break-after: avoid; }
+  .engineering-report-table thead { display: table-header-group; }
+  .engineering-report-table tr { break-inside: avoid; }
+  .engineering-report-table .engineering-report-open { text-decoration: none; }
+}

@@ -1,0 +1,120 @@
+/* QALA Atlas • R13 */
+.city-app.workspace-shell:has([data-qa-map=yes]) .content:has([data-qa-map=yes]){padding:10px 15px 24px;max-width:none}
+.city-app.workspace-shell .aktau-explorer[data-qa-map=yes]>.aktau-heading{margin:0 0 9px;gap:10px;align-items:center}
+.city-app .aktau-explorer[data-qa-map=yes]>.aktau-heading h1{font-size:1.32rem;line-height:1.25}
+.city-app .aktau-explorer[data-qa-map=yes]>.aktau-heading p{display:none}
+.aktau-explorer[data-qa-map=yes] .aktau-layout{gap:12px;align-items:start}
+.aktau-explorer[data-qa-map=yes] .aktau-layout[data-card=false]{grid-template-columns:minmax(0,1fr)}
+.aktau-layout[data-card=false]>.aktau-card,.qa-filters[hidden],.qa-ribbon button[hidden]{display:none}
+.aktau-explorer[data-qa-map=yes] .aktau-card{border-radius:16px;padding:16px;max-height:calc(100dvh - 113px);overflow-y:auto;scrollbar-width:thin;box-shadow:0 5px 20px #083c4410}
+.aktau-explorer[data-qa-map=yes] .aktau-card h2{font-size:1.29rem;letter-spacing:-.03em;line-height:1.18}
+.aktau-explorer[data-qa-map=yes] .aktau-card .aktau-card-primary{margin:12px 0 5px}
+.aktau-explorer[data-qa-map=yes] .aktau-card .aktau-object-address{font-size:.8rem;line-height:1.35}
+.aktau-explorer[data-qa-map=yes] .aktau-map-panel{border-radius:15px;background:white;box-shadow:0 5px 20px #083c4410;overflow:visible;min-width:0}
+.aktau-explorer[data-qa-map=yes] .aktau-map-toolbar{padding:7px 10px;gap:6px;background:#fff;border-radius:15px 15px 0 0}
+.aktau-explorer[data-qa-map=yes] .aktau-map-toolbar .aktau-search{flex:1 1 180px;min-width:0;z-index:15}
+.aktau-explorer[data-qa-map=yes] .aktau-map-toolbar .aktau-layer-control{z-index:16}
+.aktau-explorer[data-qa-map=yes] .aktau-map-panel .aktau-city-scene{height:clamp(395px,calc(100dvh - 274px),990px);min-height:360px;isolation:isolate;z-index:0}
+.aktau-layout[data-light=night] .aktau-city-scene canvas{filter:brightness(.67) saturate(1.2) hue-rotate(17deg) contrast(1.08)}
+.aktau-explorer[data-qa-map=yes] .aktau-map-bottom{padding:6px 12px;font-size:.76rem}
+.qa-ribbon,.qa-entries,.qa-number{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.qa-ribbon{padding:6px 10px;border-top:1px solid #e3ecee;background:#f7fafb;border-bottom:1px solid #d6e2e4}
+.qa-ribbon select,.qa-ribbon button,.qa-entries button,.qa-icon,.qa-summary-close,.qa-number button{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:610;line-height:1.2;color:#224151;min-height:34px;border-radius:9px;padding:7px 10px;background:#fff;border:1px solid #d6e3e6;max-width:100%;cursor:pointer;min-width:0;flex:none}
+.qa-ribbon select{width:auto;max-width:170px;text-overflow:ellipsis;padding-right:5px}
+.qa-ribbon .qa-list-select{margin-left:auto}
+.qa-ribbon button[aria-pressed=true],.qa-ribbon button[aria-expanded=true],.qa-icon[aria-pressed=true],.qa-entries button[aria-pressed=true]{color:#fff;background:#0a5658;border-color:#0a5658}
+.qa-icon{width:38px;height:38px;padding:0}
+.qa-summary-close{float:right}
+.qa-ribbon button:hover,.qa-entries button:hover,.qa-icon:hover,.qa-summary-close:hover,.qa-number button:hover{background:#daf2ee;color:#055853}
+.qa-brief{display:grid;gap:8px;margin-bottom:14px;font-size:.875rem}
+.qa-save{color:#146b65;font-weight:650;display:block;font-size:.85rem;padding:7px 1px}
+.qa-save[aria-pressed=true]{color:#805719}
+.qa-works{display:grid;background:#f4f8f9;border-radius:12px;padding:10px 12px 4px;gap:4px}
+.qa-works strong,.qa-works button,.qa-line,.qa-list button{display:flex;align-items:center;gap:8px}
+.qa-works button,.qa-list button{justify-content:space-between;text-align:left;line-height:1.4;padding:8px 0;border-top:1px solid #dce6ea;font-weight:570;color:#173d4b;overflow-wrap:anywhere}
+.qa-works button small{display:block;font-size:.8rem;color:#805219;margin-top:4px}
+.qa-works button svg,.qa-list button svg{flex:none}
+.qa-works button:hover,.qa-list button:hover,.qa-save:hover{text-decoration:underline}
+.qa-line{border-radius:9px;padding:10px;color:#0a645e;border:1px solid #b9dcd8;font-weight:650;text-align:left;background:#f0faf7}
+.qa-line:hover,.qa-floor button:hover{background:#d9f2ed}
+.qa-line small{margin-left:auto;font-size:13px}
+.qa-metric{border-left:3px solid #0a756b;padding:6px 10px;background:#f5f8fa;border-radius:4px;color:#294b59}
+.qa-list{line-height:1.45}
+.qa-list summary{cursor:pointer;font-weight:630;color:#193a49;padding:6px 0}
+.qa-list button{width:100%;font-size:13px}
+.qa-facts,.qa-cut small{color:#526b7a;font-size:.8rem}
+.qa-cut{padding:10px;background:#edf4f4;border-radius:12px}
+.qa-entries button{font-size:12px;padding:8px 6px;flex:auto}
+.qa-section{display:grid;grid-template-columns:46% 1fr;gap:9px;margin:14px 0 6px;align-items:start}
+.qa-building{border-top:7px solid #365461;box-shadow:4px 3px 0 #93aab0;transform:skewY(-3deg)}
+.qa-building button,.qa-floor button{padding:5px;border-bottom:1px solid #aec5c9;display:flex;align-items:center;justify-content:space-between;min-height:30px;width:100%;font-size:13px;font-weight:650;background:#fff}
+.qa-building button:hover,.qa-building button[aria-pressed=true]{background:#09655f;color:white}
+.qa-windows{display:flex;gap:3px;width:73%}
+.qa-windows i{background:#5b7e8e;flex:1;height:11px;box-shadow:inset 1px 2px #426375}
+.qa-building button[aria-pressed=true] i{background:#ffe3a1;box-shadow:none}
+.qa-floor button{background:white;color:#0a5855;padding:8px 7px;text-align:left;gap:3px;border-radius:7px;margin-bottom:4px;flex-wrap:wrap}
+.qa-floor button small{font-size:.73rem}
+body:has(.aktau-layout[data-expand=true]){overflow:hidden}
+.city-app .aktau-explorer[data-qa-map=yes] .aktau-layout[data-expand=true]{position:fixed;inset:0;z-index:170;background:#f3f7f7;padding:6px;overflow:auto;overscroll-behavior:contain}
+.city-app .aktau-explorer .aktau-layout[data-expand=true] .aktau-city-scene{height:calc(100dvh - 157px)}
+.city-app .aktau-layout[data-expand=true] .aktau-card{max-height:calc(100dvh - 14px)}
+.city-app .aktau-layout[data-expand=true] .aktau-map-toolbar{position:sticky;top:0;z-index:25}
+.city-app.workspace-shell .content:has(.house-passport){padding-top:10px}
+.city-app.workspace-shell:has(.house-passport) .workspace-context-trail{margin-bottom:0;padding-block:3px;min-height:34px}
+.city-app.workspace-shell .house-passport .hp-header{padding:10px 14px;gap:10px}
+.city-app.workspace-shell .house-passport .hp-house-title h1{font-size:clamp(1.15rem,1.7vw,1.48rem)}
+.city-app.workspace-shell .house-passport .hp-house-title>.hp-eyebrow{display:none}
+.city-app.workspace-shell .house-passport .hp-header-actions .button{font-size:.83rem;min-height:36px}
+.city-app.workspace-shell .house-passport .hp-content-heading{scroll-margin-top:95px}
+.qa-number{padding:8px 1px;gap:8px;font-size:.84rem;font-weight:550;color:#294652}
+.qa-number input{width:160px;min-height:36px;border-radius:8px;border:1px solid #c2d5da;padding:5px 9px;background:white;color:#123843}
+@media(max-width:1020px){
+.city-app .aktau-explorer[data-qa-map=yes] .aktau-layout{grid-template-columns:minmax(0,1fr)}
+.city-app .aktau-explorer[data-qa-map=yes] .aktau-card{max-height:none}
+.city-app .aktau-explorer[data-qa-map=yes] .aktau-layout[data-card=true] .aktau-city-scene{height:48dvh;min-height:300px}
+}
+@media(max-width:720px){
+.city-app.workspace-shell:has(.house-passport,.aktau-layout) .workspace-topbar .topbar-left{flex:0 0 auto}
+.city-app.workspace-shell:has(.house-passport,.aktau-layout) .workspace-topbar .top-breadcrumb{display:none}
+.city-app.workspace-shell:has(.house-passport,.aktau-layout) .workspace-topbar-actions{flex:1 1 auto;justify-content:end}
+.city-app.workspace-shell:has(.house-passport,.aktau-layout) .workspace-admin-link{width:34px;overflow:hidden;white-space:nowrap;font-size:0;gap:0}
+.city-app.workspace-shell:has(.house-passport,.aktau-layout) .workspace-admin-link svg{flex:none}
+.city-app.workspace-shell:has(.house-passport,.aktau-layout) .workspace-account-link{font-size:0;width:32px;padding:0}
+.city-app.workspace-shell:has(.house-passport,.aktau-layout) .workspace-account-link:after{content:'Я';font-size:14px;color:#07645e;font-weight:700}
+.city-app.workspace-shell:has(.house-passport) .workspace-context-crumbs{display:none}
+.city-app.workspace-shell .content:has(.house-passport,.aktau-layout){padding:8px}
+.city-app .aktau-explorer[data-qa-map=yes] .aktau-heading-actions .button{font-size:.76rem;padding:6px 7px;min-height:35px;flex:1 0 auto}
+.city-app .aktau-explorer[data-qa-map=yes] .aktau-heading{flex-wrap:wrap}
+.city-app .aktau-explorer[data-qa-map=yes] .aktau-map-toolbar .aktau-search{flex-basis:100%}
+.city-app .aktau-explorer[data-qa-map=yes] .aktau-map-toolbar{gap:4px;padding:6px}
+.city-app .aktau-explorer[data-qa-map=yes] .aktau-map-toolbar .button{padding:5px 8px}
+.city-app .aktau-explorer[data-qa-map=yes] .aktau-map-toolbar .qa-icon{width:34px;height:36px}
+.city-app .aktau-explorer[data-qa-map=yes] .aktau-map-panel .aktau-city-scene{min-height:330px;height:54dvh}
+.city-app .aktau-explorer[data-qa-map=yes] .aktau-layout[data-expand=true] .aktau-city-scene{height:calc(100dvh - 258px)}
+.qa-ribbon{padding:5px 6px;gap:4px}
+.qa-ribbon select,.qa-ribbon button{font-size:12px;padding:6px;min-height:35px}
+.qa-ribbon .qa-list-select{margin:0;max-width:115px}
+.city-app.workspace-shell .house-passport .hp-header{display:flex;flex-wrap:wrap;padding:10px;gap:7px}
+.city-app.workspace-shell .house-passport .hp-house-title{flex:1 1 70%}
+.city-app.workspace-shell .house-passport .hp-header-actions{display:flex;flex-wrap:wrap;flex:1 1 100%;gap:5px}
+.city-app.workspace-shell .house-passport .hp-header-actions .button{font-size:12px;padding:5px 7px;min-height:35px}
+.city-app.workspace-shell .house-passport .hp-quick-sections{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;max-width:100%}
+.city-app.workspace-shell .house-passport .hp-quick-sections button{flex:none;white-space:nowrap}
+.city-app .accounting-allocation .accounting-allocation-scroll table{font-size:12px}
+.city-app .accounting-allocation .accounting-allocation-scroll :is(td,th){padding:7px}
+}
+@media print{.qa-number,.qa-ribbon,.qa-icon{display:none!important}}
+
+@media(min-width:1030px){
+ .city-app .aktau-explorer[data-qa-map=yes]>.aktau-heading .aktau-heading-actions{display:flex;flex-wrap:wrap;max-width:none;width:auto;gap:7px}
+ .city-app .aktau-explorer[data-qa-map=yes]>.aktau-heading .aktau-heading-actions>.button{flex:none;min-height:36px}
+ .city-app .aktau-explorer[data-qa-map=yes] .aktau-layout[data-expand=false] .aktau-city-scene{height:clamp(390px,calc(100dvh - 259px),1050px)}
+}
+.city-app.workspace-shell .hop-house-select{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.city-app.workspace-shell .hop-house-select select{border:1px solid #cfdee0;padding:6px 9px;border-radius:8px;min-width:0;max-width:100%;background:#fff}
+.city-app.workspace-shell .workspace-context-crumbs li:not(:last-child):after{content:'›';font-size:16px;color:#568287;margin-inline:3px}
+.city-app.workspace-shell .workspace-context-crumbs li[aria-current=page]:only-child{display:none}
+@media(max-width:410px){
+ .city-app .house-passport .hp-quick-sections{mask-image:linear-gradient(90deg,#000 92%,transparent)}
+ .city-app.workspace-shell .house-passport .hp-header-actions .hp-header-more summary{font-size:.78rem;padding:6px}
+}

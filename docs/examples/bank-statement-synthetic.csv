@@ -1,0 +1,4 @@
+date;description;reference;amount;balance
+2026-11-02;"Синтетическое ""поступление""; учебные данные";SYNTHETIC-RUN-income;+1000,00;1000,00
+2026-11-03;Синтетический расход;SYNTHETIC-RUN-expense;-250,00;750,00
+2026-11-04;Синтетическая комиссия;SYNTHETIC-RUN-fee;-10,00;740,00

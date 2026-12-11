@@ -1,0 +1,26 @@
+.estimate-summary { margin:12px 0; border:1px solid #dce4ec; border-radius:10px; background:#fff; color:#243647; font-size:16px; overflow:hidden; }
+.estimate-summary header { display:flex; gap:12px; align-items:center; padding:16px; border-bottom:1px solid #e2e8ee; }
+.estimate-summary header>div { display:grid; gap:4px; flex:1; min-width:0; }
+.estimate-summary header span,.estimate-summary header small { color:#607180; font-size:14px; }
+.estimate-summary button { background:transparent; border:0; text-align:left; padding:0; font:inherit; color:#176f9d; cursor:pointer; overflow-wrap:anywhere; }
+.estimate-summary header button,.estimate-summary header h4 { font-size:17px; font-weight:650; margin:0; }
+.estimate-summary-totals { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.estimate-summary-totals>div { display:grid; gap:8px; padding:17px; border-right:1px solid #e2e8ee; }
+.estimate-summary-totals>div:last-child { border-right:0; }
+.estimate-summary-totals span { font-size:14px; color:#607180; }
+.estimate-summary-totals strong { font-size:19px; overflow-wrap:anywhere; }
+.estimate-summary-totals .has-difference { background:#fff8eb; color:#8b5412; }
+.estimate-summary-meta { display:flex; flex-wrap:wrap; gap:8px 20px; padding:0 17px 15px; color:#607180; font-size:14px; }
+.estimate-summary details { border-top:1px solid #e2e8ee; padding:13px 17px; }
+.estimate-summary details summary { cursor:pointer; font-size:14px; font-weight:600; }
+.estimate-summary-issues summary { color:#8b5412; }
+.estimate-summary-issues summary svg { display:inline; vertical-align:middle; margin-right:7px; }
+.estimate-summary-issues ul { font-size:14px; padding-left:20px; line-height:1.6; }
+.estimate-summary-calculation p { margin:14px 0; font-size:14px; color:#607180; }
+.estimate-summary-table { overflow:auto; max-height:360px; }
+.estimate-summary table { width:100%; border-collapse:collapse; font-size:14px; }
+.estimate-summary th,.estimate-summary td { text-align:left; padding:10px 9px; border-bottom:1px solid #e2e8ee; vertical-align:top; }
+.estimate-summary th { font-weight:600; background:#f6f8fb; }
+.estimate-summary td small { display:block; font-size:13px; color:#657786; margin-top:5px; }
+.estimate-summary-base { display:flex; justify-content:space-between; gap:12px; padding-top:16px; font-size:14px; }
+@media(max-width:650px) { .estimate-summary-totals { grid-template-columns:1fr; } .estimate-summary-totals>div { grid-template-columns:1fr 1fr; border-right:0; border-bottom:1px solid #e2e8ee; } .estimate-summary-totals strong { text-align:right; } }

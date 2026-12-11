@@ -1,0 +1,45 @@
+.aktau-city-scene{position:relative;isolation:isolate;overflow:hidden;height:100%;min-height:0;min-width:0;width:100%;background:#eaf0f6;border-radius:inherit;color:#294e70}
+.aktau-webgl-host,.aktau-cpu-map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.aktau-cpu-map{touch-action:none;cursor:grab;outline:none}
+.aktau-webgl-host canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.aktau-cpu-map:focus-visible,.aktau-webgl-host canvas:focus-visible{outline:3px solid #2477b8;outline-offset:-3px}
+.aktau-scene-caption{position:absolute;top:16px;left:16px;pointer-events:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 100px);font-size:14px;font-weight:700;line-height:1.45;z-index:3}
+.aktau-scene-caption>span{padding:8px 11px;border:1px solid #c6d7e6;background:#fffffff2;border-radius:8px;box-shadow:0 3px 12px #1e487510}
+.aktau-scene-loading{display:flex;gap:7px;align-items:center;color:#58758e;font-weight:450;font-size:13px}
+.aktau-scene-presets{position:absolute;top:65px;left:16px;display:flex;flex-wrap:wrap;gap:5px;z-index:3;max-width:calc(100% - 90px)}
+.aktau-scene-presets button{display:flex;align-items:center;gap:6px;border:1px solid #c4d6e8;padding:8px 11px;background:#ffffffed;color:#315c82;border-radius:7px;font-size:14px;font-weight:600;line-height:1.3;cursor:pointer;box-shadow:0 2px 5px #224b7010}
+.aktau-scene-presets button:hover{background:#edf6ff;border-color:#7ea9cd}
+.aktau-scene-presets button:focus-visible,.aktau-north-control:focus-visible,.aktau-territory-overview:focus-visible{outline:3px solid #257cc6;outline-offset:2px}
+.aktau-north-control{position:absolute;top:16px;right:16px;width:53px;display:grid;place-items:center;gap:2px;padding:8px 3px;background:#ffffffee;border:1px solid #c6d7e6;border-radius:10px;color:#315c82;font-size:12px;cursor:pointer;z-index:3;box-shadow:0 3px 12px #1e487510}
+.aktau-north-control svg{height:28px;width:20px}
+.aktau-scene-controls{position:absolute;right:16px;bottom:56px;display:flex;flex-direction:column;padding:5px;border:1px solid #c6d7e6;background:#fffffff5;border-radius:11px;box-shadow:0 4px 20px #1f4d7520;z-index:3}
+.aktau-scene-controls button{display:grid;place-items:center;height:39px;width:39px;border:0;border-radius:7px;color:#315c82;background:none;cursor:pointer}
+.aktau-scene-controls button:hover{background:#e9f3fc;color:#1c6db8}
+.aktau-scene-controls button:focus-visible{outline:2px solid #2477b8;outline-offset:-2px}
+.aktau-scene-controls button:disabled{opacity:.35;cursor:default}
+.aktau-scene-controls>span{height:1px;background:#d7e2ee;margin:4px}
+.aktau-point-layer{position:absolute;inset:0;pointer-events:none;z-index:2}
+.aktau-map-point{position:absolute;display:flex;align-items:center;gap:0;transform:translate(-50%,-50%);height:34px;max-width:240px;padding:0;border:0;border-radius:18px;background:transparent;pointer-events:auto;cursor:pointer;font-family:inherit;font-size:13px;font-weight:650;line-height:1.25;text-align:left;filter:drop-shadow(0 2px 4px #153b5e30)}
+.aktau-map-point.is-geometry-target{pointer-events:none}
+.aktau-map-point.is-geometry-target .aktau-point-marker,.aktau-map-point.is-geometry-target .aktau-point-label{pointer-events:auto}
+.aktau-map-point:hover,.aktau-map-point:focus-visible{z-index:5}
+.aktau-map-point:focus-visible{outline:3px solid #245c95;outline-offset:3px}
+.aktau-point-marker{position:relative;display:grid;flex:none;place-items:center;width:32px;height:32px;border:2px solid white;border-radius:50%;color:#fff;z-index:1}
+.aktau-point-label{display:none;max-width:195px;padding:7px 11px 7px 14px;margin-left:-7px;border:1px solid #d3e1ec;border-left:0;background:#fff;border-radius:0 7px 7px 0;color:#264a6c;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.aktau-map-point.with-label .aktau-point-label,.aktau-map-point:hover .aktau-point-label,.aktau-map-point:focus-visible .aktau-point-label{display:block}
+.aktau-map-point.with-label{transform:translate(-16px,-50%)}
+.aktau-map-point:not(.with-label):hover,.aktau-map-point:not(.with-label):focus-visible{transform:translate(-16px,-50%)}
+.aktau-map-point.is-house .aktau-point-marker{width:37px;height:37px;border-width:3px;box-shadow:0 0 0 4px #1c6bc31a}
+.aktau-map-point.is-house .aktau-point-label{padding:9px 12px 9px 17px;border-color:#8cafd4;font-size:14px}
+.aktau-territory-overview{position:absolute;bottom:80px;left:16px;width:126px;padding:0;border:1px solid #bfd2e4;border-radius:9px;background:#f5f9fded;color:#4b6b88;cursor:pointer;overflow:hidden;box-shadow:0 3px 13px #244c7314;z-index:3}
+.aktau-territory-overview>span{display:block;padding:7px 4px;border-bottom:1px solid #d6e3ee;font-size:12px;font-weight:600;background:#ffffffed}
+.aktau-territory-overview svg{display:block;width:100%;height:125px}
+.aktau-territory-overview:hover{border-color:#6297c2;background:#f8fbff}
+.aktau-map-scale{position:absolute;left:17px;bottom:47px;display:flex;flex-direction:column;gap:3px;pointer-events:none;color:#315776;font-size:12px;font-weight:600;z-index:3;text-shadow:0 1px #fff,1px 0 #fff,-1px 0 #fff,0 -1px #fff}
+.aktau-map-scale i{display:block;border:2px solid #315776;border-top:0;height:5px;box-shadow:0 1px 0 1px #ffffffb0}
+.aktau-map-help{position:absolute;bottom:13px;left:14px;max-width:calc(100% - 30px);padding:5px 8px;border-radius:5px;pointer-events:none;font-size:12px;line-height:1.5;background:#f9fcffed;color:#4c6c87;z-index:3}
+.aktau-map-tooltip{position:absolute;z-index:4;max-width:245px;padding:10px 13px;border-radius:8px;background:#163e60f2;color:white;box-shadow:0 3px 14px #163d6824;font-size:14px;font-weight:500;line-height:1.45;pointer-events:none;overflow-wrap:anywhere}
+.aktau-map-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.aktau-territory-overview{width:103px}.aktau-territory-overview svg{height:104px}.aktau-territory-overview>span{font-size:11px}.aktau-scene-presets{top:61px;gap:4px}.aktau-scene-presets button{font-size:13px;padding:7px 8px}.aktau-point-label{max-width:150px}}
+@media(max-width:700px){.aktau-city-scene{min-height:0}.aktau-scene-caption{top:12px;left:12px;font-size:13px;gap:5px}.aktau-scene-caption>span{padding:6px 8px}.aktau-scene-loading{display:none}.aktau-scene-presets{left:12px;top:52px;max-width:calc(100% - 24px)}.aktau-scene-presets button{padding:7px 8px}.aktau-north-control{right:10px;top:10px;width:42px;padding:5px 2px}.aktau-north-control svg{height:22px}.aktau-north-control span{font-size:11px}.aktau-scene-controls{right:10px;bottom:70px}.aktau-scene-controls button{height:36px;width:36px}.aktau-territory-overview{display:none}.aktau-map-scale{bottom:58px;left:13px}.aktau-map-help{max-width:calc(100% - 78px);font-size:12px;bottom:10px;left:10px}.aktau-map-tooltip{max-width:200px;font-size:13px}.aktau-point-label{max-width:140px}.aktau-map-point.is-house .aktau-point-label{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.aktau-scene-loading svg{animation:none}}

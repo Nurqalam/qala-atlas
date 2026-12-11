@@ -1,0 +1,2 @@
+id;typeId;name;parentId;description;source;data.capacity;data.condition
+HVAC-OFFICE-01;hop_network_asset;Вентиляция офиса · учебная;CS28-OFFICE;УЧЕБНЫЙ ДОКУМЕНТ. НЕ ДЛЯ РЕАЛЬНЫХ ОПЕРАЦИЙ;Учебный импорт 0.28;Условная установка 4000 м³/ч;Учебное обслуживание

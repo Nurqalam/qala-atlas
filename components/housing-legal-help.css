@@ -1,0 +1,11 @@
+.housing-legal-help{margin:1rem 0;padding:1rem 1.25rem;border:1px solid #cddbe8;border-radius:14px;background:#f5f9fd;color:#24364c}
+.housing-legal-help summary{cursor:pointer;font-size:1rem;font-weight:650}
+.housing-legal-help p{font-size:1rem;line-height:1.65;margin:.8rem 0}
+.housing-legal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:1rem 0}
+.housing-legal-grid section{padding:1rem;background:#fff;border:1px solid #dce5ed;border-radius:10px}
+.housing-legal-grid h3{font-size:1rem;margin:0}
+.housing-legal-grid a{font-size:.875rem;color:#075da8;text-decoration:underline;text-underline-offset:3px}
+.housing-legal-help .housing-legal-method{font-size:.875rem;color:#4b6078}
+.notification-button{position:relative}.notification-button b{position:absolute;top:-3px;right:-3px;min-width:17px;padding:2px;border-radius:9px;background:#1262a6;color:#fff;font-size:.7rem;line-height:1.1}
+.workspace-sync{font-size:.875rem;color:#52677c;white-space:nowrap}.workspace-sync.sync-retrying{color:#9b5415}
+@media(max-width:900px){.workspace-sync{display:none}.housing-legal-grid{grid-template-columns:1fr}}

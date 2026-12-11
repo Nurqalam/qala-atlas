@@ -1,0 +1,3 @@
+DROP INDEX `member_workspace_principal_unique`;--> statement-breakpoint
+CREATE UNIQUE INDEX `member_workspace_principal_organization_unique` ON `workspace_members` (`workspace_id`,`principal_id`,`organization_id`) WHERE "workspace_members"."organization_id" IS NOT NULL;--> statement-breakpoint
+CREATE UNIQUE INDEX `member_workspace_principal_individual_unique` ON `workspace_members` (`workspace_id`,`principal_id`) WHERE "workspace_members"."organization_id" IS NULL;

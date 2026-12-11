@@ -1,0 +1,68 @@
+// Run only against the isolated local Sites preview. Headers simulate dispatch
+// identities to exercise the real routes, local D1 SQL and local R2 storage.
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+const base=process.env.QALA_TEST_BASE||'http://127.0.0.1:4173';
+if(!/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(base)) throw new Error('Smoke tests require an isolated loopback preview');
+const run=crypto.randomUUID();
+const userA={'oai-authenticated-user-id':`qa-a-${run}`,'oai-authenticated-user-email':'qa-a@qala.test'};
+const userB={'oai-authenticated-user-id':`qa-b-${run}`,'oai-authenticated-user-email':'qa-b@qala.test'};
+const checks=[];
+const check=(name,fn)=>{fn();checks.push({name,result:'PASS'});console.log('PASS '+name)};
+async function get(path,headers=userA){const res=await fetch(base+path,{headers});return {res,body:await res.json()};}
+async function mutate(body,headers=userA){const res=await fetch(base+'/api/workspace',{method:'POST',headers:{...headers,'Content-Type':'application/json',Origin:base},body:JSON.stringify(body)});return {res,body:await res.json()};}
+const initial=await get('/api/workspace');
+check('authenticated seed and graph loaded',()=>{assert.equal(initial.res.status,200);assert.equal(initial.body.state.entities.length,54);assert.equal(initial.body.state.relations.length,62)});
+const payload={typeId:'building',name:'HTTP QA building',parentId:'city-1',description:'Synthetic validation object',address:'Учебный адрес',status:'planned',visibility:'staff',data:{},source:'Automated local QA'};
+const created=await mutate({action:'entity.create',entity:payload});
+check('entity create commits to D1',()=>assert.equal(created.res.status,200));
+const entity=created.body.state.entities.find(e=>e.name===payload.name);
+const reload=await get('/api/workspace');
+check('created entity survives a new GET',()=>assert.ok(reload.body.state.entities.some(e=>e.id===entity.id)));
+const edited=await mutate({action:'entity.update',id:entity.id,version:entity.version,patch:{name:'HTTP QA building edited'}});
+check('edit appends provenance history',()=>{assert.equal(edited.res.status,200);assert.equal(edited.body.state.audit.at(-1).action,'entity.update');assert.equal(edited.body.state.audit.at(-1).previous.name,payload.name)});
+const stale=await mutate({action:'entity.update',id:entity.id,version:entity.version,patch:{name:'Stale change'}});
+check('stale object version is rejected',()=>assert.equal(stale.res.status,409));
+const version=edited.body.state.entities.find(e=>e.id===entity.id).version;
+const cycle=await mutate({action:'entity.update',id:entity.id,version,patch:{parentId:entity.id}});
+check('hierarchy cycle is rejected',()=>assert.equal(cycle.res.status,422));
+const noRef=await mutate({action:'relation.create',relation:{fromId:entity.id,toId:'missing-id',type:'supplies',label:'Invalid target',source:'QA'}});
+check('relation to unknown object is rejected',()=>assert.equal(noRef.res.status,404));
+const foreign=await mutate({action:'entity.update',id:entity.id,version,patch:{name:'Cross-account attempt'}},userB);
+check('other account cannot mutate this object',()=>assert.equal(foreign.res.status,404));
+const crossOrigin=await fetch(base+'/api/workspace',{method:'POST',headers:{...userA,'Content-Type':'application/json',Origin:'https://other.test'},body:JSON.stringify({action:'entity.update',id:entity.id,version,patch:{name:'Cross-origin attempt'}})});
+check('cross-origin write rejected',()=>assert.equal(crossOrigin.status,403));
+const fakeDocument=await mutate({action:'document.add',document:{}});
+check('client cannot forge uploaded-file metadata',()=>assert.equal(fakeDocument.res.status,403));
+const newType=await mutate({action:'type.create',definition:{id:'qa_pump',label:'Учебный насос',plural:'Учебные насосы',icon:'Boxes',color:'#168b75',fields:[]}});
+check('type constructor persists a new type',()=>assert.equal(newType.res.status,200));
+const field=await mutate({action:'type.field.add',typeId:'qa_pump',field:{key:'power',label:'Мощность',type:'number',section:'technical',unit:'кВт'}});
+check('schema extension persists without SQL migration',()=>assert.equal(field.res.status,200));
+const malformed=await mutate({action:'entity.create',entity:{...payload,typeId:'qa_pump',data:{power:'not a number'}}});
+check('custom fields validated server-side',()=>assert.equal(malformed.res.status,422));
+const workResponse=await mutate({action:'work.create',work:{entityId:entity.id,title:'QA planned work',description:'Local synthetic work',status:'planned',priority:'normal',contractorId:null,dueDate:'2026-12-31',plannedAmount:1500,actualAmount:0,source:'QA'}});
+check('work order create',()=>assert.equal(workResponse.res.status,200));
+let work=workResponse.body.state.works.find(w=>w.title==='QA planned work');
+const skip=await mutate({action:'work.update',id:work.id,version:work.version,status:'completed'});
+check('work cannot skip acceptance',()=>assert.equal(skip.res.status,422));
+for(const status of ['in_progress','acceptance','completed']){const result=await mutate({action:'work.update',id:work.id,version:work.version,status,...(status==='completed'?{acceptanceBasis:'QA local acceptance record'}:{})});check('work stage '+status,()=>assert.equal(result.res.status,200));work=result.body.state.works.find(w=>w.id===work.id);}
+check('acceptance is timestamped',()=>assert.ok(work.acceptedAt));
+const upload=new FormData();const text='QALA local upload roundtrip '+run;upload.set('file',new File([text],'qa-document.txt',{type:'text/plain'}));upload.set('entityId',entity.id);upload.set('title','QA roundtrip file');upload.set('category','Прочее');upload.set('visibility','staff');
+const uploadResponse=await fetch(base+'/api/documents',{method:'POST',headers:{...userA,Origin:base},body:upload});const uploaded=await uploadResponse.json();
+check('document upload stores file and record',()=>assert.equal(uploadResponse.status,200));
+const doc=uploaded.state.documents.find(d=>d.title==='QA roundtrip file');
+const download=await fetch(base+'/api/documents/'+doc.id,{headers:userA});
+const downloaded=await download.text();
+check('R2 download is byte-exact and attachment-only',()=>{assert.equal(download.status,200);assert.equal(downloaded,text);assert.match(download.headers.get('content-disposition'),/^attachment/)});
+const foreignDoc=await fetch(base+'/api/documents/'+doc.id,{headers:userB});
+check('cross-account document download rejected',()=>assert.equal(foreignDoc.status,404));
+const exported=await get('/api/export');
+check('JSON export has explicit format and binary-file scope',()=>{assert.equal(exported.body.format,'qala-atlas-json');assert.equal(exported.body.binaryFilesIncluded,false);assert.ok(exported.body.state.entities.some(e=>e.id===entity.id))});
+const demoDoc=initial.body.state.documents[0];const demo=await fetch(base+'/api/documents/'+demoDoc.id,{headers:userA});const demoText=await demo.text();
+check('demo document explicitly states fictional evidence',()=>{assert.equal(demo.status,200);assert.match(demoText,/ДЕМОНСТРАЦИОННЫЙ ДОКУМЕНТ/)});
+const final=await get('/api/workspace');
+check('rejected writes did not corrupt final state',()=>assert.equal(final.body.state.entities.find(e=>e.id===entity.id).name,'HTTP QA building edited'));
+const report={suite:'actual-preview-http-d1-r2',at:new Date().toISOString(),checks,passed:checks.length,failed:0,environment:'local managed preview; two simulated dispatch identities; no production writes'};
+await mkdir('outputs',{recursive:true});
+await writeFile('outputs/http-smoke-report.json',JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({passed:checks.length,failed:0}));

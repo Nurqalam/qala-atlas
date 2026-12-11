@@ -1,0 +1,24 @@
+QALA Atlas — Aktau open geographic database
+Dataset: aktau-overture-2026-11-18-osm-boundary-v1
+
+This geographic database and its adaptations are made available under the
+Open Database License (ODbL) 1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Attribution:
+© OpenStreetMap contributors
+Overture Maps Foundation
+Microsoft ML Building Footprints (via the Overture buildings theme)
+TomTom (via the Overture transportation theme)
+
+OpenStreetMap copyright and attribution:
+https://www.openstreetmap.org/copyright
+
+Overture source attribution and licensing:
+https://docs.overturemaps.org/attribution/
+
+See manifest.json and provenance.json for the release, source snapshots,
+selection and transformation rules, source URLs, input hashes, and limitations.
+The release date is not the date of imagery capture or ground verification.
+There is no private operational, ownership, account, or utility data in this
+geographic database. Application code is separate from this database.

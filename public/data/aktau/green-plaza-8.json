@@ -1,0 +1,825 @@
+{
+  "schemaVersion": 1,
+  "id": "green-plaza-8",
+  "title": "Green Plaza · дом 8",
+  "address": "Актау, 17-й микрорайон, дом 8",
+  "district": "17-й микрорайон",
+  "featureId": "overture:ae270f99-39ae-42e9-b53b-ce37373a00ac",
+  "complexFeatureIds": [
+    "overture:199ba340-4f81-44dd-84fd-0b029a991e39",
+    "overture:2d5fbf53-f8f3-4b8c-a387-696f07666897",
+    "overture:595e5038-27ac-4259-949c-1f5187823c5d",
+    "overture:ae270f99-39ae-42e9-b53b-ce37373a00ac",
+    "overture:afcabe6e-b38f-4b3a-ae3e-0e28a8792f90"
+  ],
+  "checkedAt": "2026-11-26",
+  "intro": "Жилой дом в 17-м микрорайоне Актау, рядом с Halyk Arena. Адрес и связь с ОСИ найдены в официальных публикациях; геометрия и этажность — в открытой карте. Ниже отдельно показаны сведения о самом доме, всём комплексе и соседней инфраструктуре.",
+  "photo": {
+    "url": "/data/aktau/evidence/green-plaza-courtyard-preview.jpeg",
+    "sourceId": "gov-yard",
+    "caption": "Двор комплекса Green Plaza. Фото пресс-службы акимата Актау, 10.04.2025. Конкретный корпус на снимке не установлен."
+  },
+  "sources": [
+    {
+      "id": "gov-yard",
+      "title": "Озеленение двора Green Plaza: публикация акимата",
+      "publisher": "Акимат города Актау",
+      "url": "https://www.gov.kz/org/akimat-goroda-aktau/press/news/details/973305?lang=kk",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "publishedAt": "2025-04-10",
+      "note": "Материал на казахском языке. Относится к комплексу в целом; фотография не идентифицирует конкретно дом 8."
+    },
+    {
+      "id": "rsp-fire-plan",
+      "title": "План профилактического контроля МЧС на I полугодие 2025",
+      "publisher": "Реестр обязательных требований / МЧС Республики Казахстан",
+      "url": "https://rsp.gov.kz/kz/plan/search?page=929&period=1+%D0%BF%D0%BE%D0%BB%D1%83%D0%B3%D0%BE%D0%B4%D0%B8%D0%B5+2025+%D0%B3%D0%BE%D0%B4%D0%B0&sphere=%D0%B2+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%B8+%D0%BF%D0%BE%D0%B6%D0%B0%D1%80%D0%BD%D0%BE%D0%B9+%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D0%B8",
+      "kind": "registry",
+      "checkedAt": "2026-11-26",
+      "publishedAt": "2024-10-30",
+      "note": "Строки 9281–9284: дома 8, 9, 10, 11 и ОСИ. Это план, а не акт проведённой проверки и не заключение об аварийности."
+    },
+    {
+      "id": "gov-address-2020",
+      "title": "Адреса домов ЖК в сообщении об избирательных участках",
+      "publisher": "Акимат Мангистауской области",
+      "url": "https://www.gov.kz/org/mangystau/documents/details/85886?lang=ru",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "publishedAt": "2020-11-05",
+      "note": "Исторический официальный документ подтверждает наименование ЖК и адрес дома. Сведения об участке не выдаются за действующие."
+    },
+    {
+      "id": "gov-referendum-2024",
+      "title": "Границы участков референдума 2024 года",
+      "publisher": "Акимат Мангистауской области",
+      "url": "https://www.gov.kz/org/mangystau/documents/details/719292?lang=ru",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "publishedAt": "2024-09-10",
+      "note": "Дом 8 в 17 микрорайоне указан в участке №252, расположенном в Halyk Arena. Документ относится к референдуму 2024 года."
+    },
+    {
+      "id": "gov-heat-2021",
+      "title": "Регистр субъектов естественных монополий на 01.02.2021",
+      "publisher": "Комитет по регулированию естественных монополий",
+      "url": "https://www.gov.kz/org/krem/documents/details/127307?lang=ru",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "publishedAt": "2021-02-01",
+      "note": "Дата в заголовке — дата состояния регистра. Строка 43: ТОО «Модерн Констракшн Груп-Казахстан», тепловая энергия, адрес Green Plaza. Текущий договор дома из этого не следует."
+    },
+    {
+      "id": "korter",
+      "title": "Карточка ЖК Green Plaza",
+      "publisher": "Korter",
+      "url": "https://korter.kz/%D0%B6%D0%BA-green-plaza-%D0%B0%D0%BA%D1%82%D0%B0%D1%83",
+      "kind": "secondary",
+      "checkedAt": "2026-11-26",
+      "note": "Каталог недвижимости; дата актуальности технического описания не указана. Характеристики относятся к ЖК, а не к обследованию дома 8. Внутри страницы встречаются разные количества домов и этажность."
+    },
+    {
+      "id": "krisha",
+      "title": "Карточка ЖК Green Plaza",
+      "publisher": "Krisha.kz",
+      "url": "https://krisha.kz/complex/show/aktau/green-plaza/",
+      "kind": "secondary",
+      "checkedAt": "2026-11-26",
+      "note": "Сайт прямо предупреждает, что подробные сведения могут быть неактуальны. Статус строительства и число квартир не принимаются как подтверждённые показатели дома."
+    },
+    {
+      "id": "lada-networks",
+      "title": "Публикация об обращении жителей по поводу соседней стройки",
+      "publisher": "Lada.kz",
+      "url": "https://www.lada.kz/aktau_news/society/154202-zhiltsy-zhk-grin-plaza-v-aktau-mogut-ostatsia-bez-sveta-i-vody-iz-za-tochechnoi-zastroiki.html",
+      "kind": "secondary",
+      "checkedAt": "2026-11-26",
+      "publishedAt": "2026-06-12",
+      "note": "Передаёт заявления жителей об инженерных сетях. Не является техническим заключением; текущее состояние и результат проверки не установлены."
+    },
+    {
+      "id": "tanym-registry",
+      "title": "Tanym school: реестр организации образования",
+      "publisher": "OrtaBilim / e-Qazyna",
+      "url": "https://orta-bilim.e-qazyna.kz/ru/registry/eduOrganization/list/230740025423/View",
+      "kind": "registry",
+      "checkedAt": "2026-11-26",
+      "note": "Карточка организации обновлена 09.11.2026. Проектная вместимость не означает наличие свободных мест."
+    },
+    {
+      "id": "english-registry",
+      "title": "Английская школа Некрасовой: реестр организации образования",
+      "publisher": "OrtaBilim / e-Qazyna",
+      "url": "https://orta-bilim.e-qazyna.kz/ru/registry/eduOrganization/list/160840023732/View",
+      "kind": "registry",
+      "checkedAt": "2026-11-26",
+      "note": "При открытии карточки показано обновление 26.11.2026 13:31. Проектная вместимость не означает наличие свободных мест."
+    },
+    {
+      "id": "english-school",
+      "title": "Школа-гимназия English School: официальный сайт",
+      "publisher": "ТОО «Английская школа Некрасовой»",
+      "url": "https://www.english-school.edu.kz/ru/mektep",
+      "kind": "official",
+      "checkedAt": "2026-11-26"
+    },
+    {
+      "id": "fsms-coordinates",
+      "title": "Адреса и координаты производственных баз",
+      "publisher": "Веб-портал закупок ФСМС",
+      "url": "https://fms.ecc.kz/kz/fsms/healthcare_subjects/view/56469",
+      "kind": "registry",
+      "checkedAt": "2026-11-26",
+      "note": "Таблица содержит адрес 17 мкр, 89/1 и медицинские пункты школ 30/2 и 31/2. Для карты используются центры соответствующих контуров OSM, а не неточные координаты других строк таблицы."
+    },
+    {
+      "id": "yasin-notice",
+      "title": "Публичное объявление медицинского центра «ЯСИН»",
+      "publisher": "Юридическая газета; объявление юридического лица",
+      "url": "https://zangazet.kz/yuridicheskaya-gazeta-%E2%84%9685-3986-11-noyabrya-2025-goda/",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "publishedAt": "2025-11-11",
+      "note": "Пункт 72: наименование организации, БИН 150940010653, адрес 17 мкр, 89/1. Используется только для подтверждения организации и адреса."
+    },
+    {
+      "id": "halyk-arena-pdf",
+      "title": "Положение турнира «Каспийская лазурь — 2026»",
+      "publisher": "Ассоциация федераций спортивного танца Республики Казахстан",
+      "url": "https://fstrk.kz/wp-content/uploads/2026/02/polozhenie-kaspijskaya-lazur-2026-_1_.pdf",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "note": "Оригинальный PDF, 6 страниц. На странице 2 указан адрес Halyk Arena: Актау, 17 микрорайон, 12. Турнир назначен на 13–14 июня 2026."
+    },
+    {
+      "id": "halyk-nbf",
+      "title": "Halyk Arena в базе спортивных площадок",
+      "publisher": "Национальная федерация баскетбола Республики Казахстан",
+      "url": "https://nbfkz.com/ru/project/database/allbase/?category=venues&id=211",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "note": "В карточке указана вместимость 2500. Это характеристика арены, не вместимость жилого комплекса."
+    },
+    {
+      "id": "sulpak-shops",
+      "title": "Официальные адреса и часы работы магазинов",
+      "publisher": "Sulpak",
+      "url": "https://www.sulpak.kz/Shops/18",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "note": "Для точки в ТРК «Актау» указаны 16 микрорайон, 4 и ежедневный график 10:00–22:00. Проверено 26.11.2026."
+    },
+    {
+      "id": "library-contacts",
+      "title": "Адрес и график областной универсальной библиотеки",
+      "publisher": "Мангистауская областная универсальная библиотека имени Кабиболлы Сыдиыкова",
+      "url": "https://www.library-mangystau.kz/ru/biblioteka/kontakty",
+      "kind": "official",
+      "checkedAt": "2026-11-26",
+      "note": "Основной зал: вт–пт 09:00–19:00, сб–вс 10:00–18:00, пн выходной. Последняя пятница месяца — День чистоты; у специального отдела отдельный график."
+    },
+    {
+      "id": "map-house",
+      "title": "Дом 8: исходный контур OpenStreetMap",
+      "publisher": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1465429542",
+      "kind": "map",
+      "checkedAt": "2026-11-26",
+      "note": "Контур, тип apartments и этажность. 42 м в городской модели рассчитаны как 14 × 3 м, это не измеренная высота. Лицензия ODbL 1.0. Дата изменения исходной картографической записи: 2026-02-07."
+    },
+    {
+      "id": "overture-release",
+      "title": "Методика открытых контуров зданий Overture",
+      "publisher": "Overture Maps Foundation",
+      "url": "https://docs.overturemaps.org/guides/buildings/",
+      "kind": "map",
+      "checkedAt": "2026-11-26",
+      "note": "Первичная документация формата. Конкретный набор Актау и его даты описаны в /data/aktau/manifest.json; площадь 785,8 м² рассчитана QALA Atlas по локальному контуру, а не опубликована в документации Overture."
+    },
+    {
+      "id": "map-halyk",
+      "title": "Координаты: дворец спорта Халык Арена",
+      "publisher": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/798221754",
+      "kind": "map",
+      "checkedAt": "2026-11-26",
+      "note": "Координаты относятся к центру контура здания. Они не определяют вход и пешеходный маршрут. Дата изменения исходной картографической записи: 2026-02-05."
+    },
+    {
+      "id": "map-tanym",
+      "title": "Координаты: Школа и детсад Таным",
+      "publisher": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1452844592",
+      "kind": "map",
+      "checkedAt": "2026-11-26",
+      "note": "Координаты относятся к центру контура здания. Они не определяют вход и пешеходный маршрут. Дата изменения исходной картографической записи: 2026-02-02."
+    },
+    {
+      "id": "map-english",
+      "title": "Координаты: Английская школа имени Некрасова",
+      "publisher": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1452844591",
+      "kind": "map",
+      "checkedAt": "2026-11-26",
+      "note": "Координаты относятся к центру контура здания. Они не определяют вход и пешеходный маршрут. Дата изменения исходной картографической записи: 2026-04-27."
+    },
+    {
+      "id": "map-yasin",
+      "title": "Координаты: 17 микрорайон, 89/1",
+      "publisher": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/422784881",
+      "kind": "map",
+      "checkedAt": "2026-11-26",
+      "note": "Координаты относятся к центру контура здания. Они не определяют вход и пешеходный маршрут. Дата изменения исходной картографической записи: 2026-06-20."
+    },
+    {
+      "id": "map-mall",
+      "title": "Координаты: Актау",
+      "publisher": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/326728530",
+      "kind": "map",
+      "checkedAt": "2026-11-26",
+      "note": "Координаты относятся к центру контура здания. Они не определяют вход и пешеходный маршрут. Дата изменения исходной картографической записи: 2026-04-27."
+    },
+    {
+      "id": "map-library",
+      "title": "Координаты областной универсальной библиотеки",
+      "publisher": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/1464160997",
+      "kind": "map",
+      "checkedAt": "2026-11-26",
+      "note": "Координаты относятся к центру контура здания. Они не определяют вход и пешеходный маршрут. Дата изменения исходной картографической записи: 2026-04-27."
+    },
+    {
+      "id": "gov-fire-access-2026",
+      "title": "Площадка для пожарной техники на территории Green Plaza",
+      "publisher": "ДЧС Мангистауской области · gov.kz",
+      "url": "https://www.gov.kz/org/emer-mangystau/press/news/details/1335908?lang=ru",
+      "kind": "official",
+      "publishedAt": "2026-11-24",
+      "checkedAt": "2026-11-26",
+      "note": "Официальное сообщение о мероприятии на территории комплекса. Конкретный корпус и геометрия площадки в тексте не указаны; не акт проверки дома 8."
+    }
+  ],
+  "facts": [
+    {
+      "id": "address",
+      "label": "Адрес дома",
+      "value": "Актау, 17-й микрорайон, дом 8",
+      "section": "identity",
+      "scope": "building",
+      "status": "official",
+      "sourceIds": [
+        "gov-address-2020",
+        "gov-referendum-2024",
+        "map-house"
+      ],
+      "note": "Дом назван в официальных адресных перечнях. Это не выписка о зарегистрированном праве."
+    },
+    {
+      "id": "complex",
+      "label": "Жилой комплекс",
+      "value": "Green Plaza / «Грин Плаза»",
+      "section": "identity",
+      "scope": "building",
+      "status": "official",
+      "sourceIds": [
+        "gov-address-2020",
+        "rsp-fire-plan"
+      ]
+    },
+    {
+      "id": "use",
+      "label": "Назначение в картографии",
+      "value": "Многоквартирное жилое здание",
+      "section": "identity",
+      "scope": "building",
+      "status": "mapped",
+      "sourceIds": [
+        "map-house"
+      ],
+      "note": "В исходной записи OpenStreetMap: building=apartments."
+    },
+    {
+      "id": "levels",
+      "label": "Этажность по карте",
+      "value": "14 этажей",
+      "section": "technical",
+      "scope": "building",
+      "status": "mapped",
+      "sourceIds": [
+        "map-house"
+      ],
+      "note": "Проверка по техническому паспорту не выполнена; показатель не переносится на все корпуса комплекса."
+    },
+    {
+      "id": "footprint",
+      "label": "Площадь пятна застройки",
+      "value": "785,8 м²",
+      "section": "technical",
+      "scope": "building",
+      "status": "mapped",
+      "sourceIds": [
+        "map-house",
+        "overture-release"
+      ],
+      "note": "Рассчитано по контуру. Не является общей, жилой или кадастровой площадью здания."
+    },
+    {
+      "id": "framework",
+      "label": "Конструктивная схема ЖК",
+      "value": "Монолитно-каркасная технология",
+      "section": "technical",
+      "scope": "complex",
+      "status": "reported",
+      "sourceIds": [
+        "korter"
+      ],
+      "note": "Описание каталога. Проектные чертежи и конструктивная схема дома 8 не получены."
+    },
+    {
+      "id": "walls",
+      "label": "Наружные стены ЖК",
+      "value": "Кирпичные наружные стены",
+      "section": "technical",
+      "scope": "complex",
+      "status": "reported",
+      "sourceIds": [
+        "korter"
+      ]
+    },
+    {
+      "id": "facade",
+      "label": "Облицовка фасадов ЖК",
+      "value": "Керамический кирпич и камень аглай",
+      "section": "technical",
+      "scope": "complex",
+      "status": "reported",
+      "sourceIds": [
+        "korter"
+      ],
+      "note": "Материал относится к описанию комплекса; состав слоёв фасада дома 8 не подтверждён."
+    },
+    {
+      "id": "windows",
+      "label": "Остекление в описании ЖК",
+      "value": "Металлопластиковые окна с тройным стеклопакетом",
+      "section": "technical",
+      "scope": "complex",
+      "status": "reported",
+      "sourceIds": [
+        "korter"
+      ],
+      "note": "Описание первоначального проекта не учитывает последующие замены собственниками."
+    },
+    {
+      "id": "lifts",
+      "label": "Лифты в описании ЖК",
+      "value": "По два лифта Mitsubishi в подъезде",
+      "section": "services",
+      "scope": "complex",
+      "status": "reported",
+      "sourceIds": [
+        "korter",
+        "krisha"
+      ],
+      "note": "Модель, заводские номера, грузоподъёмность и даты освидетельствования конкретных лифтов дома 8 не опубликованы."
+    },
+    {
+      "id": "water-reserve",
+      "label": "Резерв водоснабжения ЖК",
+      "value": "Заявлен резерв воды на один месяц",
+      "section": "services",
+      "scope": "complex",
+      "status": "reported",
+      "sourceIds": [
+        "korter"
+      ],
+      "note": "Каталожное заявление. Объём резервуара, расчёт потребления и фактическое состояние не установлены."
+    },
+    {
+      "id": "power-backup",
+      "label": "Резервное электроснабжение ЖК",
+      "value": "В описании предусмотрен электрогенератор",
+      "section": "services",
+      "scope": "complex",
+      "status": "reported",
+      "sourceIds": [
+        "korter"
+      ],
+      "note": "Мощность, схема подключения и перечень резервируемого оборудования не подтверждены."
+    },
+    {
+      "id": "heating",
+      "label": "Как устроено отопление",
+      "value": "В каталоге указано центральное отопление",
+      "section": "services",
+      "scope": "complex",
+      "status": "reported",
+      "sourceIds": [
+        "korter",
+        "gov-heat-2021"
+      ],
+      "note": "Действующая схема не подтверждена. В регистре 2021 года есть отдельный поставщик тепловой энергии с адресом Green Plaza; сам по себе этот факт не доказывает автономность или централизованность системы дома 8."
+    },
+    {
+      "id": "parking",
+      "label": "Парковка ЖК",
+      "value": "В каталоге указаны наземные и подземные места",
+      "section": "services",
+      "scope": "complex",
+      "status": "reported",
+      "sourceIds": [
+        "korter"
+      ],
+      "note": "Количество, доступность, принадлежность и стоимость мест не установлены."
+    },
+    {
+      "id": "security",
+      "label": "Режим территории по описанию ЖК",
+      "value": "Закрытый двор, охрана и видеонаблюдение",
+      "section": "environment",
+      "scope": "complex",
+      "status": "reported",
+      "sourceIds": [
+        "korter"
+      ],
+      "note": "Договор охраны и текущий режим пропуска не опубликованы."
+    },
+    {
+      "id": "playgrounds",
+      "label": "Дворовые площадки",
+      "value": "Заявлены детская и спортивная площадки",
+      "section": "environment",
+      "scope": "complex",
+      "status": "reported",
+      "sourceIds": [
+        "korter"
+      ],
+      "note": "Оборудование и акты его осмотра отдельно не проверены."
+    },
+    {
+      "id": "landscaping",
+      "label": "Уход за зелёной территорией",
+      "value": "Жители и объединение собственников ухаживают за двором",
+      "section": "environment",
+      "scope": "complex",
+      "status": "official",
+      "sourceIds": [
+        "gov-yard"
+      ],
+      "note": "Акимат описал выполненное озеленение 10.04.2025. Это не оценка состояния всего дома."
+    },
+    {
+      "id": "residents",
+      "label": "Численность в публикации акимата",
+      "value": "Около 2 000 жителей комплекса",
+      "section": "environment",
+      "scope": "complex",
+      "status": "official",
+      "sourceIds": [
+        "gov-yard"
+      ],
+      "note": "Оценка публикации от 10.04.2025; число не относится к одному дому и не является текущим реестром жильцов."
+    },
+    {
+      "id": "association",
+      "label": "Организация, указанная для дома",
+      "value": "ОСИ «Актау Грин Плаза» · БИН 230540042307",
+      "section": "management",
+      "scope": "building",
+      "status": "official",
+      "sourceIds": [
+        "rsp-fire-plan"
+      ],
+      "note": "Привязка дома 8 приведена в плане МЧС на I полугодие 2025. Действующие полномочия и договоры на 2026 год требуют подтверждения ОСИ."
+    },
+    {
+      "id": "association-registration",
+      "label": "Первичная регистрация ОСИ",
+      "value": "30 мая 2023 года",
+      "section": "management",
+      "scope": "complex",
+      "status": "official",
+      "sourceIds": [
+        "rsp-fire-plan"
+      ]
+    },
+    {
+      "id": "related-buildings",
+      "label": "Связанные дома в официальном плане",
+      "value": "Дома 8, 9, 10 и 11",
+      "section": "management",
+      "scope": "complex",
+      "status": "official",
+      "sourceIds": [
+        "rsp-fire-plan"
+      ],
+      "note": "В плане для них указан один субъект — ОСИ «Актау Грин Плаза». Это не схема общей собственности и не доказательство общих инженерных вводов."
+    },
+    {
+      "id": "initial-phase",
+      "label": "Первая очередь комплекса",
+      "value": "Каталог указывает конец 2016 года",
+      "section": "timeline",
+      "scope": "complex",
+      "status": "reported",
+      "sourceIds": [
+        "korter"
+      ],
+      "note": "Дата относится к первой очереди комплекса. Акт ввода дома 8 не получен; дата не используется как год постройки дома 8."
+    },
+    {
+      "id": "referendum",
+      "label": "Документальная связь с Halyk Arena",
+      "value": "В перечне 2024 года дом 8 включён в участок №252",
+      "section": "timeline",
+      "scope": "building",
+      "status": "official",
+      "sourceIds": [
+        "gov-referendum-2024"
+      ],
+      "note": "Место участка — Halyk Arena. Принадлежность к участку на следующих голосованиях нужно проверять заново."
+    },
+    {
+      "id": "fire-plan",
+      "label": "Профилактический контроль",
+      "value": "Дом 8 включён в план МЧС на I полугодие 2025",
+      "section": "timeline",
+      "scope": "building",
+      "status": "official",
+      "sourceIds": [
+        "rsp-fire-plan"
+      ],
+      "note": "Включение в план не доказывает проведение проверки, наличие нарушений или их устранение."
+    },
+    {
+      "id": "network-report",
+      "label": "Обращение по поводу инженерных сетей",
+      "value": "12 июня 2026 года опубликованы опасения жителей из-за соседней стройки",
+      "section": "timeline",
+      "scope": "complex",
+      "status": "reported",
+      "sourceIds": [
+        "lada-networks"
+      ],
+      "note": "Это сообщение СМИ о позиции жителей. Акты повреждения, заключение обследования и итог проверки в открытой подборке отсутствуют."
+    },
+    {
+      "id": "schools",
+      "label": "Образование рядом",
+      "value": "Tanym school и English School Некрасовой",
+      "section": "environment",
+      "scope": "district",
+      "status": "official",
+      "sourceIds": [
+        "tanym-registry",
+        "english-registry"
+      ],
+      "note": "Обе организации присутствуют в реестре OrtaBilim; адреса и координаты приведены в разделе инфраструктуры. Прикрепление дома к школам не установлено."
+    },
+    {
+      "id": "arena",
+      "label": "Спорт рядом",
+      "value": "Halyk Arena · 17-й микрорайон, 12",
+      "section": "environment",
+      "scope": "district",
+      "status": "official",
+      "sourceIds": [
+        "halyk-arena-pdf",
+        "halyk-nbf"
+      ],
+      "note": "В базе Федерации баскетбола указано 2 500 мест. Это характеристика спортивного объекта."
+    },
+    {
+      "id": "fire-access-platform",
+      "label": "Площадка для пожарной техники",
+      "value": "24 ноября 2026 года ДЧС сообщило о представлении специальной площадки на территории ЖК Green Plaza и демонстрации размещения пожарной техники.",
+      "section": "environment",
+      "scope": "complex",
+      "status": "official",
+      "sourceIds": [
+        "gov-fire-access-2026"
+      ],
+      "note": "Публикация не указывает конкретный корпус, координаты, размеры или акт приёмки площадки. По ней нельзя оценить пожарную безопасность дома 8."
+    }
+  ],
+  "documents": [
+    {
+      "id": "referendum-original",
+      "title": "Официальный перечень участков референдума 2024",
+      "description": "Оригинальный файл акимата. В разделе участка №252 перечислен дом 8 и указана Halyk Arena. Это адресная связь для голосования 2024 года, не технический паспорт.",
+      "scope": "building",
+      "sourceId": "gov-referendum-2024",
+      "kind": "docx",
+      "url": "https://www.gov.kz/uploads/2024/9/10/5ae7a2dd4f4aabcc2ef4320fdf946011_original.100857.docx",
+      "localPath": "/data/aktau/evidence/green-plaza-referendum-2024.docx",
+      "sha256": "2832690932d7d4ed645f7c93e8d62e39af9d74331516b1d591f8f63a7aab3313",
+      "documentDate": "2024-09-10"
+    },
+    {
+      "id": "fire-plan-page",
+      "title": "План профилактического контроля МЧС",
+      "description": "Официальная страница плана на I полугодие 2025: строка 9281 — дом 8, строки 9282–9284 — дома 9–11 и ОСИ. Результаты проверки этот документ не содержит.",
+      "scope": "building",
+      "sourceId": "rsp-fire-plan",
+      "kind": "page",
+      "url": "https://rsp.gov.kz/kz/plan/search?page=929&period=1+%D0%BF%D0%BE%D0%BB%D1%83%D0%B3%D0%BE%D0%B4%D0%B8%D0%B5+2025+%D0%B3%D0%BE%D0%B4%D0%B0&sphere=%D0%B2+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%B8+%D0%BF%D0%BE%D0%B6%D0%B0%D1%80%D0%BD%D0%BE%D0%B9+%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D0%B8",
+      "documentDate": "2024-10-30"
+    },
+    {
+      "id": "yard-report",
+      "title": "Публикация акимата об озеленении двора",
+      "description": "Сообщение и реальные фотографии двора Green Plaza. Сведения относятся ко всему комплексу.",
+      "scope": "complex",
+      "sourceId": "gov-yard",
+      "kind": "page",
+      "url": "https://www.gov.kz/org/akimat-goroda-aktau/press/news/details/973305?lang=kk",
+      "documentDate": "2025-04-10"
+    },
+    {
+      "id": "heat-registry",
+      "title": "Исторический регистр поставщиков тепла",
+      "description": "Состояние на 01.02.2021: строка 43 содержит ТОО «Модерн Констракшн Груп-Казахстан» с адресом Green Plaza. Не заменяет текущий договор теплоснабжения дома.",
+      "scope": "complex",
+      "sourceId": "gov-heat-2021",
+      "kind": "page",
+      "url": "https://www.gov.kz/org/krem/documents/details/127307?lang=ru",
+      "documentDate": "2021-02-01"
+    },
+    {
+      "id": "arena-original",
+      "title": "Halyk Arena: оригинальный документ спортивной федерации",
+      "description": "Положение турнира 2026 года, 6 страниц. Страница 2 подтверждает адрес арены рядом с домом. Это документ соседнего объекта, а не жилого дома.",
+      "scope": "district",
+      "sourceId": "halyk-arena-pdf",
+      "kind": "pdf",
+      "url": "https://fstrk.kz/wp-content/uploads/2026/02/polozhenie-kaspijskaya-lazur-2026-_1_.pdf",
+      "localPath": "/data/aktau/evidence/green-plaza-nearby-halyk-arena-2026.pdf",
+      "sha256": "4587b60bfc94161ef03064dcb11910f51659baf1b36652fcec47952445b98606"
+    },
+    {
+      "id": "tanym-registry-page",
+      "title": "Tanym school: открытая карточка реестра",
+      "description": "Адрес, организация и проектные характеристики школы района в системе OrtaBilim.",
+      "scope": "district",
+      "sourceId": "tanym-registry",
+      "kind": "page",
+      "url": "https://orta-bilim.e-qazyna.kz/ru/registry/eduOrganization/list/230740025423/View"
+    },
+    {
+      "id": "english-registry-page",
+      "title": "English School: открытая карточка реестра",
+      "description": "Адрес, организация и проектные характеристики школы района в системе OrtaBilim.",
+      "scope": "district",
+      "sourceId": "english-registry",
+      "kind": "page",
+      "url": "https://orta-bilim.e-qazyna.kz/ru/registry/eduOrganization/list/160840023732/View"
+    },
+    {
+      "id": "fire-access-publication",
+      "title": "Сообщение ДЧС о площадке для пожарной техники · 24.11.2026",
+      "description": "Официальная публикация о площадке на территории ЖК и мероприятии с размещением пожарной техники. Относится ко всему комплексу; не технический паспорт и не результат проверки дома 8.",
+      "scope": "complex",
+      "sourceId": "gov-fire-access-2026",
+      "kind": "page",
+      "url": "https://www.gov.kz/org/emer-mangystau/press/news/details/1335908?lang=ru",
+      "documentDate": "2026-11-24"
+    }
+  ],
+  "places": [
+    {
+      "id": "halyk-arena",
+      "name": "Halyk Arena",
+      "category": "sport",
+      "address": "17-й микрорайон, 12",
+      "coordinates": [
+        51.139706,
+        43.6746336
+      ],
+      "sourceIds": [
+        "halyk-arena-pdf",
+        "halyk-nbf",
+        "map-halyk"
+      ],
+      "description": "Спортивная арена; в базе Федерации баскетбола — 2 500 мест. Адрес подтверждён документом спортивной федерации 2026 года.",
+      "featureId": "overture:dcd3992c-5eb7-4e6b-aa5c-3be48d7a0291"
+    },
+    {
+      "id": "tanym-school",
+      "name": "Tanym school",
+      "category": "school",
+      "address": "17-й микрорайон, 30/2",
+      "coordinates": [
+        51.1433598,
+        43.6703594
+      ],
+      "sourceIds": [
+        "tanym-registry",
+        "map-tanym"
+      ],
+      "description": "Частная школа, БИН 230740025423. Реестр: проектная вместимость 425, одна смена, без интерната. Свободные места и условия приёма уточняются в школе.",
+      "featureId": "overture:4d23c1c3-11cf-4557-aab8-3fdc54458e5b"
+    },
+    {
+      "id": "english-school",
+      "name": "English School Некрасовой",
+      "category": "school",
+      "address": "17-й микрорайон, 31/2",
+      "coordinates": [
+        51.1433499,
+        43.669559
+      ],
+      "sourceIds": [
+        "english-registry",
+        "english-school",
+        "map-english"
+      ],
+      "description": "Частная школа-гимназия, БИН 160840023732. Реестр: проектная вместимость 671, две смены, без интерната. Это не подтверждение прикрепления жителей дома.",
+      "featureId": "overture:35b23199-0391-4366-b6e9-6a69e9408f98"
+    },
+    {
+      "id": "yasin",
+      "name": "Медицинский центр «ЯСИН»",
+      "category": "health",
+      "address": "17-й микрорайон, 89/1",
+      "coordinates": [
+        51.1464747,
+        43.6702606
+      ],
+      "sourceIds": [
+        "yasin-notice",
+        "fsms-coordinates",
+        "map-yasin"
+      ],
+      "description": "Организация и адрес указаны в публичном объявлении, адрес базы — на портале ФСМС. Список услуг, часы приёма и прикрепление жителей дома не проверены. В картографическом источнике назначение контура помечено иначе; точка используется только для адресного положения.",
+      "featureId": "overture:02a226a2-2ee7-408f-8ba5-7a1de6ea0ea6"
+    },
+    {
+      "id": "sulpak-aktau",
+      "name": "Sulpak в ТРК «Актау»",
+      "category": "shop",
+      "address": "16-й микрорайон, 4",
+      "coordinates": [
+        51.1526425,
+        43.6673105
+      ],
+      "sourceIds": [
+        "sulpak-shops",
+        "map-mall"
+      ],
+      "description": "Официальная страница магазина: ежедневно 10:00–22:00. Точка обозначает центр торгового комплекса, а не отдельный вход магазина. График проверен 26.11.2026.",
+      "featureId": "overture:4031486d-c95c-4b91-b6be-451f16af10f3"
+    },
+    {
+      "id": "regional-library",
+      "name": "Областная библиотека имени К. Сыдиыкова",
+      "category": "culture",
+      "address": "19А микрорайон, 2",
+      "coordinates": [
+        51.151262,
+        43.6811033
+      ],
+      "sourceIds": [
+        "library-contacts",
+        "map-library",
+        "gov-referendum-2024"
+      ],
+      "description": "Основной зал: вт–пт 09:00–19:00, сб–вс 10:00–18:00, пн выходной. Последняя пятница месяца — День чистоты; специальный отдел работает по отдельному графику.",
+      "featureId": "overture:9747129c-7853-4a5f-b7c6-86d268b610b5"
+    }
+  ],
+  "gaps": [
+    {
+      "title": "Технический паспорт и акт ввода дома 8",
+      "reason": "В открытых источниках не найдены подлинные файлы именно этого дома. Дата первой очереди ЖК не подменяет дату ввода дома 8.",
+      "requiredFrom": "ОСИ, собственники общего имущества, городской архив или застройщик"
+    },
+    {
+      "title": "Паспорта лифтов и акты освидетельствования",
+      "reason": "Каталог называет марку лифтов для ЖК, но не даёт заводских номеров, модели, грузоподъёмности и срока следующей проверки.",
+      "requiredFrom": "ОСИ и обслуживающая лифтовая организация"
+    },
+    {
+      "title": "Схемы сетей и границы ответственности",
+      "reason": "Не получены исполнительные схемы воды, тепла, электричества и канализации, диаметры и длины труб, точки ввода и акты разграничения.",
+      "requiredFrom": "ОСИ и соответствующие сетевые организации"
+    },
+    {
+      "title": "Действующие тарифы и договоры дома",
+      "reason": "Нет подтверждённого протокола утверждения взносов, договоров обслуживания и актуального набора тарифов, применимого именно к дому 8.",
+      "requiredFrom": "ОСИ, общее собрание и поставщики коммунальных услуг"
+    },
+    {
+      "title": "Финансы, накопления и выполненные ремонты",
+      "reason": "Выписки со счетов, бюджет, отчёты о расходах и акты выполненных работ не опубликованы в найденных источниках. Отсутствие данных не означает нулевой баланс или отсутствие работ.",
+      "requiredFrom": "ОСИ с учётом прав доступа собственников"
+    },
+    {
+      "title": "Текущее техническое состояние и устранение замечаний",
+      "reason": "План МЧС и сообщения СМИ не заменяют обследование, итоговый акт проверки или документ об устранении нарушений.",
+      "requiredFrom": "ОСИ, уполномоченный орган и обследующая организация"
+    }
+  ]
+}

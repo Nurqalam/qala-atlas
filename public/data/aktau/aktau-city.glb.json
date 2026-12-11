@@ -1,0 +1,39 @@
+{
+  "title": "Актау — экспортируемая геомодель города LOD1",
+  "format": "glTF 2.0 / GLB",
+  "bytes": 22187668,
+  "sha256": "0c0f3f507842fb78219edaa052d960a23938824a830616d5ba357bdb12fd9e85",
+  "datasetId": "aktau-overture-2026-11-18-osm-boundary-v1",
+  "sourceSha256": "6f3c7f50ade09741a7ec6c35fb40b9c7491f4b3a6a53eb968b23ea5da6f7d425",
+  "buildingObjects": 17529,
+  "roadSegments": 6795,
+  "areas": 559,
+  "meshes": 17547,
+  "vertices": 323871,
+  "triangles": 375555,
+  "materials": 10,
+  "heightSources": {
+    "height": 80,
+    "levels": 2813,
+    "assumed": 14636
+  },
+  "units": "metres",
+  "axes": "X east; Y up; Z south",
+  "originWgs84": [
+    51.17,
+    43.65
+  ],
+  "coordinateSystem": "Local equirectangular projection; not an official cadastral or survey grid",
+  "scope": "Территория Ақтау қалалық әкімдігі по OpenStreetMap relation 5515125. Здания отобраны по внутренней точке контура; водная заливка включает Каспий в пределах прямоугольного покрытия.",
+  "limitations": [
+    "No façade textures, terrain or surveyed utilities.",
+    "Source release date is not imagery capture date.",
+    "Unknown heights are represented by explicit assumed volumes.",
+    "Road widths are illustrative by road class, not surveyed measurements.",
+    "A separate named GLB node preserves each source building ID; colors indicate height provenance."
+  ],
+  "license": "ODbL 1.0",
+  "attribution": "Overture Maps Foundation; © OpenStreetMap contributors; Microsoft; TomTom. Derived geographic database: ODbL 1.0.",
+  "exporter": "scripts/export-aktau-glb.mjs",
+  "gltfSpecification": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html"
+}

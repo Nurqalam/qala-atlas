@@ -1,0 +1,43 @@
+.work-case { --wc-line:#dbe5ec; color:#243647; font-size:16px; min-width:0; }
+.work-case button,.work-case input,.work-case select,.work-case textarea { font:inherit; }
+.work-case-header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:20px 24px 6px; }
+.work-case-header h3 { font-size:24px; line-height:1.3; margin:10px 0; overflow-wrap:anywhere; }
+.work-case-progress { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding:18px 24px; margin:0; list-style:none; }
+.work-case-progress li { display:flex; align-items:center; gap:8px; padding:10px; border:1px solid var(--wc-line); border-radius:8px; color:#687785; font-size:14px; }
+.work-case-progress li>span { display:grid; place-items:center; border-radius:50%; width:23px; height:23px; flex-shrink:0; background:#eef2f5; }
+.work-case-progress .current { border-color:#5697b7; background:#eef7fc; color:#165f86; font-weight:600; }
+.work-case-progress .done { color:#226f55; background:#f2f8f5; }
+.work-case-tabs { display:flex; gap:4px; flex-wrap:wrap; margin:0 24px; border-bottom:1px solid var(--wc-line); }
+.work-case-tabs button { display:flex; align-items:center; gap:7px; padding:12px 10px; background:transparent; border:0; border-bottom:3px solid transparent; cursor:pointer; font-size:14px; color:#536b7b; }
+.work-case-tabs button.active { color:#126c9c; border-bottom-color:#126c9c; font-weight:650; }
+.work-case-section { display:grid; gap:18px; padding:22px 24px 26px; }
+.work-case-section h4,.work-case-section p { margin:0; line-height:1.55; }
+.work-case-section h4 { font-size:18px; }
+.work-case-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.work-case-facts>div { display:flex; flex-direction:column; gap:8px; padding:14px; background:#f5f8fb; border:1px solid var(--wc-line); border-radius:8px; }
+.work-case-facts span,.work-case-links>div>span { color:#586c7b; font-size:14px; }
+.work-case-facts strong { font-size:17px; overflow-wrap:anywhere; }
+.work-case-links { display:grid; gap:10px; }
+.work-case-links>div { display:grid; grid-template-columns:170px 1fr; align-items:center; gap:12px; padding:13px 0; border-bottom:1px solid var(--wc-line); }
+.work-case-links button { display:flex; gap:9px; align-items:center; border:0; padding:0; text-align:left; background:transparent; color:#176f9d; cursor:pointer; }
+.work-case-links p,.work-case-muted { color:#697a87; font-size:14px; }
+.work-case-basis { display:grid; gap:7px; padding:14px 16px; border-left:3px solid #90b9d1; background:#f7fafc; }
+.work-case-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:10px; }
+.work-case-section-title { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.work-case-document,.work-case-entry { display:flex; align-items:center; gap:14px; padding:16px; border:1px solid var(--wc-line); border-radius:8px; min-width:0; }
+.work-case-document>div,.work-case-entry>div { display:grid; gap:6px; flex:1; min-width:0; }
+.work-case-document b,.work-case-entry b,.work-case-entry small { overflow-wrap:anywhere; }
+.work-case-document span,.work-case-entry span { font-size:14px; color:#657a89; }
+.work-case-document a { color:#176f9d; }
+.work-case-entry { flex-wrap:wrap; }
+.work-case-entry small { font-size:14px; color:#536b7b; }
+.work-case-entry.voided { opacity:.65; }
+.work-case-entry.voided>strong { text-decoration:line-through; }
+.work-case-history { display:grid; gap:5px; border-bottom:1px solid var(--wc-line); padding:10px 0; }
+.work-case-history time,.work-case-history small { font-size:14px; color:#607686; }
+.work-case-empty { padding:20px; background:#f6f8fa; border-radius:8px; color:#60717e; }
+.work-case .editor-form { padding:20px 24px; }
+.work-case-section .editor-form { padding:0; }
+.work-case .modal-error { margin:0 24px 20px; }
+.work-order-form .form-note { margin-top:10px; }
+@media(max-width:650px) { .work-case-header { flex-direction:column; padding:16px; } .work-case-progress { padding:16px; grid-template-columns:repeat(2,minmax(0,1fr)); } .work-case-tabs { margin:0 16px; } .work-case-section { padding:18px 16px; } .work-case-facts { grid-template-columns:1fr; } .work-case-links>div { grid-template-columns:1fr; gap:8px; } .work-case-section-title { flex-direction:column; align-items:flex-start; } .work-case .editor-form { padding:16px; } .work-case-section .editor-form { padding:0; } }

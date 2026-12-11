@@ -1,0 +1,18 @@
+import path from 'node:path';
+import fs from 'node:fs';
+import net from 'node:net';
+import { spawn } from 'node:child_process';
+import { root } from './caspian-http-client.mjs';
+import { installCaspian } from './caspian-profile.mjs';
+if (process.argv.length > 2) throw Error('Обычный запуск не сбрасывает профиль; дополнительные параметры не поддерживаются.');
+await new Promise((resolve, reject) => { const probe = net.createServer(); probe.once('error', () => reject(Error('Порт 3028 занят; существующие процессы сохранены.'))); probe.listen(3028, '127.0.0.1', () => probe.close(resolve)); });
+const profile = await installCaspian();
+console.log('УЧЕБНЫЙ РАЙОН — ВСЕ ДАННЫЕ ВЫМЫШЛЕНЫ');
+console.log('Вход: http://127.0.0.1:3028/admin/login или /login');
+if(profile.credentialsAvailable)console.log('Личные тестовые пароли: ' + path.join(profile.dataRoot, 'LOCAL_TEST_CREDENTIALS.json'));
+else console.log('Файл локальных паролей не переносится в архив. Используйте прежний пароль, исходный приватный файл или явную операторскую смену пароля; аккаунты и данные сохранены.');
+console.log('Остановка: Ctrl+C. Повторный запуск сохраняет изменения и оригиналы.');
+const build = JSON.parse(fs.readFileSync(path.join(root, 'outputs/latest-build-node.json'), 'utf8'));
+const child = spawn(process.execPath, ['scripts/standalone-server.mjs'], { cwd: root, windowsHide: true, stdio: 'inherit', env: { ...process.env, QALA_DATA_DIR: profile.dataRoot, QALA_BASE_URL: 'http://127.0.0.1:3028', QALA_TRANSPORT: 'loopback', QALA_LISTEN_HOST: '127.0.0.1', QALA_PORT: '3028', QALA_DIST_DIR: build.artifact.root } });
+process.on('SIGINT', () => child.kill('SIGINT')); process.on('SIGTERM', () => child.kill('SIGTERM'));
+process.exitCode = await new Promise(resolve => { child.once('error', () => resolve(1)); child.once('close', resolve); }) ?? 1;

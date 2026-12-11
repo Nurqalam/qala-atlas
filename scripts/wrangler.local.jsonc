@@ -1,0 +1,14 @@
+{
+  // Used only with --local by local-project.mjs, not for deployment.
+  "name": "qala-atlas-local-setup",
+  "compatibility_date": "2026-05-15",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "site-creator-d1",
+      // Must match the local placeholder in vite.config.ts.
+      "database_id": "00000000-0000-4000-8000-000000000000",
+      "migrations_dir": "../drizzle"
+    }
+  ]
+}

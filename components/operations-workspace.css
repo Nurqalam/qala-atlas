@@ -1,0 +1,23 @@
+.operations-workspace{display:grid;gap:18px;min-width:0}.ow-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.ow-heading h2{font-size:22px;margin:6px 0}.ow-heading p{margin:5px 0}.ow-scope-note,.ow-note{color:var(--muted,#65758b);font-size:13px;line-height:1.6}.ow-scope-note{padding:12px 16px;border:1px solid var(--border,#dce5ed);border-radius:12px;background:var(--surface,#f7fafc)}.ow-scope-note span{display:block}.ow-tabs,.ow-actions,.ow-pagination{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ow-tabs{padding:5px;background:#edf3f6;border-radius:12px}.ow-tabs>button{display:flex;gap:7px;align-items:center;border:0;border-radius:9px;background:transparent;padding:11px 14px;color:#4b6172;font-weight:600}.ow-tabs>button.active{background:white;color:#087e86;box-shadow:0 2px 7px #123a4c14}.ow-filters{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.ow-filters>.form-field{flex:1 1 180px;min-width:0;margin:0}.ow-filters input,.ow-filters select{max-width:100%;width:100%}.ow-house-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}.ow-house,.ow-case,.ow-view,.ow-brief{padding:20px}.ow-house h3,.ow-case h3,.ow-view h3{margin:0 0 9px}.ow-sections{font-size:12px;line-height:1.7;color:#65758b}.ow-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:15px 0}.ow-counts>button,.ow-counts>span{display:flex;flex-direction:column;gap:5px;text-align:left;padding:9px;background:#f1f6f8;border:0;border-radius:9px;font-size:11px;color:#466070}.ow-counts b{font-size:20px;color:#173d4d}.ow-unknown,.ow-notice,.ow-error,.ow-empty{padding:13px 16px;border-radius:10px;line-height:1.6;font-size:13px}.ow-unknown{color:#795c14;background:#fff7df}.ow-notice{color:#185d70;background:#edf7fc}.ow-error{color:#9a293b;background:#fff0f0}.ow-empty{padding:30px;background:#f5f8fa;color:#526879}.ow-queue{display:grid;gap:12px}.ow-case{display:flex;align-items:center;justify-content:space-between;gap:20px}.ow-case.is-overdue{border-left:3px solid #ca5a4d}.ow-tag{display:inline-block;background:#edf4f7;color:#526b7e;padding:4px 8px;border-radius:6px;margin:0 6px 10px 0;font-size:11px}.ow-case p{margin:7px 0}.ow-case small,.ow-brief-row small{display:block;color:#708294;overflow-wrap:anywhere}.ow-pagination{justify-content:space-between;font-size:13px}.ow-view{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:12px}.ow-brief-row{border-top:1px solid #e3ebf0;padding:18px 0}.ow-brief-row h4{margin:0}.ow-brief-row .text-button{margin-top:9px}.ow-command>fieldset{border:0;padding:0;display:grid;gap:15px}.ow-command .ow-house-picker{border:1px solid #d8e3eb;padding:15px;border-radius:12px;display:grid;gap:12px}.ow-house-picker>label{display:flex;gap:10px;align-items:center}.ow-house-picker>label input{width:16px;height:16px}.ow-conflict{padding:14px;background:#fff5df;border-radius:10px}.ow-command input{max-width:100%}@media(max-width:700px){.ow-heading,.ow-case,.ow-view{flex-direction:column;align-items:stretch}.ow-counts{grid-template-columns:repeat(2,1fr)}.ow-tabs>button{flex:1;justify-content:center}.ow-filters>*{width:100%}.ow-pagination{justify-content:center}.ow-actions>.button{flex:1}}
+
+/* Operational lists share the same spacing and wrap long account/object names. */
+.ow-heading, .ow-case, .ow-view { flex-wrap: wrap; }
+.ow-heading > div, .ow-case > div, .ow-view > div, .ow-house, .ow-brief-row, .ow-house-picker > label { min-width: 0; }
+.ow-heading > div:first-child, .ow-case > div:first-child, .ow-view > div:first-child { flex: 1 1 280px; }
+.ow-actions { min-width: 0; max-width: 100%; }
+.ow-tabs > button, .ow-actions > .button { white-space: normal; line-height: 1.45; text-align: center; overflow-wrap: anywhere; }
+.ow-tabs > button > svg, .ow-house-picker > label input { flex-shrink: 0; }
+.ow-house h3, .ow-case h3, .ow-case p, .ow-brief-row h4, .ow-view p { overflow-wrap: anywhere; }
+.ow-counts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ow-counts > button, .ow-counts > span { min-width: 0; line-height: 1.5; overflow-wrap: anywhere; }
+.ow-command > fieldset, .ow-house-picker { min-width: 0; }
+.ow-house-picker > label { overflow-wrap: anywhere; align-items: flex-start; }
+.ow-house-picker > label input { margin-top: 4px; }
+@media (max-width: 700px) {
+  .ow-heading > div:first-child, .ow-case > div:first-child, .ow-view > div:first-child { flex-basis: auto; }
+  .ow-filters > .form-field { flex-basis: 100%; }
+  .ow-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ow-house, .ow-case, .ow-view, .ow-brief { padding: 16px; }
+  .ow-actions > .button { flex: 1 1 180px; }
+  .ow-tabs > button { flex: 1 1 140px; }
+}

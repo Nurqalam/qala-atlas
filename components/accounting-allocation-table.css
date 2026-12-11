@@ -1,0 +1,48 @@
+.accounting-record-summary {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.accounting-record-summary > div, .accounting-allocation {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.accounting-allocation-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.accounting-allocation-table :is(th, td) {
+  padding: .48rem .65rem;
+  border-block-end: 1px solid var(--border);
+  text-align: end;
+}
+.accounting-allocation-table tr > :first-child { text-align: start; }
+.accounting-allocation-table thead th { background: var(--surface-subtle); font-weight: 650; }
+.accounting-allocation-table tbody th { font-weight: 510; }
+.accounting-allocation-table tbody tr:hover { background: var(--surface-subtle); }
+.accounting-allocation-table tbody td { white-space: nowrap; }
+
+@media screen {
+  /* Percentages alone cannot bound a wide table during an intrinsic grid measurement. */
+  .accounting-allocation-scroll {
+    contain: inline-size;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+  .accounting-allocation-table[data-allocation-mode="odn"] { min-inline-size: 29rem; }
+  .accounting-allocation-table[data-allocation-mode="contribution"] { min-inline-size: 40rem; }
+}
+
+@media print {
+  .accounting-allocation-scroll { overflow: visible; }
+  .accounting-allocation-table :is(th, td) { padding: 5px 7px; }
+}

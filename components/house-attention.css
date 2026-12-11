@@ -1,0 +1,28 @@
+.house-attention { margin: 22px 0; padding: 18px; border: 1px solid #dce5ec; border-radius: 9px; background: #fff; color: #243647; min-width: 0; font-size: 16px; line-height: 1.5; }
+.house-attention > header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+.house-attention > header > div { display: flex; align-items: center; gap: 8px; }
+.house-attention > header h3 { font-size: 17px; margin: 0; }
+.house-attention > header > span { font-size: 13px; color: #627283; }
+.house-attention .ha-filters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.house-attention .ha-filters button { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 7px 10px; border: 1px solid #d7e1e9; background: #fff; border-radius: 6px; font-size: 14px; color: #40596c; cursor: pointer; }
+.house-attention .ha-filters button[aria-pressed="true"] { color: #115b82; border-color: #8bb6d1; background: #edf5fb; }
+.house-attention .ha-filters b { font-size: 13px; font-weight: 650; }
+.house-attention .ha-list { list-style: none; padding: 0; margin: 0; }
+.house-attention .ha-list > li + li { border-top: 1px solid #e5ebf0; }
+.house-attention .ha-item { display: flex; align-items: center; gap: 16px; width: 100%; padding: 13px 4px; border: 0; background: transparent; text-align: left; color: inherit; font: inherit; }
+.house-attention button.ha-item { cursor: pointer; }
+.house-attention button.ha-item:hover { background: #f7fafc; }
+.house-attention .ha-date { display: flex; flex: 0 0 98px; flex-direction: column; gap: 3px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.house-attention .ha-date time { font-weight: 600; }
+.house-attention .ha-date small { color: #627283; font-size: 13px; }
+.house-attention .ha-date.ha-overdue time, .house-attention .ha-date.ha-overdue small { color: #b54732; }
+.house-attention .ha-date.ha-today time, .house-attention .ha-date.ha-today small { color: #986615; }
+.house-attention .ha-item-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.house-attention .ha-item-body b { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.house-attention .ha-item-body > small { font-size: 13px; color: #627283; overflow-wrap: anywhere; }
+.house-attention .ha-item-tags { display: flex; flex-wrap: wrap; gap: 5px 10px; color: #627283; font-size: 13px; }
+.house-attention .ha-item > svg { flex-shrink: 0; color: #6e8495; }
+.house-attention .ha-empty { display: flex; align-items: center; gap: 8px; margin: 0; color: #627283; font-size: 14px; }
+.house-attention .ha-more { margin-top: 12px; padding: 8px 10px; min-height: 38px; background: #f0f6fa; color: #115b82; border: 1px solid #cddfea; border-radius: 6px; font-size: 14px; cursor: pointer; }
+.house-attention button:focus-visible { outline: 3px solid #8abde0; outline-offset: 2px; }
+@media (max-width: 600px) { .house-attention { padding: 14px; } .house-attention .ha-item { flex-wrap: wrap; gap: 6px 10px; } .house-attention .ha-date { flex: 1 0 100%; flex-direction: row; gap: 9px; } .house-attention .ha-filters { gap: 5px; } .house-attention .ha-filters button { padding: 7px 8px; } }

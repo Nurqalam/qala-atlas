@@ -1,0 +1,53 @@
+.caspian-cases {
+  padding: 18px;
+  margin: 18px 0;
+  color: var(--ink, #183846);
+  background: #f1f8f8;
+  border: 1px solid #c8e1e0;
+  border-radius: 14px;
+  min-width: 0;
+}
+.caspian-cases > h3 { margin: 0 0 9px; font-size: 17px; line-height: 1.45; }
+.caspian-cases p { font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.caspian-cases article { padding: 16px; margin-top: 12px; background: #fff; border: 1px solid #d8e7e8; border-radius: 10px; min-width: 0; }
+.caspian-cases article > div { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.caspian-cases article .button {
+  flex: 1 1 250px;
+  justify-content: flex-start;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.caspian-cases article h4 { margin: 0 0 8px; line-height: 1.5; overflow-wrap: anywhere; }
+.qala-approved-logo { display: block; width: 176px; height: 72px; max-width: 100%; object-fit: contain; background: #fff; border-radius: 9px; }
+.sa-brand .qala-approved-logo { width: 240px; height: 144px; }
+.brand .qala-approved-logo { flex: 0 1 auto; width: 100%; max-width: 184px; height: 66px; min-width: 0; }
+.caspian-profile-banner {
+  background: #e8f5f3;
+  color: #245564;
+  border-bottom: 1px solid #bfded9;
+  padding: 12px var(--page-gutter, 22px);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.caspian-profile-banner nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; min-width: 0; }
+.caspian-profile-banner nav .button { max-width: 100%; white-space: normal; text-align: left; overflow-wrap: anywhere; line-height: 1.45; }
+@media (max-width: 680px) {
+  .caspian-cases { padding: 13px; }
+  .caspian-cases article { padding: 13px; }
+  .caspian-cases article .button { flex-basis: 100%; }
+  .caspian-profile-banner { padding: 10px 16px; font-size: 13px; }
+  .sa-brand .qala-approved-logo { width: 190px; height: 110px; }
+}
+
+@media (min-width: 1200px) {
+  .caspian-profile-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-block: 9px; font-size: 13px; }
+  .caspian-profile-banner > strong, .caspian-profile-banner > span { flex: 0 1 auto; }
+  .caspian-profile-banner nav { flex: 1 1 900px; margin: 0 0 0 12px; gap: 4px 12px; }
+  .caspian-profile-banner nav .text-button { min-height: 26px; font-size: 13px; line-height: 1.5; }
+}
