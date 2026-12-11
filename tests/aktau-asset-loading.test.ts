@@ -99,7 +99,7 @@ test('map, places and dossier settle independently, with a scoped retry and reta
     app.render('city');
     assert.deepEqual(app.requests.map(item=>item.filename),['city.json','green-plaza-8.json','places.json']);
     app.requests[0].respond(new Response('unavailable',{status:503}));
-    app.requests[1].respond(Response.json({schemaVersion:1,featureId:evidence.FEATURED_HOUSE_ID,complexFeatureIds:[],places:[],sources:[],facts:[],documents:[]}));
+    app.requests[1].respond(Response.json({schemaVersion:1,id:'green-plaza-8',featureId:evidence.FEATURED_HOUSE_ID,complexFeatureIds:[],places:[],sources:[],facts:[],documents:[]}));
     app.requests[2].respond(Response.json({schemaVersion:1,places:[],sourceTimestamp:'2026-12-10'}));
     await tick();
     let value=app.render('city');
@@ -120,6 +120,33 @@ test('map, places and dossier settle independently, with a scoped retry and reta
     assert.equal(app.render('city').city.phase,'ready');
     assert.equal(app.requests.length,4,'successfully read files are reused between views');
   } finally {app.finish();}
+});
+
+test('switching pilot houses only displays material for the active contour', async () => {
+  const app = assetsHarness();
+  const ids = evidence.aktauDossierFeatures;
+  const show = (id: keyof typeof ids) => app.render('house', ids[id]).dossier;
+  const reply = (id: keyof typeof ids) => Response.json({
+    schemaVersion: 1, id, featureId: ids[id], complexFeatureIds: [ids[id]], places: [], sources: [], facts: [], documents: [],
+  });
+  try {
+    assert.equal(show('renion-park-27').phase, 'loading');
+    const park = app.requests.find(request => request.filename === 'renion-park-27.json')!;
+    park.respond(reply('renion-park-27'));
+    await tick();
+    assert.equal(show('renion-park-27').data?.id, 'renion-park-27');
+    assert.equal(show('renion-house-43').data, undefined);
+    const house = app.requests.find(request => request.filename === 'renion-house-43.json')!;
+    house.respond(reply('renion-park-27'));
+    await tick();
+    const failed = show('renion-house-43');
+    assert.equal(failed.phase, 'error');
+    failed.retry();
+    assert.equal(show('renion-house-43').phase, 'loading');
+    app.requests.at(-1)!.respond(reply('renion-house-43'));
+    await tick();
+    assert.equal(show('renion-house-43').data?.id, 'renion-house-43');
+  } finally { app.finish(); }
 });
 
 const libraries = new Map<string,unknown>();

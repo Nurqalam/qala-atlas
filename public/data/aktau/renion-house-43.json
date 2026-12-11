@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "renion-house-43",
+  "title": "ЖК Renion House · дом 43",
+  "address": "Актау, 19-й микрорайон, дом 43",
+  "district": "19-й микрорайон",
+  "featureId": "overture:049a0806-7c15-4417-909e-855f2f57b8d6",
+  "complexFeatureIds": [
+    "overture:049a0806-7c15-4417-909e-855f2f57b8d6"
+  ],
+  "checkedAt": "2026-12-11",
+  "intro": "Адрес сверён с перечнем акимата. Название ЖК, этажность и контур сверены с картографическими источниками.",
+  "sources": [
+    {
+      "id": "gov-address-2024",
+      "title": "Участок № 253 (2024)",
+      "publisher": "Акимат Мангистауской области",
+      "url": "https://www.gov.kz/org/mangystau/documents/details/719292?lang=ru",
+      "kind": "official",
+      "publishedAt": "2024-09-10",
+      "checkedAt": "2026-12-11",
+      "note": "2024"
+    },
+    {
+      "id": "osm-building",
+      "title": "OpenStreetMap, дом 43",
+      "publisher": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/798215833",
+      "kind": "map",
+      "publishedAt": "2026-01-04",
+      "checkedAt": "2026-12-11",
+      "note": "OpenStreetMap. ODbL 1.0."
+    },
+    {
+      "id": "map-catalog",
+      "title": "Геоданные QALA Atlas",
+      "publisher": "QALA Atlas",
+      "url": "https://github.com/Nurqalam/qala-atlas/blob/715010ca37476ad7a2d456ad3ebcacd54e2d61a4/public/data/aktau/passport-catalog/38.json",
+      "kind": "map",
+      "publishedAt": "2026-11-18",
+      "checkedAt": "2026-12-11",
+      "note": "Релиз Overture"
+    }
+  ],
+  "facts": [
+    {
+      "id": "address",
+      "label": "Адрес дома",
+      "value": "Актау, 19-й микрорайон, дом 43",
+      "section": "identity",
+      "scope": "building",
+      "status": "official",
+      "sourceIds": [
+        "gov-address-2024"
+      ],
+      "note": "Дом 43 в 19-м микрорайоне указан в границах участка № 253."
+    },
+    {
+      "id": "complex",
+      "label": "Жилой комплекс",
+      "value": "Renion House",
+      "section": "identity",
+      "scope": "building",
+      "status": "mapped",
+      "sourceIds": [
+        "osm-building"
+      ],
+      "note": "Название привязано к дому 43 в записи OpenStreetMap."
+    },
+    {
+      "id": "map-contour",
+      "label": "Контур на карте",
+      "value": "overture:049a0806-7c15-4417-909e-855f2f57b8d6",
+      "section": "identity",
+      "scope": "building",
+      "status": "mapped",
+      "sourceIds": [
+        "map-catalog"
+      ],
+      "note": "В геоданных QALA Atlas этот контур соответствует дому 43."
+    },
+    {
+      "id": "levels",
+      "label": "Этажность по карте",
+      "value": "10 этажей",
+      "section": "technical",
+      "scope": "building",
+      "status": "mapped",
+      "sourceIds": [
+        "osm-building"
+      ],
+      "note": "Число этажей сверено с тегом building:levels в OpenStreetMap. Для технической сверки нужен паспорт дома."
+    },
+    {
+      "id": "footprint",
+      "label": "Площадь пятна застройки",
+      "value": "2387,7 м²",
+      "section": "technical",
+      "scope": "building",
+      "status": "mapped",
+      "sourceIds": [
+        "map-catalog"
+      ],
+      "note": "Площадь контура рассчитана по геометрии карты. Общую площадь помещений указывают по техническому паспорту."
+    }
+  ],
+  "documents": [
+    {
+      "id": "referendum-2024",
+      "title": "Границы участка референдума, 2024",
+      "description": "Дом 43 в 19-м микрорайоне указан в границах участка № 253.",
+      "scope": "building",
+      "sourceId": "gov-address-2024",
+      "kind": "page",
+      "url": "https://www.gov.kz/org/mangystau/documents/details/719292?lang=ru",
+      "documentDate": "2024-09-10"
+    }
+  ],
+  "places": [],
+  "gaps": [
+    {
+      "title": "Управляющая организация",
+      "reason": "Нужен актуальный документ о полномочиях.",
+      "requiredFrom": "Управляющая организация"
+    },
+    {
+      "title": "Технический паспорт",
+      "reason": "Нужен технический паспорт дома.",
+      "requiredFrom": "Управляющая организация"
+    },
+    {
+      "title": "Последний осмотр",
+      "reason": "Нужны дата и акт последнего осмотра.",
+      "requiredFrom": "Управляющая организация"
+    },
+    {
+      "title": "Работы и обращения",
+      "reason": "Нужны записи и подтверждающие документы.",
+      "requiredFrom": "Управляющая организация"
+    }
+  ]
+}
