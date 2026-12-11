@@ -156,12 +156,12 @@ test('actual history listener rejects Back without closing the draft on the comp
   assert.deepEqual(browser.traversals,[-1,1]);
 });
 
-test('the city sidebar has no permanent house entry, even while viewing its passport',()=>{
+test('the city sidebar has no permanent house entry and marks a city item only on the city pages',()=>{
   const {city}=readSources();
   const publicNav=expression(city,node=>ts.isCallExpression(node)&&node.expression.getText()==='publicNav.map');
   const nav=[{id:'city',title:'Карта всего города',icon:()=>null},{id:'sources',title:'Городские документы',icon:()=>null}];
-  for(const [view,active] of [['house',-1],['district',-1],['city',0],['sources',1]] as const){
-    const items=elements(evaluate(publicNav,{publicNav:nav,aktauView:view,aktauFeatureId:feature,openCityOverview:()=>{},navigateAktau:()=>{}}));
+  for(const [page,view,active] of [['aktau','house',-1],['aktau','district',-1],['aktau','city',0],['aktau','sources',1],['works','city',-1],['finance','sources',-1]] as const){
+    const items=elements(evaluate(publicNav,{publicNav:nav,page,aktauView:view,aktauFeatureId:feature,openCityOverview:()=>{},navigateAktau:()=>{}}));
     const buttons=items.filter(item=>item.type==='button');
     assert.equal(buttons.length,2);
     assert.deepEqual(buttons.map(item=>item.props['aria-current']),nav.map((_,i)=>i===active?'page':undefined));

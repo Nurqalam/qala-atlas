@@ -658,17 +658,18 @@ export default function CityApp({signOutPath}:{signOutPath:string}){
     </div>
     <WorkspaceSwitcher currentWorkspaceId={activeWorkspaceId} currentMembershipId={meta.membershipId} onChange={changeWorkspace} />
     <div className="workspace-sidebar-scroll">
-      {page === 'aktau' && <nav className="workspace-navigation workspace-city-navigation" aria-label="Навигация по Актау">
+      {/* Always shown, so the sidebar keeps the same shape on every page. */}
+      <nav className="workspace-navigation workspace-city-navigation" aria-label="Навигация по Актау">
         <section className="workspace-nav-group" aria-label="Актау">
           <h2>Актау</h2>
-          {publicNav.map(item => {const active=aktauView===item.id;return <button key={item.id} type="button" className={'workspace-nav-item' + (active ? ' active' : '')}
+          {publicNav.map(item => {const active=page==='aktau'&&aktauView===item.id;return <button key={item.id} type="button" className={'workspace-nav-item' + (active ? ' active' : '')}
             aria-current={active ? 'page' : undefined}
             onClick={() => item.id === 'city' ? openCityOverview() : navigateAktau(item.id)}>
             <item.icon size={17} /><span>{item.title}</span>
           </button>;})}
         </section>
-      </nav>}
-      <WorkspaceNavigation items={visibleNav.filter(item => page !== 'aktau' || item.id !== 'aktau')} current={page} openWork={openWork}
+      </nav>
+      <WorkspaceNavigation items={visibleNav.filter(item => item.id !== 'aktau')} current={page} openWork={openWork}
         onNavigate={next => {
           if(!canNavigate())return;
           navigatePage(next);
