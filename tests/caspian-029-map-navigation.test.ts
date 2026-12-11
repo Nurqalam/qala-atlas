@@ -111,7 +111,7 @@ test('MAP-01 actual Networks JSX, scene and search callbacks keep the current vi
   const sceneProps = elements(evaluate(scene, {
     selected: null, selectedSynthetic: lift, AktauScene: () => null, selectMapBuilding, mode: '2d', heightMode: 'volume',
     layers: before, showEstimatedHeight: false, syntheticFeatures: overlay.features, filteredIds: new Set(), visibility: before,
-    dataset: {}, focusNonce: 23, focusTarget: [50, 60], dossier: {}, showSynthetic: false, trainingBounds: null,
+    dataset: {}, focusNonce: 23, focusTarget: [50, 60], dossier: {}, showSynthetic: false, trainingBounds: null, trainingInView: false,
     thematic: new Map(), theme:'standard', visibleSynthetic: overlay.features, isSyntheticBuilding: map.settings.isSyntheticBuilding, workingPoints: [], shownPlaces: [], reportBounds: noop,
   }))[0].props;
   (sceneProps.onSelect as (id: string) => void)(pipe.id);

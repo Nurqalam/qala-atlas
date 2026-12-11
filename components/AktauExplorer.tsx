@@ -722,7 +722,7 @@ export default function AktauExplorer({ workspace, meta, workspaceId, initialNod
           </section>}
           {dataset ? <Suspense fallback={<div className="aktau-city-scene aktau-map-pending"><AktauAssetNotice phase="loading" retry={assets.city.retry} subject="интерактивную карту"/></div>}>
           <AktauCameraContext.Provider value={mapCameras[view]}>
-          <AktauScene syntheticOverlay={syntheticFeatures} syntheticVisibleIds={filteredIds} engineeringVisibility={visibility}
+          <AktauScene placeCaption={trainingInView ? 'Учебный район' : undefined} syntheticOverlay={syntheticFeatures} syntheticVisibleIds={filteredIds} engineeringVisibility={visibility}
             dataset={dataset} selectedId={selectedSynthetic?.id || selected?.id || null} onSelect={selectMapBuilding} mode={mode} heightMode={heightMode}
             layers={layers} showEstimatedHeight={showEstimatedHeight} focusNonce={focusNonce} focusTarget={focusTarget}
             points={[...(showSynthetic && trainingBounds ? [{ id:'synthetic-district-marker',name:'Учебный район',position:[trainingBounds[0],trainingBounds[1]] as MapPoint,category:'training' }] : []),

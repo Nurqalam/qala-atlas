@@ -15,6 +15,8 @@ import { AktauCameraContext, type AktauCameraBookmark } from './aktau-camera-con
 
 export interface AktauSceneProps {
   dataset: AktauDataset;
+  /** Caption for the corner label when the camera is on a place other than the city, e.g. the training district. */
+  placeCaption?: string;
   selectedId: string | null;
   onSelect: (id: string) => void;
   mode: '2d' | '3d';
@@ -778,7 +780,7 @@ export function AktauScene(props: AktauSceneProps) {
   return <div className="aktau-city-scene" data-renderer={renderer}>
     <div className="aktau-webgl-host" ref={hostRef} style={{ visibility: renderer === 'ready' ? 'visible' : 'hidden' }}/>
     {renderer !== 'ready' && <CanvasMap propsRef={propsRef} runtimeRef={cpuRef} cameraRef={cameraRef} dataset={dataset} reportViewport={reportViewport}/>}
-    <div className="aktau-scene-caption"><span>Актау · {mode === '3d' ? 'геомодель города' : 'карта города'}</span>{renderer === 'loading' && <span className="aktau-scene-loading"><LoaderCircle size={14} className="spin"/>{progress?.dataset === dataset ? `Подготовка 3D · ${progress.percent}%` : 'Подготовка 3D'}</span>}</div>
+    <div className="aktau-scene-caption"><span>{props.placeCaption ? props.placeCaption + ' · ' + (mode === '3d' ? '3D-модель' : 'схема') : 'Актау · ' + (mode === '3d' ? 'геомодель города' : 'карта города')}</span>{renderer === 'loading' && <span className="aktau-scene-loading"><LoaderCircle size={14} className="spin"/>{progress?.dataset === dataset ? `Подготовка 3D · ${progress.percent}%` : 'Подготовка 3D'}</span>}</div>
     <div className="aktau-scene-presets" aria-label="Масштаб обзора Актау">
       <button type="button" onClick={() => active()?.home()} title="Городская застройка Актау"><House size={15}/>Город</button>
       <button type="button" onClick={() => active()?.home(true)} title="Вся территория городской администрации"><Maximize2 size={15}/>Вся территория</button>
