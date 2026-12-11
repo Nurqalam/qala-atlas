@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -148,7 +148,9 @@ test('standalone CLI verifies an actual ZIP without npm dependencies and cannot 
 });
 
 test('the existing strict clean-release exporter is preserved byte-for-byte', () => {
-  const source = execFileSync('git', ['show', base + ':scripts/export-local-project.py'], { cwd: worktree });
   // Its bytes remain the existing strict gate; this task introduces a clearly named separate preflight.
-  return readFile(path.join(worktree, 'scripts/export-local-project.py')).then(current => assert.deepEqual(current, source));
+  // Pinned by SHA-256 of the file at `base`: that commit is not in every clone (the GitHub import
+  // starts from a single squashed commit), so `git show base:...` cannot be the reference.
+  const pinned = '97278fde7d54f3cb5b2118482d3c7294177df35100d1e7cbce151773adaa40ff';
+  return readFile(path.join(worktree, 'scripts/export-local-project.py')).then(current => assert.equal(sha256(current), pinned));
 });
