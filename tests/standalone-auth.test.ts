@@ -105,3 +105,19 @@ test('standalone credentials and sessions use real SQLite with atomic lifecycle'
     assert.ok(rows.includes('password.change'));assert.ok(rows.includes('account.disable'));
   });
 });
+
+test('the shared login limit fills only with failed attempts',async context=>{
+  const root=path.resolve('outputs','auth-throttle-'+randomUUID());mkdirSync(root,{recursive:true});
+  const db=new DatabaseSync(path.join(root,'auth.sqlite'));context.after(()=>db.close());
+  const base='http://127.0.0.1:37892',auth=createStandaloneAuth({db,baseUrl:base,transport:'loopback'});
+  const password='Test-'+randomBytes(24).toString('hex');
+  await auth.bootstrapAdmin({email:'admin@example.test',password});
+  const login=(body:unknown)=>auth.handle(new Request(base+'/api/auth/login',{method:'POST',headers:{host:'127.0.0.1:37892',origin:base,'content-type':'application/json'},body:JSON.stringify(body)}));
+  const shared=()=>Number((db.prepare("SELECT count FROM auth_attempts WHERE bucket='global'").get() as {count?:number}|undefined)?.count??0);
+  for(let i=0;i<3;i++) assert.equal((await login({email:'admin@example.test',password})).status,200);
+  assert.equal(shared(),0,'successful logins must not consume the shared limit');
+  assert.equal((await login({email:'admin@example.test',password:'wrong-'+password})).status,401);
+  assert.equal(shared(),1,'a failed login still counts');
+  assert.equal((await login({email:'admin@example.test',password})).status,200);
+  assert.equal(shared(),1,'a later success keeps earlier failures counted');
+});
