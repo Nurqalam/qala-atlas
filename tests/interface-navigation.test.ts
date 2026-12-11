@@ -35,7 +35,7 @@ test('workspace groups cover every route once and retain the original module res
   const entries = (['aktau', ...workspacePages] satisfies ShellPage[]).map(id => ({ id }));
   const groupEntries = (choices: typeof entries) => groupWorkspaceNavigation(choices)
     .flatMap(group => [...group.primary, ...group.more]).map(item => item.id);
-  assert.equal(entries.length, 21);
+  assert.equal(entries.length, 22);
   assert.deepEqual(groupEntries(entries).sort(), entries.map(item => item.id).sort());
 
   const hasModule = (section: SectionKey) => section === 'utilities' || section === 'documents';

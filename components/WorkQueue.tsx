@@ -47,7 +47,7 @@ function workAction(work: WorkOrder, stage: WorkListStage): string {
 }
 
 export default function WorkQueue({
-  state, works, onOpenWork, onCreateWork, busy = false, compact = false, showSearch = true, showHeading = true,
+  state, works, onOpenWork, onCreateWork, busy = false, compact = false, showSearch = true, showHeading = true, startWithOpen = false,
 }: {
   state: WorkspaceState;
   works: WorkOrder[];
@@ -58,8 +58,9 @@ export default function WorkQueue({
   compact?: boolean;
   showSearch?: boolean;
   showHeading?: boolean;
+  startWithOpen?: boolean;
 }) {
-  const [filter, setFilter] = useState<QueueFilter>('all');
+  const [filter, setFilter] = useState<QueueFilter>(startWithOpen ? 'open' : 'all');
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(PAGE_SIZE);
   const reports = useMemo(() => new Map((state.workReports || []).map(report => [report.workId, report])), [state.workReports]);

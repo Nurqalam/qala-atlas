@@ -5,11 +5,13 @@ import { parseRecordRoute } from './record-tree.ts';
 import { operationsRouteKeys, parseOperationsRoute, writeOperationsRoute, type OperationsRoute } from './operations-route.ts';
 
 /** Navigation within the operational workspace is independent of a record's deep link. */
-export const workspacePages = ['my-work', 'calendar', 'overview', 'registry', 'networks', 'works', 'documents', 'publications', 'requests', 'mandates', 'governance', 'regulatory', 'finance', 'operations', 'organizations', 'import', 'quality', 'builder', 'access', 'house-operations'] as const;
+export const workspacePages = ['home-preview', 'my-work', 'calendar', 'overview', 'registry', 'networks', 'works', 'documents', 'publications', 'requests', 'mandates', 'governance', 'regulatory', 'finance', 'operations', 'organizations', 'import', 'quality', 'builder', 'access', 'house-operations'] as const;
 export type WorkspacePage = typeof workspacePages[number];
+export type HomeLayout = 'map' | 'summary' | 'queue';
+const validHomeLayout = (value: string): value is HomeLayout => value === 'map' || value === 'summary' || value === 'queue';
 export interface WorkspaceRoute {
   page: WorkspacePage; workspaceId?: string; membershipId?: string; objectId?: string; organizationId?: string; operations?: OperationsRoute;
-  passport?: HousePassportLocation; report?: 'engineering';
+  passport?: HousePassportLocation; report?: 'engineering'; homeLayout?: HomeLayout;
 }
 
 /** An explicit link is the source of workspace context, including on the city map. */
@@ -56,6 +58,7 @@ export function formatWorkspaceRoute(route: WorkspaceRoute): string {
     if (location.recordId && location.recordTab && location.recordTab!=='properties') params.set('tab',location.recordTab);
   }
   if (route.page==='networks' && route.report==='engineering') params.set('report','engineering');
+  if (route.page === 'home-preview' && route.homeLayout) params.set('layout', route.homeLayout);
   return '#workspace/' + route.page + (params.size ? '?' + params.toString() : '');
 }
 
@@ -63,7 +66,7 @@ export function parseWorkspaceRoute(hash: string): WorkspaceRoute | null {
   const match = /^#workspace\/([^?]+)(?:\?(.*))?$/.exec(hash);
   if (!match || !(workspacePages as readonly string[]).includes(match[1])) return null;
   const params = new URLSearchParams(match[2] || '');
-  const extras=match[1]==='organizations'?operationsRouteKeys:match[1]==='house-operations'?['section','record','tab']:match[1]==='networks'?['report']:[];
+  const extras=match[1]==='organizations'?operationsRouteKeys:match[1]==='house-operations'?['section','record','tab']:match[1]==='networks'?['report']:match[1]==='home-preview'?['layout']:[];
   if ([...params.keys()].some(key => !['workspace', 'membershipId', 'object', 'organization', ...extras].includes(key) || params.getAll(key).length !== 1)) return null;
   const membershipId = params.get('membershipId');
   if (membershipId !== null && !validMembershipId(membershipId)) return null;
@@ -76,6 +79,8 @@ export function parseWorkspaceRoute(hash: string): WorkspaceRoute | null {
     nodeId:params.get('section')||'passport',recordId:params.get('record'),recordTab:params.get('tab') as HousePassportLocation['recordTab'],
   }):undefined;
   const report=params.get('report');if(report!==null&&report!=='engineering')return null;
+  const homeLayout = params.get('layout');
+  if (homeLayout !== null && !validHomeLayout(homeLayout)) return null;
   return { page: match[1] as WorkspacePage, ...(membershipId ? { membershipId } : {}), ...(workspaceId ? { workspaceId } : {}), ...(objectId ? { objectId } : {}), ...(organizationId ? { organizationId } : {}), ...(operations ? { operations } : {}),
-    ...(passport?{passport}:{}),...(report?{report}:{}) };
+    ...(passport?{passport}:{}),...(report?{report}:{}), ...(homeLayout ? { homeLayout } : {}) };
 }

@@ -46,6 +46,7 @@ interface Props {
   onOpenEngineeringReport?: (rootId?: string) => void;
   onMapFocus?: (featureId: string) => void;
   mapMemory?: RefObject<AktauExplorerMemory | null>;
+  initialMode?: '2d' | '3d';
 }
 type MapPlace = EvidencePlace & { position: MapPoint };
 const layerLabels: Record<keyof AktauLayers, string> = { buildings: 'Здания', roads: 'Улицы и проезды', areas: 'Вода и территории', boundary: 'Граница территории', labels: 'Подписи районов' };
@@ -109,7 +110,7 @@ function SyntheticMapNotice({status,retry}: {status: SyntheticMapSyncStatus; ret
   </div>;
 }
 
-export default function AktauExplorer({ workspace, meta, workspaceId, initialNodeId, location, onLocationChange, selectedId, onSelect, onCommitted, isContextCurrent, onOpenPassport, onOpenModule, onOpenWork, onOpenDocument, renderHouseActivity, mapRequest, view, onViewChange, cityRoute, onCityRouteChange, onRefreshWorkspace, engineeringMode = false, toolbarAction, onOpenEngineeringReport, onMapFocus, mapMemory }: Props) {
+export default function AktauExplorer({ workspace, meta, workspaceId, initialNodeId, location, onLocationChange, selectedId, onSelect, onCommitted, isContextCurrent, onOpenPassport, onOpenModule, onOpenWork, onOpenDocument, renderHouseActivity, mapRequest, view, onViewChange, cityRoute, onCityRouteChange, onRefreshWorkspace, engineeringMode = false, toolbarAction, onOpenEngineeringReport, onMapFocus, mapMemory, initialMode = '3d' }: Props) {
   const transport=useWorkspaceTransport();
   const participantContext = [workspaceId, meta.workspaceId, meta.membershipId, meta.membershipVersion,
     meta.signedIn, meta.currentParticipantId, meta.userLabel, meta.role, meta.isOwner, meta.organizationId];
@@ -127,7 +128,7 @@ export default function AktauExplorer({ workspace, meta, workspaceId, initialNod
   const query = search.scope === participantScope ? search.query : '';
   const setQuery = useCallback((query: string) => setSearch({scope:participantScope,query}), [participantScope]);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [mode, setMode] = useState<'2d' | '3d'>(restored?.mode || '3d'); const [heightMode, setHeightMode] = useState<AktauHeightMode>(restored?.heightMode || 'volume');
+  const [mode, setMode] = useState<'2d' | '3d'>(restored?.mode || initialMode); const [heightMode, setHeightMode] = useState<AktauHeightMode>(restored?.heightMode || 'volume');
   const [showEstimatedHeight, setShowEstimatedHeight] = useState(restored?.showEstimatedHeight ?? true);
   const [layers, setLayers] = useState<AktauLayers>(restored?.layers || { buildings: true, roads: true, areas: true, boundary: false, labels: true });
   const layerButton = useRef<HTMLButtonElement>(null);
