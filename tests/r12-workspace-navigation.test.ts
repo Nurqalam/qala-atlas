@@ -159,11 +159,11 @@ test('actual history listener rejects Back without closing the draft on the comp
 test('the city sidebar has no permanent house entry and marks a city item only on the city pages',()=>{
   const {city}=readSources();
   const publicNav=expression(city,node=>ts.isCallExpression(node)&&node.expression.getText()==='publicNav.map');
-  const nav=[{id:'city',title:'Карта всего города',icon:()=>null},{id:'sources',title:'Городские документы',icon:()=>null}];
-  for(const [page,view,active] of [['aktau','house',-1],['aktau','district',-1],['aktau','city',0],['aktau','sources',1],['works','city',-1],['finance','sources',-1]] as const){
-    const items=elements(evaluate(publicNav,{publicNav:nav,page,aktauView:view,aktauFeatureId:feature,openCityOverview:()=>{},navigateAktau:()=>{}}));
+  const nav=[{id:'city',title:'Карта всего города',icon:()=>null},{id:'summary',title:'Сводка по городу',icon:()=>null},{id:'sources',title:'Городские документы',icon:()=>null}];
+  for(const [page,view,tab,active] of [['aktau','house',undefined,-1],['aktau','district',undefined,-1],['aktau','city',undefined,0],['aktau','city','objects',0],['aktau','city','summary',1],['aktau','sources',undefined,2],['works','city','summary',-1],['finance','sources',undefined,-1]] as const){
+    const items=elements(evaluate(publicNav,{publicNav:nav,page,aktauView:view,aktauRoute:{view,city:tab?{tab}:undefined},aktauFeatureId:feature,openCityOverview:()=>{},openCitySummary:()=>{},navigateAktau:()=>{}}));
     const buttons=items.filter(item=>item.type==='button');
-    assert.equal(buttons.length,2);
+    assert.equal(buttons.length,3);
     assert.deepEqual(buttons.map(item=>item.props['aria-current']),nav.map((_,i)=>i===active?'page':undefined));
   }
 });

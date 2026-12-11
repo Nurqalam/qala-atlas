@@ -349,7 +349,7 @@ export default function CityApp({signOutPath}:{signOutPath:string}){
    syncHistory();window.addEventListener('hashchange',syncHistory);window.addEventListener('popstate',syncHistory);
    return()=>{window.removeEventListener('hashchange',syncHistory);window.removeEventListener('popstate',syncHistory)};
  },[navigation]);
- const publicNav=[{id:'city' as const,title:'Карта всего города',icon:MapPin},{id:'sources' as const,title:'Городские документы',icon:FileText}];
+ const publicNav=[{id:'city' as const,title:'Карта всего города',icon:MapPin},{id:'summary' as const,title:'Сводка по городу',icon:Activity},{id:'sources' as const,title:'Городские документы',icon:FileText}];
  const openCityOverview=()=>{
    if(!isContextCurrent()||!canNavigate())return;
    writeAktauRoute({view:'city',featureId:null,location:normalizeHousePassportLocation()});
@@ -357,6 +357,8 @@ export default function CityApp({signOutPath}:{signOutPath:string}){
    setPage('aktau');setMobileNav(false);
  };
  const openCityOperations=useCallback((city:CityRoute)=>{if(!isContextCurrent()||!canNavigate())return;writeAktauRoute({...aktauRouteRef.current,view:'city',city});setPage('aktau');setMobileNav(false);setRequestId(null);setEditor(null);setWorkCaseId(null);setDocumentId(null);setEngineeringReport(null)},[isContextCurrent,writeAktauRoute,canNavigate]);
+ // Entry point for the akimat: the existing «Сводка» tab under the map, scrolled into view.
+ const openCitySummary=()=>{openCityOperations({tab:'summary'});let tries=0;const reveal=()=>{const panel=document.querySelector('.city-operations');if(panel)panel.scrollIntoView({block:'start'});else if(++tries<20)requestAnimationFrame(reveal)};requestAnimationFrame(reveal)};
  const changeAktauMapCityRoute=useCallback((city:CityRoute)=>{
    if(!isContextCurrent())return;
    const current=aktauRouteRef.current;
@@ -662,9 +664,9 @@ export default function CityApp({signOutPath}:{signOutPath:string}){
       <nav className="workspace-navigation workspace-city-navigation" aria-label="Навигация по Актау">
         <section className="workspace-nav-group" aria-label="Актау">
           <h2>Актау</h2>
-          {publicNav.map(item => {const active=page==='aktau'&&aktauView===item.id;return <button key={item.id} type="button" className={'workspace-nav-item' + (active ? ' active' : '')}
+          {publicNav.map(item => {const summary=page==='aktau'&&aktauView==='city'&&aktauRoute.city?.tab==='summary';const active=item.id==='summary'?summary:page==='aktau'&&aktauView===item.id&&!(item.id==='city'&&summary);return <button key={item.id} type="button" className={'workspace-nav-item' + (active ? ' active' : '')}
             aria-current={active ? 'page' : undefined}
-            onClick={() => item.id === 'city' ? openCityOverview() : navigateAktau(item.id)}>
+            onClick={() => item.id === 'city' ? openCityOverview() : item.id === 'summary' ? openCitySummary() : navigateAktau(item.id)}>
             <item.icon size={17} /><span>{item.title}</span>
           </button>;})}
         </section>
@@ -694,7 +696,7 @@ export default function CityApp({signOutPath}:{signOutPath:string}){
         <button ref={mobileMenuButton} type="button" className="mobile-menu icon-button" aria-label="Меню рабочей системы" aria-expanded={mobileNav}
           aria-controls="workspace-sidebar" onClick={() => setMobileNav(!mobileNav)}><Menu size={21} /></button>
         <QalaBrand markOnly className="workspace-mobile-brand" /><span className="top-breadcrumb"><span>{page === 'aktau' ? 'Актау' : 'Рабочая система'}</span><ChevronRight size={13} />
-          <strong>{page === 'aktau' ? aktauView === 'house' ? (passportLabel || 'Паспорт объекта') : aktauView === 'district' ? '17-й микрорайон' : publicNav.find(item => item.id === aktauView)?.title : nav.find(item => item.id === page)?.title}</strong>
+          <strong>{page === 'aktau' ? aktauView === 'house' ? (passportLabel || 'Паспорт объекта') : aktauView === 'district' ? '17-й микрорайон' : publicNav.find(item => item.id === (aktauView === 'city' && aktauRoute.city?.tab === 'summary' ? 'summary' : aktauView))?.title : nav.find(item => item.id === page)?.title}</strong>
         </span>
       </div>
       {page !== 'aktau' && <div className="global-search" onKeyDown={event => {
