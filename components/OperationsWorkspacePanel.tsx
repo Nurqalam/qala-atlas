@@ -12,6 +12,7 @@ import { operationsCriteria, operationsQuery, type OperationsRoute } from '@/lib
 import { OperationsClientError, downloadOperations, operationsPending, requestOperations, sendOperationsPending, type OperationsPending } from '@/lib/operations-client';
 import { saveCalendarDownload } from '@/lib/calendar-client';
 import type { CityClientOptions } from '@/lib/city-client';
+import { workStatusLabels } from '@/lib/work-list';
 import { useWorkspaceTransport } from './WorkspaceContext';
 import { date, Field, Modal } from './ui-helpers';
 import './operations-workspace.css';
@@ -27,7 +28,7 @@ const attentionLabels = { overdue: 'Срок прошёл', today: 'Срок с�
 const responsibilityLabels = { mine: 'Требуется моё действие', colleague: 'Ожидается действие коллеги', unknown: 'Ответственность не определена' };
 const sourceStatusLabels: Record<OperationsKind, Record<string, string>> = {
   request: requestStatusLabels,
-  work: { planned: 'Запланировано', in_progress: 'Выполнение', acceptance: 'На приёмке', completed: 'Принято', returned: 'На доработке' },
+  work: workStatusLabels,
   incident: { registered: 'Зарегистрирован', assigned: 'Назначен', in_progress: 'Выполнение', review: 'Проверка результата', closed: 'Завершён', cancelled: 'Отменён' },
   calendar: { draft: 'Черновик', active: 'Действует', paused: 'Приостановлен', archived: 'Архивный' },
   mandate: mandateStatusLabels,

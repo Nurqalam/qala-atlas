@@ -3,13 +3,14 @@ import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { ArrowLeft, X, Building2, MapPin, Network, Gauge, Store, Trees, Boxes, Wrench, FileText, Landmark, DoorOpen } from 'lucide-react';
 import { canLeaveWorkspaceDraft } from '@/lib/workspace-navigation-trail';
 import type { EntityStatus, WorkStatus } from '@/lib/contracts';
+import { workStatusLabels } from '@/lib/work-list';
 
 export const money = (value: number) => new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 2}).format(value) + ' ₸';
 export const number = (value: number) => new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 2}).format(value);
 export const date = (value?: string | null) => { if (!value) return 'Не указана'; const parsed = new Date(value.slice(0,10) + 'T12:00:00'); return Number.isNaN(parsed.getTime()) ? 'Некорректная дата' : parsed.toLocaleDateString('ru-RU', {day:'numeric',month:'short',year:'numeric'}); };
 export const plural = (count:number, forms:readonly [string,string,string]) => { const n=Math.abs(count)%100; const last=n%10; return `${count} ${n>=11&&n<=14?forms[2]:last===1?forms[0]:last>=2&&last<=4?forms[1]:forms[2]}`; };
 export const statusLabel: Record<EntityStatus,string> = {active:'В эксплуатации',attention:'Требует внимания',planned:'Планируется',archived:'В архиве'};
-export const workLabel: Record<WorkStatus,string> = {planned:'Запланировано',in_progress:'В работе',acceptance:'На приёмке',completed:'Принято'};
+export const workLabel: Record<WorkStatus,string> = workStatusLabels;
 export function EntityIcon({type,size=18}:{type:string;size?:number}) {
  const icons:Record<string,typeof Building2>={city:Landmark,district:MapPin,block:Boxes,building:Building2,geo_building:Building2,entrance:DoorOpen,floor:Boxes,premise:DoorOpen,lift:Boxes,meter:Gauge,network:Network,organization:Landmark,business:Store,park:Trees,facility:Wrench};
  const Icon=icons[type]||Boxes; return <Icon size={size} strokeWidth={1.7}/>;

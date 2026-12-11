@@ -171,14 +171,6 @@ body{font-size:16px;color:var(--qala-text)}
   .standalone-passport-layout .section-selector, .real-passport-layout .section-selector { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Preserve one-column tasks on laptops; use the available width on large desktops. */
-@media (min-width: 2100px) {
-  .city-app .my-work-panel .mwp-task-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
-  .city-app .my-work-panel .mwp-task { min-width: 0; height: 100%; grid-template-columns: minmax(0, 1fr) 235px; }
-  .city-app .my-work-panel .mwp-task-side { min-width: 0; }
-  .city-app .my-work-panel .mwp-task-side > .button { white-space: normal; overflow-wrap: anywhere; }
-}
-
 /* A breadcrumb must reserve space before the search and account actions wrap. */
 @media (min-width: 701px) {
   .city-app .topbar-left { flex: 1 1 250px; }
