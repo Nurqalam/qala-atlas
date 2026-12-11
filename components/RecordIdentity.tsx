@@ -2,7 +2,8 @@
 import { useWorkspaceTransport } from './WorkspaceContext';
 
 import { useState } from 'react';
-import { Check, Copy, Download, Link2 } from 'lucide-react';
+import { Check, Copy, Download, Info, Link2 } from 'lucide-react';
+import { closeDetailsOnEscape } from '@/lib/disclosure-keyboard';
 import { formatRecordRoute } from '@/lib/record-tree';
 import './record-identity.css';
 
@@ -22,7 +23,11 @@ export default function RecordIdentity({ id, workspaceId, version, subtree = fal
       await navigator.clipboard.writeText(text); setCopied(kind);
     } catch { setError('Выделите и скопируйте идентификатор.'); }
   }
-  return <div className="record-identity">
+  // ID, version, link and export are for staff who need them, not for every card a visitor
+  // reads: they stay one click away behind a single disclosure.
+  return <details className="record-identity-disclosure" onKeyDown={closeDetailsOnEscape}>
+    <summary><Info size={15} aria-hidden="true"/>Сведения о записи</summary>
+    <div className="record-identity">
     {!hideMetadata && <><span className="record-identity-label">ID</span><code>{id}</code>
       <button type="button" aria-label="Скопировать идентификатор" title="Скопировать идентификатор" onClick={() => void copy('id')}>{copied === 'id' ? <Check size={15}/> : <Copy size={15}/>}</button>
       {version !== undefined && <span className="record-version">Версия {version}</span>}
@@ -33,5 +38,6 @@ export default function RecordIdentity({ id, workspaceId, version, subtree = fal
       {subtree && <><a href={href('json', 'subtree')}>С вложенными записями · JSON</a><a href={href('csv', 'subtree')}>С вложенными записями · CSV</a></>}
     </div></details>
     {error && <span role="status" className="record-copy-error">{error}</span>}
-  </div>;
+    </div>
+  </details>;
 }
