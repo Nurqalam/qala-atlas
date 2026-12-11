@@ -11,6 +11,7 @@ import { validCalendarDate } from './recurring-plans.ts';
 import { SERVICE_TYPE_IDS } from './service-workflow.ts';
 import { createCityAccess } from './city-access.ts';
 import { aktauCalendarDay } from './work-inbox.ts';
+import { participantLabel } from './participant-labels.ts';
 
 export const INCIDENT_LIMITS = Object.freeze({affected:50,documents:24,history:100,works:100,incidents:10_000,commands:100_000,responseBytes:4_000_000,bodyBytes:64_000,storageBytes:900_000,page:25,team:1000});
 const inputKeys=['organizationId','entityId','affectedEntityIds','category','priority','title','description','discoveredAt','dueDate','source','documentIds'] as const;
@@ -181,6 +182,12 @@ export function projectIncident(state:WorkspaceState,session:WorkspaceSession,re
     result.responsibleId=null;result.responsibleLabel=null;result.reviewerId=null;result.reviewerLabel=null;
     result.closures=result.closures.map(closure=>({...closure,actorLabel:author}));
     result.history=result.history.map(entry=>({...entry,responsibleId:null,responsibleLabel:null,reviewerId:null,reviewerLabel:null,actorLabel:author,...(entry.closure?{closure:{...entry.closure,actorLabel:author}}:{})}));
+  }else if(session.participantOrganizations){
+    // Name assigned participants by an organization this reader can read, not by the account email.
+    const names=new Map(state.entities.filter(entity=>entity.typeId==='organization'&&(session.isOwner||entity.id===session.membership?.organizationId||permitted(state,session,entity.id,'overview','read',now))).map(entity=>[entity.id,entity.name] as const));
+    const label=(id:string|null,stored:string|null)=>participantLabel(id,stored,session.participantOrganizations,names);
+    result.responsibleLabel=label(result.responsibleId,result.responsibleLabel);result.reviewerLabel=label(result.reviewerId,result.reviewerLabel);
+    result.history=result.history.map(entry=>({...entry,responsibleLabel:label(entry.responsibleId,entry.responsibleLabel),reviewerLabel:label(entry.reviewerId,entry.reviewerLabel)}));
   }
   return result;
 }
