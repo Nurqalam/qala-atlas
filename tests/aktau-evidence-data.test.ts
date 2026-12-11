@@ -3,10 +3,10 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
-  FEATURED_HOUSE_ID, localPosition, safeEvidenceUrl, validateEvidenceReferences,
+  aktauDossierFeatures, FEATURED_HOUSE_ID, localPosition, safeEvidenceUrl, validateEvidenceReferences,
   type AktauCityGuide, type AktauPlaces,
 } from '../lib/aktau-evidence.ts';
-import { validateAktauDossier } from '../lib/aktau-evidence-passport.ts';
+import { loadAktauDossier, validateAktauDossier } from '../lib/aktau-evidence-passport.ts';
 import { loadAktauPassportFeature } from '../lib/aktau-passport-catalog.ts';
 import type { AktauDataset } from '../lib/aktau-types.ts';
 
@@ -89,5 +89,23 @@ test('published Aktau evidence resolves to real sources, original local document
     assert.ok(position.every((coordinate, axis) => Math.abs(coordinate - building.center[axis]) < 1), place.id);
     const mapped = places.places.find(item => item.featureId === place.featureId);
     if (mapped) assert.equal(mapped.category, place.category, place.id);
+  }
+});
+
+test('new pilot dossiers cite the address and match the same building in the passport catalog', async () => {
+  const readAsset = { async fetch(request: Request) {
+    return new Response(readFileSync(new URL(`../public${new URL(request.url).pathname}`, import.meta.url), 'utf8'));
+  } };
+  for (const id of ['renion-park-27', 'renion-house-43'] as const) {
+    const dossier = await loadAktauDossier(readAsset, id);
+    const { feature } = await loadAktauPassportFeature(readAsset, dossier.featureId);
+    const houseNumber = id.split('-').at(-1);
+    assert.equal(dossier.featureId, aktauDossierFeatures[id]);
+    assert.equal(dossier.address, `Актау, 19-й микрорайон, дом ${houseNumber}`);
+    assert.equal(feature.address, `19 микрорайон, ${houseNumber}`);
+    assert.equal(dossier.facts.find(fact => fact.id === 'address')?.status, 'official');
+    assert.equal(dossier.facts.find(fact => fact.id === 'levels')?.value, `${feature.levels} этажей`);
+    assert.equal(dossier.facts.find(fact => fact.id === 'footprint')?.value, `${feature.area.toFixed(1).replace('.', ',')} м²`);
+    assert.ok(dossier.sources.some(source => source.kind === 'map' && source.url === feature.sourceUrl));
   }
 });

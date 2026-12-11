@@ -6,16 +6,17 @@ import { requireOwner } from './workspace-policy.ts';
 import { AKTAU_BUILDING_TYPE, createAktauPassport } from './aktau-passports.ts';
 import { isAktauFeatureId, type AktauAssetFetcher, type AktauPassportSelection } from './aktau-passport-catalog.ts';
 import {
-  FEATURED_HOUSE_ID, evidenceScopeLabels, evidenceStatusLabels, safeEvidenceUrl, validateEvidenceReferences,
-  type AktauDossier, type EvidenceFact,
+  aktauDossierFeatures, evidenceScopeLabels, evidenceStatusLabels, isAktauDossierId, safeEvidenceUrl,
+  validateEvidenceReferences, type AktauDossier, type AktauDossierId, type EvidenceFact,
 } from './aktau-evidence.ts';
 
 export const AKTAU_DOSSIER_ID = 'green-plaza-8';
-export const AKTAU_DOSSIER_PATH = '/data/aktau/green-plaza-8.json';
+const dossierPath = (id: string) => `/data/aktau/${id}.json`;
+export const AKTAU_DOSSIER_PATH = dossierPath(AKTAU_DOSSIER_ID);
 const MAX_DOSSIER_BYTES = 256_000;
 const MAX_NOTE = 4_000;
 
-export interface AktauEvidencePassportInput { dossierId: typeof AKTAU_DOSSIER_ID; expectedRevision: number }
+export interface AktauEvidencePassportInput { dossierId: AktauDossierId; expectedRevision: number }
 export interface AktauEvidencePassportResult { state: WorkspaceState; passportId: string; existing: boolean; enriched: boolean }
 export interface AktauEvidencePassportResponse extends WorkspaceResponse { passportId: string; existing: boolean; enriched: boolean }
 
@@ -62,20 +63,21 @@ function invalidDossier(): never {
 }
 
 export function validateAktauEvidencePassportInput(value: unknown): AktauEvidencePassportInput {
-  if (!record(value) || !keys(value, ['dossierId', 'expectedRevision']) || value.dossierId !== AKTAU_DOSSIER_ID
+  if (!record(value) || !keys(value, ['dossierId', 'expectedRevision']) || !isAktauDossierId(value.dossierId)
     || !Number.isSafeInteger(value.expectedRevision) || (value.expectedRevision as number) < 0) {
-    throw new ApiError(422, 'GEO_DOSSIER_INPUT', 'Укажите green-plaza-8 и целую неотрицательную expectedRevision.');
+    throw new ApiError(422, 'GEO_DOSSIER_INPUT', 'Укажите ID открытого досье и целую неотрицательную expectedRevision.');
   }
-  return { dossierId: AKTAU_DOSSIER_ID, expectedRevision: value.expectedRevision as number };
+  return { dossierId: value.dossierId, expectedRevision: value.expectedRevision as number };
 }
 
-/** Validate the fixed, versioned server asset before interpreting any of its facts. */
-export function validateAktauDossier(value: unknown): AktauDossier {
+/** Validate the versioned server asset before interpreting any of its facts. */
+export function validateAktauDossier(value: unknown, expectedId?: AktauDossierId): AktauDossier {
   if (!record(value) || !keys(value, ['schemaVersion', 'id', 'title', 'address', 'district', 'featureId', 'complexFeatureIds', 'checkedAt', 'intro', 'photo', 'sources', 'facts', 'documents', 'places', 'gaps'])
-    || value.schemaVersion !== 1 || value.id !== AKTAU_DOSSIER_ID || value.featureId !== FEATURED_HOUSE_ID
+    || value.schemaVersion !== 1 || !isAktauDossierId(value.id) || (expectedId && value.id !== expectedId)
+    || !isAktauFeatureId(value.featureId) || value.featureId !== aktauDossierFeatures[value.id]
     || !text(value.title, 180) || !text(value.address, 350) || !text(value.district, 200) || !text(value.intro, 4_500) || !date(value.checkedAt)
     || !boundedList(value.complexFeatureIds, 50) || !value.complexFeatureIds.every(isAktauFeatureId)
-    || new Set(value.complexFeatureIds).size !== value.complexFeatureIds.length || !value.complexFeatureIds.includes(FEATURED_HOUSE_ID)
+    || new Set(value.complexFeatureIds).size !== value.complexFeatureIds.length || !value.complexFeatureIds.includes(value.featureId)
     || !boundedList(value.sources, 80) || !value.sources.length || !uniqueIds(value.sources)
     || !boundedList(value.facts, 100) || !value.facts.length || !uniqueIds(value.facts)
     || !boundedList(value.documents, 50) || !uniqueIds(value.documents)
@@ -127,10 +129,10 @@ export function validateAktauDossier(value: unknown): AktauDossier {
   return dossier;
 }
 
-export async function loadAktauDossier(assets: AktauAssetFetcher | undefined): Promise<AktauDossier> {
+export async function loadAktauDossier(assets: AktauAssetFetcher | undefined, id: AktauDossierId = AKTAU_DOSSIER_ID): Promise<AktauDossier> {
   if (!assets) throw new ApiError(503, 'GEO_DOSSIER_UNAVAILABLE', 'Открытое досье временно недоступно. Паспорт не изменён.');
   let response: Response;
-  try { response = await assets.fetch(new Request('http://localhost' + AKTAU_DOSSIER_PATH)); }
+  try { response = await assets.fetch(new Request('http://localhost' + dossierPath(id))); }
   catch { throw new ApiError(503, 'GEO_DOSSIER_UNAVAILABLE', 'Не удалось прочитать открытое досье. Повторите запрос.'); }
   if (!response.ok || !response.body || Number(response.headers.get('content-length') || '0') > MAX_DOSSIER_BYTES) invalidDossier();
   const reader = response.body.getReader();
@@ -150,12 +152,13 @@ export async function loadAktauDossier(assets: AktauAssetFetcher | undefined): P
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
   let raw: unknown;
   try { raw = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)); } catch { invalidDossier(); }
-  return validateAktauDossier(raw);
+  return validateAktauDossier(raw, id);
 }
 
 /** Preserve whole cited entries. Never cut a URL or silently omit an overlong tail. */
-function packNotes(entries: string[]): string {
-  const footer = `Полное открытое досье: ${AKTAU_DOSSIER_PATH}`;
+function packNotes(entries: string[], path: string): string {
+  if (!entries.length) return '';
+  const footer = `Полное открытое досье: ${path}`;
   const kept: string[] = []; let omitted = 0;
   for (const entry of entries) {
     const candidate = [...kept, entry].join('\n\n');
@@ -166,6 +169,7 @@ function packNotes(entries: string[]): string {
 }
 
 function publicData(dossier: AktauDossier): Record<string, string> {
+  const path = dossierPath(dossier.id);
   const sources = new Map(dossier.sources.map(source => [source.id, source]));
   const factLine = (fact: EvidenceFact) => [
     `${evidenceScopeLabels[fact.scope]} · ${evidenceStatusLabels[fact.status]}`,
@@ -173,7 +177,7 @@ function publicData(dossier: AktauDossier): Record<string, string> {
     ...(fact.note ? [fact.note] : []),
     ...fact.sourceIds.map(id => `${sources.get(id)!.publisher}: ${sources.get(id)!.url}`),
   ].join('\n');
-  const section = (name: EvidenceFact['section'], prefix: string[] = []) => packNotes([...prefix, ...dossier.facts.filter(fact => fact.section === name).map(factLine)]);
+  const section = (name: EvidenceFact['section'], prefix: string[] = []) => packNotes([...prefix, ...dossier.facts.filter(fact => fact.section === name).map(factLine)], path);
   return {
     public_dossier_id: dossier.id,
     public_dossier_checked_at: dossier.checkedAt,
@@ -187,7 +191,7 @@ function publicData(dossier: AktauDossier): Record<string, string> {
       document.description,
       ...(document.documentDate ? [`Дата документа: ${document.documentDate}`] : []),
       `Оригинал: ${document.url}`,
-    ].join('\n'))),
+    ].join('\n')), path),
     public_sources_note: section('timeline', [
       `Открытые источники проверены ${dossier.checkedAt}. Сведения о доме, комплексе и районе имеют разную область применения. Публикации не заменяют технический паспорт, проверку состояния или текущие договоры.`,
       `В полном реестре досье: ${dossier.sources.length} источников. Даты публикации и проверки сохранены отдельно.`,
@@ -208,7 +212,7 @@ export function enrichAktauEvidencePassport(
   requireOwner(session);
   const input = validateAktauEvidencePassportInput(inputValue);
   if (input.expectedRevision !== state.revision) throw new ApiError(409, 'CONFLICT', 'Данные пространства изменились. Обновите страницу и повторите действие.');
-  const dossier = validateAktauDossier(dossierValue);
+  const dossier = validateAktauDossier(dossierValue, input.dossierId);
   if (selection.feature.id !== dossier.featureId) throw new ApiError(409, 'GEO_DOSSIER_FEATURE_MISMATCH', 'Досье не соответствует выбранному контуру. Паспорт не изменён.');
   const prepared = createAktauPassport(state, { featureId: dossier.featureId, expectedRevision: state.revision }, selection, session, now);
   let next = prepared.state;
@@ -230,14 +234,15 @@ export function enrichAktauEvidencePassport(
   if (type.fields.length + missing.length > 80) throw new ApiError(422, 'GEO_DOSSIER_SCHEMA', 'В типе здания недостаточно места для полей открытого досье.');
   const values = publicData(dossier);
   // Explicitly empty values also belong to the user; only absent properties are added.
-  const data = Object.fromEntries(Object.entries(values).filter(([key]) => !Object.hasOwn(old.data, key)));
+  const data = Object.fromEntries(Object.entries(values).filter(([key, value]) => value && !Object.hasOwn(old.data, key)));
   if (prepared.existing && !missing.length && !Object.keys(data).length) {
     return { state, passportId: prepared.passportId, existing: true, enriched: false };
   }
   for (const definition of missing) next = applyMutation(next, { action: 'type.field.add', typeId: old.typeId, field: definition }, session.actor, now);
   const patch: Partial<Omit<Entity, 'id' | 'version' | 'updatedAt' | 'verified'>> = { data };
   if (!prepared.existing) {
-    patch.name = 'ЖК Green Plaza · дом 8';
+    patch.name = dossier.title;
+    patch.address = dossier.address;
     patch.description = `${dossier.intro}\n\nОткрытые сведения проверены ${dossier.checkedAt}. Их область действия и источники сохранены в отдельных справочных полях. Операционные сведения и финансы заполняются по документам дома.`;
   }
   const changes = Object.keys(data);

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import ts from 'typescript';
+import { aktauDossierIdForFeature } from '../lib/aktau-evidence.ts';
 
 // Run exact component callback ASTs with deferred responses and setter/navigation
 // spies. This exercises source functions, not a browser or a React lifecycle renderer.
@@ -53,7 +54,7 @@ function harness() {
   const track = (name: string) => (value?: unknown) => effects.push({ name, value });
   const mounted = { current: true }, controllers = { current: new Set<AbortController>() };
   const env: Record<string, unknown> = {
-    AbortController, Error, JSON, workspaceId: 'ws_A', effectiveWorkspaceId: 'ws_A', isOwner: true, creating: null,
+    AbortController, Error, JSON, aktauDossierIdForFeature, workspaceId: 'ws_A', effectiveWorkspaceId: 'ws_A', isOwner: true, creating: null,
     workspace: payload.state, meta: payload.meta, state: payload.state,
     explorerMounted: mounted, explorerRequests: controllers, portalMounted: mounted, portalRequests: controllers,
     preparingModule: { current: false }, houseBuilding: { id: 'synthetic-feature' },

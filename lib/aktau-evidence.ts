@@ -41,8 +41,23 @@ export interface AktauPlaces {
 }
 
 export const FEATURED_HOUSE_ID = 'overture:ae270f99-39ae-42e9-b53b-ce37373a00ac';
+export const aktauDossierFeatures = {
+  'green-plaza-8': FEATURED_HOUSE_ID,
+  'renion-park-27': 'overture:6e991715-5385-473c-81a0-28e2c12579c7',
+  'renion-house-43': 'overture:049a0806-7c15-4417-909e-855f2f57b8d6',
+} as const;
+export type AktauDossierId = keyof typeof aktauDossierFeatures;
+
+export function isAktauDossierId(id: unknown): id is AktauDossierId {
+  return typeof id === 'string' && Object.hasOwn(aktauDossierFeatures, id);
+}
+
+export function aktauDossierIdForFeature(featureId: string | null | undefined): AktauDossierId | undefined {
+  return (Object.keys(aktauDossierFeatures) as AktauDossierId[]).find(id => aktauDossierFeatures[id] === featureId);
+}
+
 export const evidenceScopeLabels: Record<EvidenceScope, string> = {
-  building: 'Дом 8', complex: 'Весь ЖК', district: 'Район', city: 'Город',
+  building: 'Дом', complex: 'Весь ЖК', district: 'Район', city: 'Город',
 };
 export const evidenceStatusLabels: Record<EvidenceFact['status'], string> = {
   official: 'Официальный источник', mapped: 'Картографические данные', reported: 'Сведения публикации', conflict: 'Источники расходятся',

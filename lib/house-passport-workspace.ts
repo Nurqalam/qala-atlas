@@ -1,7 +1,7 @@
 import { workspaceApiUrl, workspaceContextHeaders } from './workspace-context.ts';
 import type { AktauBuilding } from './aktau-types.ts';
 import { canCreateRecord } from './record-tree.ts';
-import { FEATURED_HOUSE_ID } from './aktau-evidence.ts';
+import { aktauDossierIdForFeature } from './aktau-evidence.ts';
 import type { Entity, FieldDefinition, FieldValue, Mutation, ObjectTypeDefinition, WorkspaceResponse, WorkspaceState } from './contracts.ts';
 import { HOUSE_OPERATIONS_CATALOG_VERSION, houseOperationTypes, isHouseOperationsSchemaComplete } from './house-operations-catalog.ts';
 
@@ -135,9 +135,9 @@ export async function prepareHouseRecordWorkspace(options: PrepareHouseRecordOpt
   let houseId = resolveHouseRecordHouseId(workspace.state, options.houseId, options.building);
   if (!houseId) {
     if (!options.building) throw new HouseRecordWorkspaceError('Не выбран дом для этой записи.', 422);
-    const featured = options.building.id === FEATURED_HOUSE_ID;
-    const next = await requestWorkspace(featured ? '/api/geo/dossier' : '/api/geo/passports', {
-      ...(featured ? { dossierId: 'green-plaza-8' } : { featureId: options.building.id }),
+    const dossierId = aktauDossierIdForFeature(options.building.id);
+    const next = await requestWorkspace(dossierId ? '/api/geo/dossier' : '/api/geo/passports', {
+      ...(dossierId ? { dossierId } : { featureId: options.building.id }),
       expectedRevision: workspace.state.revision,
     }, { ...options, workspace, onCommitted: commit });
     houseId = next.passportId || resolveHouseRecordHouseId(workspace.state, undefined, options.building);
