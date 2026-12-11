@@ -37,6 +37,15 @@ const commitmentLabels: Record<HouseFinancialCommitment['status'], string> = { u
 const bankReviewLabels:Record<HouseFinancialBankReconciliation['reviewStatus'],string>={open:'На сверке',closed:'Разбор завершён',stale:'Требует повторной проверки',withdrawn:'Отозвана'};
 const amount = (value: number | null) => value === null || !Number.isFinite(value) ? 'Нет данных' : money(value);
 const normalize = (value: string) => value.toLocaleLowerCase('ru').trim();
+// A native <input type="month"> is rendered in the browser's language ("December 2026");
+// these selects keep the report period in Russian and still produce the same YYYY-MM value.
+const MONTH_NAMES = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+function yearChoices(selected: string) {
+  const current = new Date().getFullYear(), years = new Set<string>();
+  for (let value = current + 1; value >= current - 10; value -= 1) years.add(String(value));
+  if (/^\d{4}$/u.test(selected)) years.add(selected);
+  return [...years].sort((a, b) => Number(b) - Number(a));
+}
 const timestamp = (value: string) => new Intl.DateTimeFormat('ru-RU', { timeZone: 'Asia/Aqtau', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(value));
 const canReadFinance = (meta: WorkspaceMeta, id: string) => meta.isOwner === true || meta.role === 'owner' || !!meta.permissions?.[id]?.read.includes('finance');
 
@@ -311,7 +320,10 @@ export default function HouseFinancialReportPanel({ state, meta, initialEntityId
       <div className="hfr-controls">
         {!compact && <label className="hfr-field hfr-house-select"><span>Дом</span><select value={selectedHouse?.id || ''} onChange={event => {setSelection({ initialEntityId, houseId: event.target.value });onEntityViewChange?.(event.target.value)}}>{!selectedHouse && <option value="">Выберите доступный дом</option>}{houses.map(house => <option key={house.id} value={house.id}>{house.name}{house.address && house.address !== house.name ? ' · ' + house.address : ''}</option>)}</select></label>}
         <label className="hfr-field"><span>Отчётный период</span><select value={periodKind} onChange={event => changePeriodKind(event.target.value === 'year' ? 'year' : 'month')}><option value="month">За месяц</option><option value="year">За год</option></select></label>
-        <label className="hfr-field"><span>{periodKind === 'month' ? 'Месяц' : 'Год'}</span>{periodKind === 'month' ? <input type="month" aria-label="Месяц отчёта" value={month} onChange={event => updatePeriod({month:event.target.value})}/> : <input type="text" inputMode="numeric" maxLength={4} pattern="[0-9]{4}" aria-label="Год отчёта" value={year} onChange={event => updatePeriod({year:event.target.value.replace(/\D/gu, '')})}/>}</label>
+        {periodKind === 'month' ? <div className="hfr-field" role="group" aria-label="Месяц отчёта"><span>Месяц</span><span className="hfr-month-pick">
+          <select aria-label="Месяц" value={month.slice(5, 7)} onChange={event => updatePeriod({month:month.slice(0, 4) + '-' + event.target.value})}>{MONTH_NAMES.map((name, index) => <option key={name} value={String(index + 1).padStart(2, '0')}>{name}</option>)}</select>
+          <select aria-label="Год" value={month.slice(0, 4)} onChange={event => updatePeriod({month:event.target.value + '-' + month.slice(5, 7)})}>{yearChoices(month.slice(0, 4)).map(value => <option key={value} value={value}>{value}</option>)}</select>
+        </span></div> : <label className="hfr-field"><span>Год</span><input type="text" inputMode="numeric" maxLength={4} pattern="[0-9]{4}" aria-label="Год отчёта" value={year} onChange={event => updatePeriod({year:event.target.value.replace(/\D/gu, '')})}/></label>}
       </div>
       {!selectedHouse && <p className="hfr-notice" role="status">Финансовый раздел выбранного дома недоступен. {compact ? 'Выберите другой дом в паспорте.' : 'Выберите дом из доступного списка.'}</p>}
       {built.error && <p className="hfr-error" role="alert">{built.error}</p>}
