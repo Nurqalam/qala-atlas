@@ -400,8 +400,10 @@
   color: var(--teal-hover);
 }
 
+/* The click-history crumbs repeated the topbar title and the Back button, giving
+   three navigation lines on one screen. Only Back is shown; restore with display: flex. */
 .workspace-context-crumbs {
-  display: flex;
+  display: none;
   flex-wrap: wrap;
   align-items: center;
   gap: 3px 6px;
