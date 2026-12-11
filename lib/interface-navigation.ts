@@ -17,7 +17,7 @@ export function canOpenUserManagement(meta: Pick<WorkspaceMeta, 'storage' | 'sig
 export type ShellPage = WorkspacePage | 'aktau';
 
 export const workspaceNavigationGroups = [
-  { id: 'city', title: 'Обзор и город', primary: ['aktau', 'my-work', 'overview'], more: ['registry', 'house-operations', 'calendar'] },
+  { id: 'city', title: 'Обзор и город', primary: ['home-preview', 'aktau', 'my-work', 'overview'], more: ['registry', 'house-operations', 'calendar'] },
   { id: 'operations', title: 'Эксплуатация', primary: ['networks', 'works'], more: ['requests', 'operations'] },
   { id: 'resources', title: 'Финансы и документы', primary: ['finance', 'documents'], more: ['publications', 'regulatory'] },
   { id: 'management', title: 'Управление', primary: ['organizations'], more: ['governance', 'mandates', 'quality', 'access', 'import', 'builder'] },

@@ -7,9 +7,10 @@ import { regulatoryStatusLabels } from '@/lib/regulatory-contracts';
 import type { DocumentRecord, Mutation, WorkOrder, WorkRevision, WorkspaceMeta, WorkspaceState } from '@/lib/contracts';
 import { isWorkReferenceInScope } from '@/lib/house-scope';
 import { getCommitmentSettlements } from '@/lib/operations';
+import { getWorkListStage, workStatusLabels } from '@/lib/work-list';
 import { buildWorkOrderDraft, reconcileWorkOrderDraft, type WorkOrderDraft, type WorkOrderDraftKey } from '@/lib/work-order-form';
 import { canEditModule, canReadModule } from './OperationsPanel';
-import { date, Field, money, Status, workLabel } from './ui-helpers';
+import { date, Field, money } from './ui-helpers';
 import EstimateSummaryPanel from './EstimateSummaryPanel';
 import RecordIdentity from './RecordIdentity';
 import ServiceWorkProcess from './ServiceWorkProcess';
@@ -155,6 +156,7 @@ export default function WorkCasePanel({ state, meta, workId, onSubmit, onOpenEnt
   const [editing, setEditing] = useState(false);
   const work = state.works.find(item => item.id === workId);
   if (!work) return <p className="work-case-empty">Работа недоступна в этом пространстве.</p>;
+  const stage = getWorkListStage(work, state.workReports?.find(report => report.workId === work.id));
   const owner = meta.isOwner === true || meta.role === 'owner';
   const serviceProcess = !!(work.serviceId || work.serviceProcess);
   const service = work.serviceId ? state.entities.find(item => item.id === work.serviceId) : undefined;
@@ -185,12 +187,20 @@ export default function WorkCasePanel({ state, meta, workId, onSubmit, onOpenEnt
   const actions = (kind: WorkLedgerRequest['kind']) => onAddLedger({ entityId: work.entityId, workId: work.id, kind });
   return <div className="work-case">
     {work.recurrence && onOpenCalendar && <div className="work-calendar-link"><CalendarDays size={17}/><span>Повторение {date(work.recurrence.date)} · версия плана {work.recurrence.planVersion}</span><button type="button" className="text-button" onClick={() => onOpenCalendar(work.recurrence!.planId)}>Открыть повторяемый план</button></div>}
-    <header className="work-case-header"><div><Status status={work.status} work/><h3>{work.title}</h3><RecordIdentity id={work.id} workspaceId={meta.workspaceId} version={work.version} link subtree/><button className="text-button" disabled={busy} onClick={() => onOpenEntity(work.entityId)}><Wrench size={15}/>{entity?.name || 'Объект работы'}</button></div>{canRevise && <button className="button secondary" disabled={busy} onClick={() => setEditing(!editing)}><Pencil size={15}/>{editing ? 'Закрыть форму' : 'Изменить задание'}</button>}</header>
+    <header className="work-case-header">
+      <div>
+        <span className={'status status-' + (stage === 'returned' ? 'attention' : stage)}>{workStatusLabels[stage]}</span>
+        <h3>{work.title}</h3>
+        <RecordIdentity id={work.id} workspaceId={meta.workspaceId} version={work.version} link subtree/>
+        <button className="text-button" disabled={busy} onClick={() => onOpenEntity(work.entityId)}><Wrench size={15}/>{entity?.name || 'Объект работы'}</button>
+      </div>
+      {canRevise && <button className="button secondary" disabled={busy} onClick={() => setEditing(!editing)}><Pencil size={15}/>{editing ? 'Закрыть форму' : 'Изменить задание'}</button>}
+    </header>
     {linkedInstructions.length>0&&onOpenRecord&&<section className="work-case-section"><h4>Связанные поручения</h4>{linkedInstructions.map(item=><button key={item.id} type="button" className="text-button" onClick={()=>onOpenRecord(item.id)}><ClipboardList size={16}/>{item.title}</button>)}</section>}
     {linkedRegulatoryCases.length>0&&onOpenRecord&&<section className="work-case-section"><h4>Обязательства по работе</h4><div className="work-case-links">{linkedRegulatoryCases.map(item=><div key={item.id}><span>{regulatoryStatusLabels[item.status]} · Контрольная дата: {date(item.dueDate)}</span><button type="button" disabled={busy} onClick={()=>onOpenRecord(item.id)}><CalendarDays size={17}/>{item.title}</button></div>)}</div></section>}
     {editing ? <WorkOrderForm state={state} meta={meta} work={work} canEdit={canRevise} onSubmit={async mutation => { const ok = await onSubmit(mutation); if (ok) setEditing(false); return ok; }} onCancel={() => setEditing(false)} busy={busy}/> : <>
       <WorkResponsibilityPanel work={work} meta={meta} onSubmit={onSubmit} busy={busy} error={error}/>
-      {!serviceProcess && <ol className="work-case-progress" aria-label="Этапы работы">{steps.map((status, index) => <li key={status} className={work.status === status ? 'current' : index < steps.indexOf(work.status) ? 'done' : ''} aria-current={work.status === status ? 'step' : undefined}><span>{index < steps.indexOf(work.status) ? <Check size={14}/> : index + 1}</span>{workLabel[status]}</li>)}</ol>}
+      {!serviceProcess && <ol className="work-case-progress" aria-label="Этапы работы">{steps.map((status, index) => <li key={status} className={work.status === status ? 'current' : index < steps.indexOf(work.status) ? 'done' : ''} aria-current={work.status === status ? 'step' : undefined}><span>{index < steps.indexOf(work.status) ? <Check size={14}/> : index + 1}</span>{workStatusLabels[status]}</li>)}</ol>}
       <nav className="work-case-tabs" aria-label="Разделы дела работы">{([...(serviceProcess ? [{ id: 'process', label: 'Процесс услуги', icon: ClipboardList }] : []), { id: 'overview', label: 'Связи и задание', icon: Link2 }, { id: 'documents', label: 'Документы', icon: FileText }, ...(finance ? [{ id: 'finance', label: 'Смета и расходы', icon: Wallet }] : []), ...(!serviceProcess ? [{ id: 'acceptance', label: 'Приёмка', icon: ShieldCheck }] : []), { id: 'history', label: 'История', icon: CalendarDays }]).map(item => <button key={item.id} className={tab === item.id ? 'active' : ''} disabled={busy} onClick={() => setTab(item.id as CaseTab)} aria-pressed={tab === item.id}><item.icon size={16}/>{item.label}</button>)}</nav>
       {tab === 'process' && serviceProcess && <ServiceWorkProcess state={state} meta={meta} work={work} onSubmit={onSubmit} onOpenEntity={onOpenEntity} onAddDocument={onAddDocument} onAddLedger={onAddLedger} getDocumentUrl={getDocumentUrl} busy={busy} error={error}/>}
       {tab === 'overview' && <section className="work-case-section">

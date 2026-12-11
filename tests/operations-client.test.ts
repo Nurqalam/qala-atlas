@@ -6,6 +6,7 @@ import { operationsCriteria, operationsQuery, parseOperationsRoute, type Operati
 import { formatWorkspaceRoute, parseWorkspaceRoute } from '../lib/workspace-route.ts';
 import { OperationsClientError, downloadOperations, operationsPending, requestOperations, sendOperationsPending } from '../lib/operations-client.ts';
 import { requestStatusLabels } from '../lib/request-contracts.ts';
+import { workStatusLabels } from '../lib/work-list.ts';
 import { mandateStatusLabels, mandateTermLabels } from '../lib/mandate-contracts.ts';
 import { dataReviewFreshnessLabels } from '../lib/data-review-contracts.ts';
 import { elements, hookComponent, textOf, declaration, valueOf } from './city-review1-component-harness.ts';
@@ -97,7 +98,7 @@ for (const action of ['default', 'delete', 'publish']) test('0.24 actual ' + act
 function panelHarness(transport: ReturnType<typeof createWorkspaceTransport>) {
   const icons = Object.fromEntries(['Building2', 'ChevronLeft', 'ChevronRight', 'Download', 'FileText', 'ListChecks', 'RefreshCw', 'Save', 'SlidersHorizontal'].map(name => [name, () => null]));
   const constants = Object.fromEntries(['kindLabels', 'attentionLabels', 'responsibilityLabels', 'sectionTitles', 'emptyRoute'].map(name => [name, valueOf(declaration(name, source), {})]));
-  const sourceStatusLabels = valueOf(declaration('sourceStatusLabels', source), { requestStatusLabels, mandateStatusLabels, dataReviewFreshnessLabels });
+  const sourceStatusLabels = valueOf(declaration('sourceStatusLabels', source), { requestStatusLabels, mandateStatusLabels, dataReviewFreshnessLabels, workStatusLabels });
   const sourceStatusLabel = valueOf(declaration('sourceStatusLabel', source), { sourceStatusLabels, mandateTermLabels });
   return hookComponent('OperationsWorkspacePanel', source, '{reload,current,change,applyView,refresh,begin,compare,committed,download,openLink,snapshot,portfolio,queue,viewList,briefList,stored,views,editor,denied,error,notice,cursor,previous,latestRevision,lifecycle}', {
     useWorkspaceTransport: () => transport, useMemo: (callback: () => unknown) => callback(), operationsCriteria, operationsQuery, requestOperations, OperationsClientError, downloadOperations, saveCalendarDownload: noop, URL, URLSearchParams, AbortController,

@@ -4,6 +4,7 @@ import { useId, useState, type ComponentType } from 'react';
 import { ChevronDown, FlaskConical } from 'lucide-react';
 import { closeDetailsOnEscape } from '@/lib/disclosure-keyboard';
 import { groupWorkspaceNavigation, type ShellPage } from '@/lib/interface-navigation';
+import { plural } from './ui-helpers';
 
 type NavigationItem = {
   id: ShellPage;
@@ -28,7 +29,7 @@ function NavigationGroup({
         aria-current={current === item.id ? 'page' : undefined} onClick={() => onNavigate(item.id)}>
         <item.icon size={17} strokeWidth={1.8} />
         <span>{item.title}</span>
-        {item.id === 'works' && openWork > 0 && <small aria-label={openWork + ' открытых работ'}>{openWork}</small>}
+        {item.id === 'works' && openWork > 0 && <small aria-label={plural(openWork, ['открытая работа', 'открытые работы', 'открытых работ'])}>{openWork}</small>}
       </button>
     );
   }

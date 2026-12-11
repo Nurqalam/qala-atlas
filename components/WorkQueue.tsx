@@ -1,58 +1,135 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { CalendarDays, ClipboardCheck, FileText, Plus, Search, Wrench } from 'lucide-react';
+import { Plus, Search } from 'lucide-react';
 import type { WorkOrder, WorkReport, WorkspaceState } from '@/lib/contracts';
 import { getAktauCalendarDate } from '@/lib/house-attention';
+import {
+  getWorkExecutorLabel, getWorkListDeadline, getWorkListStage,
+  reportStatusLabels, workStatusLabels, type WorkListStage,
+} from '@/lib/work-list';
 import { date, Empty } from './ui-helpers';
 import RecordIdentity from './RecordIdentity';
+import WorkListTable, { type WorkListRow } from './WorkListTable';
 import './work-queue.css';
 
-type QueueStage = 'all' | 'planned' | 'in_progress' | 'submitted' | 'returned' | 'completed' | 'overdue';
-const stages: Array<{ id: QueueStage; label: string }> = [
-  { id: 'all', label: 'Все задания' }, { id: 'planned', label: 'В плане' },
-  { id: 'in_progress', label: 'Выполняются' }, { id: 'submitted', label: 'На проверке' },
-  { id: 'returned', label: 'На доработке' }, { id: 'completed', label: 'Приняты' },
-  { id: 'overdue', label: 'Срок прошёл' },
+type QueueFilter = 'all' | 'open' | WorkListStage | 'overdue';
+
+const filters: Array<{ id: QueueFilter; label: string }> = [
+  { id: 'all', label: 'Все работы' },
+  { id: 'open', label: 'Открытые' },
+  { id: 'planned', label: workStatusLabels.planned },
+  { id: 'in_progress', label: workStatusLabels.in_progress },
+  { id: 'acceptance', label: workStatusLabels.acceptance },
+  { id: 'returned', label: workStatusLabels.returned },
+  { id: 'completed', label: workStatusLabels.completed },
+  { id: 'overdue', label: 'Просрочено' },
 ];
-export const executionReportLabels = { draft: 'Черновик', submitted: 'На проверке', returned: 'На доработке', accepted: 'Принят' } as const;
-function stageFor(work: WorkOrder, report?: WorkReport): Exclude<QueueStage, 'all' | 'overdue'> {
-  if (work.status === 'completed') return 'completed';
-  if (work.status === 'acceptance') return 'submitted';
-  if (report?.status === 'returned') return 'returned';
-  return work.status === 'planned' ? 'planned' : 'in_progress';
+const PAGE_SIZE = 30;
+
+export const executionReportLabels = reportStatusLabels;
+
+function matchesFilter(row: WorkListRow, filter: QueueFilter): boolean {
+  if (filter === 'all') return true;
+  if (filter === 'open') return row.stage !== 'completed';
+  if (filter === 'overdue') return row.urgency === 'overdue';
+  return row.stage === filter;
 }
 
-export default function WorkQueue({ state, works, workspaceId, onOpenWork, onCreateWork, busy = false, compact = false, showSearch = true }: {
-  state: WorkspaceState; works: WorkOrder[]; workspaceId?: string; onOpenWork: (id: string) => void;
-  onCreateWork?: () => void; busy?: boolean; compact?: boolean; showSearch?: boolean;
+function workAction(work: WorkOrder, stage: WorkListStage): string {
+  switch (stage) {
+    case 'planned': return 'Открыть план';
+    case 'returned': return 'Открыть замечания';
+    case 'acceptance': return 'Открыть проверку';
+    case 'completed': return 'Открыть результат';
+    case 'in_progress': return work.serviceId || work.serviceProcess ? 'Выполнение и отчёт' : 'Открыть выполнение';
+  }
+}
+
+export default function WorkQueue({
+  state, works, onOpenWork, onCreateWork, busy = false, compact = false, showSearch = true, showHeading = true, startWithOpen = false,
+}: {
+  state: WorkspaceState;
+  works: WorkOrder[];
+  workspaceId?: string;
+  onOpenWork: (id: string) => void;
+  onCreateWork?: () => void;
+  busy?: boolean;
+  compact?: boolean;
+  showSearch?: boolean;
+  showHeading?: boolean;
+  startWithOpen?: boolean;
 }) {
-  const [stage, setStage] = useState<QueueStage>('all');
+  const [filter, setFilter] = useState<QueueFilter>(startWithOpen ? 'open' : 'all');
   const [query, setQuery] = useState('');
-  const [limit, setLimit] = useState(30);
+  const [limit, setLimit] = useState(PAGE_SIZE);
   const reports = useMemo(() => new Map((state.workReports || []).map(report => [report.workId, report])), [state.workReports]);
   const entities = useMemo(() => new Map(state.entities.map(entity => [entity.id, entity])), [state.entities]);
   const today = getAktauCalendarDate();
-  const matchesStage = (work: WorkOrder, candidate: QueueStage) => candidate === 'all' || (candidate === 'overdue' ? work.status !== 'completed' && work.dueDate < today : stageFor(work, reports.get(work.id)) === candidate);
   const text = query.trim().toLocaleLowerCase('ru');
-  const shown = works.filter(work => matchesStage(work, stage) && (!text || [work.title, work.id, entities.get(work.entityId)?.name, work.serviceId && entities.get(work.serviceId)?.name, reports.get(work.id)?.id].join(' ').toLocaleLowerCase('ru').includes(text)))
-    .slice().sort((a, b) => Number(a.status === 'completed') - Number(b.status === 'completed') || a.dueDate.localeCompare(b.dueDate) || a.title.localeCompare(b.title, 'ru'));
-  return <section className={'work-queue' + (compact ? ' compact' : '')}>
-    <div className="wq-heading"><div><h3>{compact ? 'Выполнение услуги' : 'Задания и приёмка'}</h3><p>План, отчёт исполнителя, замечания и результат проверки.</p></div>{onCreateWork && <button type="button" className="button primary" disabled={busy} onClick={onCreateWork}><Plus size={16}/>Запланировать работу</button>}</div>
-    {!compact && <div className="wq-filters" aria-label="Состояние задания">{stages.map(item => <button type="button" key={item.id} aria-pressed={stage === item.id} className={stage === item.id ? 'active' : ''} onClick={() => { setStage(item.id); setLimit(30); }}><span>{item.label}</span><b>{works.filter(work => matchesStage(work, item.id)).length}</b></button>)}</div>}
-    {showSearch && works.length > 5 && <label className="wq-search"><Search size={18}/><input aria-label="Найти задание или отчёт" value={query} onChange={event => { setQuery(event.target.value); setLimit(30); }} placeholder="Работа, услуга, объект или ID отчёта"/></label>}
-    {shown.length ? <div className="wq-list">{shown.slice(0, limit).map(work => {
-      const report = reports.get(work.id), currentStage = stageFor(work, report);
-      const service = work.serviceId ? entities.get(work.serviceId) : undefined;
-      const latestRound = report?.rounds.at(-1);
-      const recorded = state.ledger.some(entry => entry.workId === work.id && entry.kind === 'expense' && !entry.voidedAt);
-      const nextAction = currentStage === 'planned' ? 'Открыть план' : currentStage === 'returned' ? 'Открыть замечания' : currentStage === 'submitted' ? 'Открыть проверку' : currentStage === 'completed' ? 'Открыть результат' : work.serviceId || work.serviceProcess ? 'Выполнение и отчёт' : 'Открыть выполнение';
-      return <article className="wq-row" key={work.id}>
-        <div className="wq-row-main"><div className="wq-row-meta"><span className={'wq-stage stage-' + currentStage}>{stages.find(item => item.id === currentStage)?.label}</span>{work.priority === 'high' && <span className="wq-priority">Высокий приоритет</span>}{work.status !== 'completed' && work.dueDate < today && <span className="wq-overdue">Срок прошёл</span>}</div><button type="button" className="wq-title" onClick={() => onOpenWork(work.id)}>{work.title}</button><p className="wq-object">{entities.get(work.entityId)?.name || 'Объект работы'}</p>{service && <p className="wq-service"><Wrench size={14}/>{service.name}</p>}{latestRound?.decision === 'return' && report?.status === 'returned' && <p className="wq-return"><b>Замечания:</b> {latestRound.comment}</p>}<RecordIdentity id={work.id} version={work.version} workspaceId={workspaceId} link subtree/></div>
-        <div className="wq-row-side"><span><CalendarDays size={16}/>До {date(work.dueDate)}</span>{report && <span><FileText size={16}/>Отчёт: {executionReportLabels[report.status].toLocaleLowerCase('ru')}</span>}{work.status === 'completed' && work.acceptedAt && <span><ClipboardCheck size={16}/>Принято {date(work.acceptedAt)}</span>}{recorded && <span className="wq-accounted">Есть записи расхода</span>}<button type="button" className="button secondary" disabled={busy} onClick={() => onOpenWork(work.id)}>{nextAction}</button></div>
-      </article>;
-    })}</div> : <div className="wq-empty"><Empty title={works.length ? 'На этом этапе заданий нет' : 'Работы ещё не запланированы'} text={works.length ? 'Выберите другой этап или уточните поиск.' : 'Откройте услугу и запланируйте её выполнение: объект, срок, исполнитель и основание.'}/></div>}
-    {shown.length > limit && <button className="button secondary" onClick={() => setLimit(current => current + 30)}>Показать ещё · {shown.length - limit}</button>}
+
+  const rows: Array<WorkListRow & { sortDate: string }> = [];
+  for (const work of works) {
+    const report = reports.get(work.id);
+    const object = entities.get(work.entityId)?.name;
+    const service = work.serviceId ? entities.get(work.serviceId)?.name : undefined;
+    const contractor = work.contractorId ? entities.get(work.contractorId)?.name : undefined;
+    const executor = getWorkExecutorLabel(work, contractor);
+    const searchValues = [work.title, work.id, object, service, report?.id, executor];
+    if (text && !searchValues.join(' ').toLocaleLowerCase('ru').includes(text)) continue;
+
+    const stage = getWorkListStage(work, report);
+    const deadline = getWorkListDeadline(work);
+    rows.push({
+      id: work.id,
+      title: work.title,
+      object: object || 'Объект работы',
+      subtitle: service,
+      stage,
+      executor,
+      deadline,
+      deadlineLabel: stage === 'acceptance' ? 'Срок приёмки' : undefined,
+      urgency: deadline && deadline < today ? 'overdue' : deadline === today ? 'today' : undefined,
+      action: workAction(work, stage),
+      highPriority: work.priority === 'high',
+      sortDate: deadline ?? work.dueDate,
+    });
+  }
+
+  const activeFilter = compact ? 'all' : filter;
+  const shown = rows.filter(row => matchesFilter(row, activeFilter)).sort((a, b) =>
+    Number(a.stage === 'completed') - Number(b.stage === 'completed') ||
+    a.sortDate.localeCompare(b.sortDate) ||
+    a.title.localeCompare(b.title, 'ru'));
+  const label = compact ? 'Работы по услуге' : 'Работы и ремонты';
+
+  return <section className={'work-queue' + (compact ? ' compact' : '')} aria-label={label}>
+    {(showHeading || onCreateWork) && <div className="wq-heading">
+      {showHeading && <h3>{compact ? 'Выполнение услуги' : 'Задания и приёмка'}</h3>}
+      {onCreateWork && <button type="button" className="button primary wq-create" disabled={busy} onClick={onCreateWork}>
+        <Plus size={16}/>{compact ? 'Запланировать работу' : 'Добавить работу'}
+      </button>}
+    </div>}
+    {!compact && <div className="wq-filters" role="group" aria-label="Фильтры работ">{filters.map(item => <button
+      type="button"
+      key={item.id}
+      aria-pressed={filter === item.id}
+      className={(filter === item.id ? 'active ' : '') + (item.id === 'overdue' ? 'wq-deadline-filter' : '')}
+      onClick={() => { setFilter(item.id); setLimit(PAGE_SIZE); }}
+    ><span>{item.label}</span><b>{rows.filter(row => matchesFilter(row, item.id)).length}</b></button>)}</div>}
+    {showSearch && (works.length > 5 || query) && <label className="wq-search">
+      <Search size={18}/>
+      <input type="search" aria-label="Найти работу или отчёт" value={query}
+        onChange={event => { setQuery(event.target.value); setLimit(PAGE_SIZE); }} placeholder="Название, объект, услуга, исполнитель или ID"/>
+    </label>}
+    {shown.length ? <WorkListTable rows={shown.slice(0, limit)} onOpenWork={onOpenWork} label={label} busy={busy}/> : <div className="wq-empty">
+      <Empty title={works.length ? 'Работы не найдены' : 'Работы ещё не запланированы'}
+        text={works.length ? 'Выберите другой фильтр или уточните поиск.' : 'Запланируйте работу, указав объект, срок и исполнителя.'}/>
+    </div>}
+    {shown.length > limit && <div className="wq-pagination">
+      <span>Показано {limit} из {shown.length}</span>
+      <button type="button" className="button secondary" onClick={() => setLimit(current => current + PAGE_SIZE)}>Показать ещё</button>
+    </div>}
   </section>;
 }
 

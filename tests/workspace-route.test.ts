@@ -16,6 +16,15 @@ test('workspace navigation restores the selected page, workspace and object', ()
   assert.deepEqual(parseWorkspaceRoute('#workspace/my-work'), { page: 'my-work' });
 });
 
+test('home previews keep the selected layout in the workspace link', () => {
+  for (const homeLayout of ['map', 'summary', 'queue'] as const) {
+    const route = { page: 'home-preview', workspaceId, homeLayout } as const;
+    assert.deepEqual(parseWorkspaceRoute(formatWorkspaceRoute(route)), route);
+  }
+  assert.equal(parseWorkspaceRoute('#workspace/home-preview?layout=other'), null);
+  assert.equal(parseWorkspaceRoute('#workspace/works?layout=map'), null);
+});
+
 test('organization context stays attached to access and organization pages only', () => {
   for (const page of ['organizations', 'access'] as const) {
     const route = { page, workspaceId, organizationId: 'org-b' };
