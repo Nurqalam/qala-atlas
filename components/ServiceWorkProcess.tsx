@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { Check, ClipboardCheck, ClipboardList, FileText, History, LockKeyhole, Pencil, Play, Plus, RotateCcw, Send, ShieldCheck, Wallet } from 'lucide-react';
 import type { DocumentRecord, Mutation, WorkOrder, WorkPlanRecordSnapshot, WorkReport, WorkReportInput, WorkReportRound, WorkspaceMeta, WorkspaceState } from '@/lib/contracts';
+import { reportStatusLabels } from '@/lib/work-list';
 import type { WorkLedgerRequest } from './WorkCasePanel';
 import { buildWorkReportDraft as toDraft, reconcileWorkReportDraft, type WorkReportInputKey as InputKey, type WorkReportDraft as Draft } from '@/lib/work-report-form';
 import { canEditModule, canReadModule } from './OperationsPanel';
@@ -11,7 +12,7 @@ import RecordIdentity from './RecordIdentity';
 import { isAccountingDetailField } from '@/lib/training-utility-accounting';
 import './service-work-process.css';
 
-export const workReportStatusLabel = { draft: 'Черновик', submitted: 'На проверке', returned: 'На доработке', accepted: 'Принят' } as const;
+export const workReportStatusLabel = reportStatusLabels;
 const inputLabels: Record<InputKey, string> = { periodFrom: 'Начало периода', periodTo: 'Конец периода', performedAt: 'Дата выполнения', summary: 'Выполненные работы', result: 'Результат и подтверждение', quantity: 'Объём', unit: 'Единица измерения', documentIds: 'Документы' };
 function fieldText(value: unknown, documents: DocumentRecord[]) { return Array.isArray(value) ? value.map(id => documents.find(document => document.id === id)?.title || 'Связанный документ').join(', ') || 'Не выбрано' : value === '' || value === null || value === undefined ? 'Не заполнено' : String(value); }
 

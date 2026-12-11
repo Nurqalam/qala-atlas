@@ -1,7 +1,8 @@
 import type { Entity, WorkspaceMeta, WorkspaceState, SectionKey } from '../lib/contracts.ts';
+import { workStatusLabels } from '../lib/work-list.ts';
 export const atlasThemes = { standard:'Обзор', works:'Работы', condition:'Состояние', lifts:'Лифты', tickets:'Обращения', docs:'Документы', finance:'Расходы', odn:'ОДН', managers:'Управление', passports:'Паспорта' };
 export type Theme = keyof typeof atlasThemes;
-export const stateLabels = {planned:'Запланировано',in_progress:'В работе',acceptance:'На приёмке',completed:'Завершено'};
+export const stateLabels = workStatusLabels;
 export function canSee(meta:WorkspaceMeta,id:string,s:SectionKey) {
   return !!(meta.isOwner || meta.role==='owner'||meta.permissions?.[id]?.read.includes(s));
 }
