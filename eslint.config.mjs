@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     ".sites-runtime/**",
     "outputs/**",
     "work/**",
+    // Minified pdf.js worker copied from pdfjs-dist by scripts/copy-pdf-preview-assets.mjs.
+    "public/pdfjs/**",
   ]),
   {
     files: ["components/ui/**/*.{ts,tsx}", "hooks/use-mobile.ts"],
