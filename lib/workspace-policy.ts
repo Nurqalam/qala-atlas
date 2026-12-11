@@ -718,7 +718,7 @@ export function filterWorkspace(state:WorkspaceState, session:WorkspaceSession, 
   visible=projectDocumentRevisions(state,session,visible);
   // A visible case may link to an incident, but the incident itself remains in
   // its bounded endpoint. Reuse its all-object permission check and return only
-  // the title/opaque ID needed by the existing route; no raw correspondence.
+  // route identifiers only. The source pointer requires separate access to the request.
   const caseReferenceIds=new Set<string>();
   for(const entity of visible.entities){
     const definition=state.types.find(type=>type.id===entity.typeId);
@@ -727,7 +727,15 @@ export function filterWorkspace(state:WorkspaceState, session:WorkspaceSession, 
     if(typeof value!=='string'||value.length>4000)continue;
     try{const ids:unknown=JSON.parse(value);if(Array.isArray(ids)&&ids.length<=500)for(const id of ids)if(typeof id==='string')caseReferenceIds.add(id);}catch{/* Malformed case data never becomes navigation. */}
   }
-  const caseNavigationReferences=(state.cityIncidents||[]).filter(record=>caseReferenceIds.has(record.id)&&canReadIncident(state,session,record)).map(record=>({id:record.id,title:record.title,kind:'city-incident' as const}));
+  const visibleRequestIds = new Set(visible.requests?.map(request => request.id));
+  const caseNavigationReferences = (state.cityIncidents || [])
+    .filter(record => caseReferenceIds.has(record.id) && canReadIncident(state, session, record))
+    .map(record => ({
+      id: record.id,
+      title: record.title,
+      kind: 'city-incident' as const,
+      ...(record.sourceRequestId && visibleRequestIds.has(record.sourceRequestId) ? { sourceRequestId: record.sourceRequestId } : {}),
+    }));
   if(caseNavigationReferences.length)visible={...visible,caseNavigationReferences};
   if(!session.isOwner) {
     // A case's list is navigation data, not a new access grant. Resolve it only

@@ -196,6 +196,12 @@ export default function WorkCasePanel({ state, meta, workId, onSubmit, onOpenEnt
       </div>
       {canRevise && <button className="button secondary" disabled={busy} onClick={() => setEditing(!editing)}><Pencil size={15}/>{editing ? 'Закрыть форму' : 'Изменить задание'}</button>}
     </header>
+    {work.status === 'completed' && act && onOpenDocument && <section className="work-case-section">
+      <div className="work-case-actions">
+        <button type="button" className="button secondary" onClick={() => onOpenDocument(act.id)}><FileText size={17}/>{act.title}</button>
+        <span>Срок выполнения {date(work.dueDate)}</span>
+      </div>
+    </section>}
     {linkedInstructions.length>0&&onOpenRecord&&<section className="work-case-section"><h4>Связанные поручения</h4>{linkedInstructions.map(item=><button key={item.id} type="button" className="text-button" onClick={()=>onOpenRecord(item.id)}><ClipboardList size={16}/>{item.title}</button>)}</section>}
     {linkedRegulatoryCases.length>0&&onOpenRecord&&<section className="work-case-section"><h4>Обязательства по работе</h4><div className="work-case-links">{linkedRegulatoryCases.map(item=><div key={item.id}><span>{regulatoryStatusLabels[item.status]} · Контрольная дата: {date(item.dueDate)}</span><button type="button" disabled={busy} onClick={()=>onOpenRecord(item.id)}><CalendarDays size={17}/>{item.title}</button></div>)}</div></section>}
     {editing ? <WorkOrderForm state={state} meta={meta} work={work} canEdit={canRevise} onSubmit={async mutation => { const ok = await onSubmit(mutation); if (ok) setEditing(false); return ok; }} onCancel={() => setEditing(false)} busy={busy}/> : <>
