@@ -28,11 +28,11 @@ test('catalog modules form a complete connected reference map with useful option
   const modules = new Set(houseOperationModules.map(module => module.id));
   const types = new Set(houseOperationTypes.map(type => type.id));
   assert.equal(groups.size, houseOperationGroups.length); assert.equal(modules.size, houseOperationModules.length); assert.equal(types.size, houseOperationTypes.length);
-  for (const module of houseOperationModules) {
-    assert.ok(groups.has(module.groupId)); assert.ok(module.typeIds.length); assert.ok(module.inputs.length); assert.ok(module.documents.length);
-    assert.ok(module.responsible); assert.ok(module.workflow.length);
-    for (const type of module.typeIds) assert.ok(types.has(type), type);
-    for (const related of module.relatedModuleIds) assert.ok(modules.has(related), related);
+  for (const operationModule of houseOperationModules) {
+    assert.ok(groups.has(operationModule.groupId)); assert.ok(operationModule.typeIds.length); assert.ok(operationModule.inputs.length); assert.ok(operationModule.documents.length);
+    assert.ok(operationModule.responsible); assert.ok(operationModule.workflow.length);
+    for (const type of operationModule.typeIds) assert.ok(types.has(type), type);
+    for (const related of operationModule.relatedModuleIds) assert.ok(modules.has(related), related);
   }
   for (const type of houseOperationTypes) {
     assert.match(type.id, /^hop_/); assert.ok(type.fields.length >= 5 && type.fields.length <= 80);

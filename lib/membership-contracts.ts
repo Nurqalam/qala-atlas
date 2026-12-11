@@ -28,4 +28,6 @@ export interface WorkspaceSession {
   platformAdmin?:true;
   principalId:string;email:string;actor:string;workspaceId:string;ownerId:string;isOwner:boolean;
   membership:WorkspaceMembership|null;
+  /** Trusted server context only: membership id → organization id, for naming assigned participants. */
+  participantOrganizations?:Readonly<Record<string,string>>;
 }

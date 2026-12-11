@@ -30,6 +30,17 @@ async function withWork(){const state=await assigned(),command:Exclude<IncidentC
 function mutateWork(state:WorkspaceState,mutation:Mutation,session:WorkspaceSession):WorkspaceState{authorizeMutation(state,session,mutation);return applyMutation(state,mutation,session.actor,NOW,{principalId:session.principalId,organizationId:session.membership?.organizationId||null,isOwner:session.isOwner});}
 function closeCommand(state:WorkspaceState):Exclude<IncidentCommand,{action:'read'}>{return{action:'close',key:crypto.randomUUID(),revision:state.revision,id:last(state).id,version:last(state).version,reason:'Работы выполнены либо необходимость ремонта обоснованно исключена.',confirmation:'Результат проверен уполномоченным участником отдельно от приёмки работ.',documentIds:[]};}
 
+test('assigned participants are shown by organization to roles that see them, and stay hidden from others',async()=>{
+  const state=await assigned(),record=last(state),organizations={[M.membership!.id]:'org-manager',[R.membership!.id]:'org-lift'};
+  assert.equal(record.responsibleLabel,'manager@test.invalid','The stored record keeps the account label');
+  const seen=projectIncident(state,{...OWNER,participantOrganizations:organizations},record,NOW);
+  assert.equal(seen.responsibleLabel,'УК «Самал» · учебная');assert.equal(seen.reviewerLabel,'«Лифт-сервис» · учебная');
+  assert.equal(seen.history.at(-1)!.responsibleLabel,'УК «Самал» · учебная');
+  assert.equal(projectIncident(state,M,record,NOW).responsibleLabel,'manager@test.invalid','Without the server map the label is unchanged');
+  const resident=member('resident','org-manager',['building-18','building-19'],'resident');
+  assert.equal(projectIncident(state,{...resident,participantOrganizations:organizations},record,NOW).responsibleLabel,null,'Hidden participants stay hidden');
+  assert.equal(last(state).responsibleLabel,'manager@test.invalid','Projection does not change the stored record');
+});
 test('incident input rejects unknown data, impossible dates and ambiguous or repeated object scope',()=>{
   for(const input of [{...INPUT,privatePrincipalId:'inject'},{...INPUT,discoveredAt:'2026-02-30T12:00:00Z'},{...INPUT,discoveredAt:'2026-12-03'},{...INPUT,dueDate:'2026-02-29'},{...INPUT,affectedEntityIds:['building-18']},{...INPUT,affectedEntityIds:['building-19','building-19']},{...INPUT,affectedEntityIds:Array.from({length:51},(_,n)=>'object-'+n)},{...INPUT,documentIds:Array.from({length:25},(_,n)=>'document-'+n)},{...INPUT,source:''},{...INPUT,priority:'emergency-law-deadline'}])assert.throws(()=>incidentInput(input),{code:'INCIDENT_VALIDATION'});
   assert.equal(incidentInput({...INPUT,discoveredAt:'2026-12-03T13:00:00+05:00'}).discoveredAt,NOW);

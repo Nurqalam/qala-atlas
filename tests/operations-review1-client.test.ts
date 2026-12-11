@@ -8,6 +8,7 @@ import { formatWorkspaceRoute, parseWorkspaceRoute } from '../lib/workspace-rout
 import { operationsCriteria, operationsQuery, type OperationsRoute } from '../lib/operations-route.ts';
 import { OperationsClientError, downloadOperations, requestOperations } from '../lib/operations-client.ts';
 import { requestStatusLabels } from '../lib/request-contracts.ts';
+import { workStatusLabels } from '../lib/work-list.ts';
 import { mandateStatusLabels, mandateTermLabels } from '../lib/mandate-contracts.ts';
 import { dataReviewFreshnessLabels } from '../lib/data-review-contracts.ts';
 
@@ -61,7 +62,7 @@ function appHarness(route: OperationsRoute = {}, organizationId = 'org-a') {
 function panelHarness(transport: ReturnType<typeof createWorkspaceTransport>) {
   const icons = Object.fromEntries(['Building2', 'ChevronLeft', 'ChevronRight', 'Download', 'FileText', 'ListChecks', 'RefreshCw', 'Save', 'SlidersHorizontal'].map(name => [name, noop]));
   const constants = Object.fromEntries(['kindLabels', 'attentionLabels', 'responsibilityLabels', 'sectionTitles', 'emptyRoute'].map(name => [name, valueOf(declaration(name, panelSource), {})]));
-  const sourceStatusLabels = valueOf(declaration('sourceStatusLabels', panelSource), { requestStatusLabels, mandateStatusLabels, dataReviewFreshnessLabels });
+  const sourceStatusLabels = valueOf(declaration('sourceStatusLabels', panelSource), { requestStatusLabels, mandateStatusLabels, dataReviewFreshnessLabels, workStatusLabels });
   const sourceStatusLabel = valueOf(declaration('sourceStatusLabel', panelSource), { sourceStatusLabels, mandateTermLabels });
   return hookComponent('OperationsWorkspacePanel', panelSource, '{reload,current,change,applyView,begin,editor,stored,periodDraft,periodError,periodChanged}', {
     useWorkspaceTransport: () => transport, useMemo: (callback: () => unknown) => callback(), operationsCriteria, operationsQuery, requestOperations, OperationsClientError, downloadOperations,

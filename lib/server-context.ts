@@ -12,7 +12,8 @@ import type { WorkspaceMeta, WorkspaceState, WorkspaceResponse } from './contrac
 import { trainingReportRecordIds } from './report-dataset';
 import type { WorkspaceMembership, WorkspaceSession } from './membership-contracts';
 import { ensureWorkspace, database } from './repository';
-import { findMembership, type SqlDatabase } from './membership-store';
+import { findMembership, loadParticipantOrganizations, type SqlDatabase } from './membership-store';
+import { labelAssignedOrganizations } from './participant-labels';
 import { filterWorkspace, organizationReferences, workspacePermissions, recordCreationPermissions, effectiveAssignedEntityIds, workPermissions, documentRevisionPermissions } from './workspace-policy';
 import { ApiError } from './api-error';
 import { currentParticipantId } from './work-participants';
@@ -49,15 +50,22 @@ export async function getContext(request?:Request):Promise<WorkspaceSession & {m
   const membership=isOwner?null:await findMembership(database() as unknown as SqlDatabase,requested,identity.principalId,new Date().toISOString(),selectors.membershipId);
   if(!isOwner&&!membership) throw new ApiError(403,selectors.membershipId?'MEMBERSHIP_ACCESS':standalone?'ACCESS_UNASSIGNED':'WORKSPACE_ACCESS',standalone?'Доступ к объектам ещё не назначен. Обратитесь к администратору.':'Выбранный доступ отсутствует, отозван или закончился. Выберите действующее представительство.');
   const canWrite=isOwner||!!membership&&['operator','manager','lift'].includes(membership.role);
-  return {...identity,...(standalone&&isOwner?{platformAdmin:true as const}:{}),workspaceId:requested,ownerId:header.owner_id,isOwner,membership,meta:{...(standalone&&isOwner?{platformAdmin:true}:{}),workspaceId:requested,membershipId:membership?.id??null,membershipVersion:membership?.version??0,isOwner,canWrite,storage:identity.storage,signedIn:identity.signedIn,userLabel:isOwner?(standalone?'Администратор установки':'Владелец пространства'):identity.actor,role:isOwner?'owner':canWrite?'member':'viewer',demonstration:standalone?standalone.installation.mode==='test':true}};
+  const participantOrganizations=await loadParticipantOrganizations(database() as unknown as SqlDatabase,requested);
+  return {...identity,participantOrganizations,...(standalone&&isOwner?{platformAdmin:true as const}:{}),workspaceId:requested,ownerId:header.owner_id,isOwner,membership,meta:{...(standalone&&isOwner?{platformAdmin:true}:{}),workspaceId:requested,membershipId:membership?.id??null,membershipVersion:membership?.version??0,isOwner,canWrite,storage:identity.storage,signedIn:identity.signedIn,userLabel:isOwner?(standalone?'Администратор установки':'Владелец пространства'):identity.actor,role:isOwner?'owner':canWrite?'member':'viewer',demonstration:standalone?standalone.installation.mode==='test':true}};
 }
 export function workspaceResponse(context:WorkspaceSession & {meta:WorkspaceMeta},state:WorkspaceState,mandateMembers?:WorkspaceMembership[]):WorkspaceResponse {
   const permissions = workspacePermissions(state, context);
   const createPermissions = recordCreationPermissions(state, context, permissions);
   const canWrite = context.meta.canWrite && (context.isOwner || Object.values(permissions).some(permission => permission.edit.length > 0));
-  const projected = filterWorkspace(state,context,{permissions,createPermissions});
+  const organizationRefs = organizationReferences(state,context);
+  const filtered = filterWorkspace(state,context,{permissions,createPermissions});
+  // Name assigned participants by organizations this reader already receives (entities or references).
+  const projected = labelAssignedOrganizations(filtered,context.participantOrganizations,new Map([
+    ...filtered.entities.filter(entity=>entity.typeId==='organization').map(entity=>[entity.id,entity.name] as const),
+    ...organizationRefs.map(item=>[item.id,item.name] as const),
+  ]));
   const trainingIds = trainingReportRecordIds(state.entities, projected.entities);
-  return {state:projected,meta:{...context.meta,demonstration:state.mode==='demo',canWrite,permissions,...(trainingIds.length ? { trainingReportRecordIds: trainingIds } : {}),houseFinancialScope:houseFinancialScopeCoverage(state,permissions,context.isOwner),organizationRefs:organizationReferences(state,context),organizationId:context.membership?.organizationId||null,organizationName:state.entities.find(entity=>entity.id===context.membership?.organizationId&&entity.typeId==='organization')?.name,assignedEntityIds:effectiveAssignedEntityIds(state,context),workPermissions:workPermissions(state,context),documentRevisionPermissions:documentRevisionPermissions(state,context),createPermissions,currentParticipantId:currentParticipantId(context),workInbox:workInbox(state,context),...(state.cityIncidentEvents?.length?{cityIncidents:{inbox:incidentInbox(state,context)}}:{}),governance:governanceMeta(state,context),requests:requestMeta(state,context),mandates:mandateMeta(state,context,undefined,mandateMembers),regulatory:regulatoryMeta(state,context),dataReview:dataReviewMeta(state,context,undefined,permissions),bankReconciliation:bankReconciliationMeta(state,context),dataPolicy:DATA_POLICY,publicationPermissions:publicationPermissions(state,context),publicationCreateEntityIds:publicationCreateEntityIds(state,context)}};
+  return {state:projected,meta:{...context.meta,demonstration:state.mode==='demo',canWrite,permissions,...(trainingIds.length ? { trainingReportRecordIds: trainingIds } : {}),houseFinancialScope:houseFinancialScopeCoverage(state,permissions,context.isOwner),organizationRefs,organizationId:context.membership?.organizationId||null,organizationName:state.entities.find(entity=>entity.id===context.membership?.organizationId&&entity.typeId==='organization')?.name,assignedEntityIds:effectiveAssignedEntityIds(state,context),workPermissions:workPermissions(state,context),documentRevisionPermissions:documentRevisionPermissions(state,context),createPermissions,currentParticipantId:currentParticipantId(context),workInbox:workInbox(state,context),...(state.cityIncidentEvents?.length?{cityIncidents:{inbox:incidentInbox(state,context)}}:{}),governance:governanceMeta(state,context),requests:requestMeta(state,context),mandates:mandateMeta(state,context,undefined,mandateMembers),regulatory:regulatoryMeta(state,context),dataReview:dataReviewMeta(state,context,undefined,permissions),bankReconciliation:bankReconciliationMeta(state,context),dataPolicy:DATA_POLICY,publicationPermissions:publicationPermissions(state,context),publicationCreateEntityIds:publicationCreateEntityIds(state,context)}};
 }
 
 export function checkOrigin(request:Request):void {

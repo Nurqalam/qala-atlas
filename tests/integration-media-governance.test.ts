@@ -105,7 +105,7 @@ test('owner and staff projections strip private receipt/event collections and go
 });
 
 test('crosscanonical document links cannot expand reader scope through a publication, meeting or instruction',()=>{
-  const current=scenario();let state=applyMediaMutation(current.state,OWNER,{action:'document.links',id:'file-foreign-house',version:1,linkedRecordIds:['building-18',current.publication,current.meeting,current.instruction],reason:'Общий материал'},NOW);
+  const current=scenario();const state=applyMediaMutation(current.state,OWNER,{action:'document.links',id:'file-foreign-house',version:1,linkedRecordIds:['building-18',current.publication,current.meeting,current.instruction],reason:'Общий материал'},NOW);
   assert.ok(documentsForRecord(filterWorkspace(state,OWNER),current.publication).some(document=>document.id==='file-foreign-house'));
   for(const session of [MANAGER,RESIDENT]) {
     const projected=filterWorkspace(state,session),index=createExportRecordIndex(projected,OPTIONS);

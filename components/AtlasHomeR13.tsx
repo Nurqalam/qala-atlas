@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {ChevronRight, Droplets, Layers, Wrench} from 'lucide-react';
 import {entrances,stateLabels,type HomeFacts,type Theme} from './atlas-r13';
 import type {SyntheticMapFeature} from '@/lib/caspian-map';
+import {getWorkListDeadline} from '@/lib/work-list';
 
 type Props={facts:HomeFacts;theme:Theme;branch?:SyntheticMapFeature;openLine:(item:SyntheticMapFeature)=>void;openWork?:(id:string)=>void;open:(id:string)=>void};
 export function AtlasHomeR13({facts,theme,branch,openLine,openWork,open}:Props){
@@ -20,7 +21,7 @@ export function AtlasHomeR13({facts,theme,branch,openLine,openWork,open}:Props){
   {!metric&&theme!=='standard'&&<div className="qa-metric">Нет доступных сведений по выбранной теме</div>}
   {rows.length>0&&<details className="qa-list"><summary>Записи по теме ({rows.length})</summary>{rows.map(e=><button key={e.id} onClick={()=>open(e.id)}>{e.name}<ChevronRight size={14}/></button>)}</details>}
   {!!works.length&&<div className="qa-works"><strong><Wrench size={15}/> Работы · {works.length}</strong>
-  {works.slice(0,2).map(w=><button type="button" key={w.id} disabled={!openWork} onClick={()=>openWork?.(w.id)}><span>{w.title}<small>{stateLabels[w.status]}{w.dueDate?' · до '+w.dueDate.split('-').reverse().join('.'):''}</small></span>{openWork&&<ChevronRight size={16}/>}</button>)}</div>}
+  {works.slice(0,2).map(w=><button type="button" key={w.id} disabled={!openWork} onClick={()=>openWork?.(w.id)}><span>{w.title}<small>{stateLabels[w.status]}{(()=>{const due=getWorkListDeadline(w);return due?' · до '+due.split('-').reverse().join('.'):'';})()}</small></span>{openWork&&<ChevronRight size={16}/>}</button>)}</div>}
   {branch&&<button type="button" className="qa-line" onClick={()=>openLine(branch)}><Droplets size={17}/> Ввод воды на карте {('length' in branch)&&<small>{Math.round(branch.length)} м</small>}</button>}
   {active&&floor&&<><button type="button" className="qa-line" aria-expanded={cutaway} onClick={()=>setCutaway(v=>!v)}><Layers size={17}/> {cutaway?'Свернуть разрез':'Разрез дома и квартиры'}<small>{records.filter(e=>e.typeId==='premise').length}</small></button>
    {cutaway&&<section className="qa-cut" aria-label="Разрез дома">

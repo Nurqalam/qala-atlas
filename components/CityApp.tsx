@@ -349,7 +349,7 @@ export default function CityApp({signOutPath}:{signOutPath:string}){
    syncHistory();window.addEventListener('hashchange',syncHistory);window.addEventListener('popstate',syncHistory);
    return()=>{window.removeEventListener('hashchange',syncHistory);window.removeEventListener('popstate',syncHistory)};
  },[navigation]);
- const publicNav=[{id:'city' as const,title:'Карта всего города',icon:MapPin},{id:'sources' as const,title:'Городские документы',icon:FileText}];
+ const publicNav=[{id:'city' as const,title:'Карта всего города',icon:MapPin},{id:'summary' as const,title:'Сводка по городу',icon:Activity},{id:'sources' as const,title:'Городские документы',icon:FileText}];
  const openCityOverview=()=>{
    if(!isContextCurrent()||!canNavigate())return;
    writeAktauRoute({view:'city',featureId:null,location:normalizeHousePassportLocation()});
@@ -357,6 +357,8 @@ export default function CityApp({signOutPath}:{signOutPath:string}){
    setPage('aktau');setMobileNav(false);
  };
  const openCityOperations=useCallback((city:CityRoute)=>{if(!isContextCurrent()||!canNavigate())return;writeAktauRoute({...aktauRouteRef.current,view:'city',city});setPage('aktau');setMobileNav(false);setRequestId(null);setEditor(null);setWorkCaseId(null);setDocumentId(null);setEngineeringReport(null)},[isContextCurrent,writeAktauRoute,canNavigate]);
+ // Entry point for the akimat: the existing «Сводка» tab under the map, scrolled into view.
+ const openCitySummary=()=>{openCityOperations({tab:'summary'});let tries=0;const reveal=()=>{const panel=document.querySelector('.city-operations');if(panel)panel.scrollIntoView({block:'start'});else if(++tries<20)requestAnimationFrame(reveal)};requestAnimationFrame(reveal)};
  const changeAktauMapCityRoute=useCallback((city:CityRoute)=>{
    if(!isContextCurrent())return;
    const current=aktauRouteRef.current;
@@ -658,17 +660,18 @@ export default function CityApp({signOutPath}:{signOutPath:string}){
     </div>
     <WorkspaceSwitcher currentWorkspaceId={activeWorkspaceId} currentMembershipId={meta.membershipId} onChange={changeWorkspace} />
     <div className="workspace-sidebar-scroll">
-      {page === 'aktau' && <nav className="workspace-navigation workspace-city-navigation" aria-label="Навигация по Актау">
+      {/* Always shown, so the sidebar keeps the same shape on every page. */}
+      <nav className="workspace-navigation workspace-city-navigation" aria-label="Навигация по Актау">
         <section className="workspace-nav-group" aria-label="Актау">
           <h2>Актау</h2>
-          {publicNav.map(item => {const active=aktauView===item.id;return <button key={item.id} type="button" className={'workspace-nav-item' + (active ? ' active' : '')}
+          {publicNav.map(item => {const summary=page==='aktau'&&aktauView==='city'&&aktauRoute.city?.tab==='summary';const active=item.id==='summary'?summary:page==='aktau'&&aktauView===item.id&&!(item.id==='city'&&summary);return <button key={item.id} type="button" className={'workspace-nav-item' + (active ? ' active' : '')}
             aria-current={active ? 'page' : undefined}
-            onClick={() => item.id === 'city' ? openCityOverview() : navigateAktau(item.id)}>
+            onClick={() => item.id === 'city' ? openCityOverview() : item.id === 'summary' ? openCitySummary() : navigateAktau(item.id)}>
             <item.icon size={17} /><span>{item.title}</span>
           </button>;})}
         </section>
-      </nav>}
-      <WorkspaceNavigation items={visibleNav.filter(item => page !== 'aktau' || item.id !== 'aktau')} current={page} openWork={openWork}
+      </nav>
+      <WorkspaceNavigation items={visibleNav.filter(item => item.id !== 'aktau')} current={page} openWork={openWork}
         onNavigate={next => {
           if(!canNavigate())return;
           navigatePage(next);
@@ -693,7 +696,7 @@ export default function CityApp({signOutPath}:{signOutPath:string}){
         <button ref={mobileMenuButton} type="button" className="mobile-menu icon-button" aria-label="Меню рабочей системы" aria-expanded={mobileNav}
           aria-controls="workspace-sidebar" onClick={() => setMobileNav(!mobileNav)}><Menu size={21} /></button>
         <QalaBrand markOnly className="workspace-mobile-brand" /><span className="top-breadcrumb"><span>{page === 'aktau' ? 'Актау' : 'Рабочая система'}</span><ChevronRight size={13} />
-          <strong>{page === 'aktau' ? aktauView === 'house' ? (passportLabel || 'Паспорт объекта') : aktauView === 'district' ? '17-й микрорайон' : publicNav.find(item => item.id === aktauView)?.title : nav.find(item => item.id === page)?.title}</strong>
+          <strong>{page === 'aktau' ? aktauView === 'house' ? (passportLabel || 'Паспорт объекта') : aktauView === 'district' ? '17-й микрорайон' : publicNav.find(item => item.id === (aktauView === 'city' && aktauRoute.city?.tab === 'summary' ? 'summary' : aktauView))?.title : nav.find(item => item.id === page)?.title}</strong>
         </span>
       </div>
       {page !== 'aktau' && <div className="global-search" onKeyDown={event => {
@@ -737,7 +740,7 @@ export default function CityApp({signOutPath}:{signOutPath:string}){
         <li aria-current="page">{label}</li>
       </ol>
     </nav>}
- <div className={"page-content "+(page==='aktau'?'aktau-page-content':'')}>{page!=='aktau'&&page!=='networks'&&page!=='house-operations'&&page!=='my-work'&&page!=='documents'&&page!=='publications'&&page!=='governance'&&page!=='regulatory'&&page!=='requests'&&page!=='mandates'&&page!=='calendar'&&<div className="page-heading"><div><div className="eyebrow">АКТАУ</div><h1>{page==='overview'?(geographicContext||!selectedDemo?'Паспорт объекта':'Учебный квартал'):nav.find(n=>n.id===page)?.title}</h1><p>{page==='overview'?'Технические сведения, обслуживание и история выбранного объекта.':page==='registry'?'Паспорта, оборудование и организации в единой структуре.':page==='works'?'От первого обследования до приёмки выполненных работ.':page==='finance'?'Средства, накопления и обязательства по каждому дому.':page==='builder'?'Развивайте структуру паспортов вместе с городом.':page==='operations'?'Показания, ставки и финансовые основания с историей изменений.':page==='organizations'?'Организации, их объекты и зоны ответственности.':page==='quality'?'Сроки, полнота сведений и задачи, которым нужно внимание.':page==='import'?'Переносите реестры с предварительной проверкой каждой строки.':'Участники, области ответственности и видимость информации.'}</p></div>{((isOwner&&['overview','registry','builder'].includes(page))||(page==='works'&&state.entities.some(e=>canEdit(e.id,'works'))))&&<button className="button primary" onClick={()=>setEditor({kind:page==='works'?'work':page==='builder'?'type':'entity'})}><Plus size={17}/>{page==='works'?'Добавить работу':page==='builder'?'Новый тип объекта':'Добавить объект'}</button>}</div>}
+ <div className={"page-content "+(page==='aktau'?'aktau-page-content':'')}>{page!=='aktau'&&page!=='networks'&&page!=='house-operations'&&page!=='my-work'&&page!=='documents'&&page!=='publications'&&page!=='governance'&&page!=='regulatory'&&page!=='requests'&&page!=='mandates'&&page!=='calendar'&&<div className="page-heading"><div><div className="eyebrow">АКТАУ</div><h1>{page==='overview'?(geographicContext||!selectedDemo?'Паспорт объекта':'Учебный квартал'):nav.find(n=>n.id===page)?.title}</h1><p>{page==='overview'?'Технические сведения, обслуживание и история выбранного объекта.':page==='registry'?'Паспорта, оборудование и организации в единой структуре.':page==='works'?'Работы по всем доступным объектам пространства.':page==='finance'?'Средства, накопления и обязательства по каждому дому.':page==='builder'?'Развивайте структуру паспортов вместе с городом.':page==='operations'?'Показания, ставки и финансовые основания с историей изменений.':page==='organizations'?'Организации, их объекты и зоны ответственности.':page==='quality'?'Сроки, полнота сведений и задачи, которым нужно внимание.':page==='import'?'Переносите реестры с предварительной проверкой каждой строки.':'Участники, области ответственности и видимость информации.'}</p></div>{isOwner&&['overview','registry','builder'].includes(page)&&<button className="button primary" onClick={()=>setEditor({kind:page==='builder'?'type':'entity'})}><Plus size={17}/>{page==='builder'?'Новый тип объекта':'Добавить объект'}</button>}{page==='works'&&state.entities.some(entity=>canEdit(entity.id,'works'))&&<button type="button" className="button primary" disabled={busy} onClick={()=>createWork()}><Plus size={17}/>Добавить работу</button>}</div>}
 
  {error&&!editor&&<div className="error-banner" role="alert"><CircleAlert size={18}/><span>{error}</span><button className="icon-button" aria-label="Закрыть сообщение" onClick={()=>setError('')}><X size={16}/></button></div>}
  {page==='aktau'&&<AktauExplorer mapMemory={aktauExplorerMemory} cityRoute={aktauRoute.city} onCityRouteChange={changeAktauMapCityRoute} onRefreshWorkspace={load} isContextCurrent={isContextCurrent} view={aktauView} onViewChange={navigateAktau} location={aktauRoute.location} onLocationChange={changeHouseLocation} workspace={state} meta={meta} workspaceId={activeWorkspaceId} selectedId={aktauFeatureId} mapRequest={aktauMapRequest} onSelect={setAktauFeatureId} onCommitted={acceptResponse} onOpenPassport={openWorkspaceRecord} onOpenDocument={openDocument} renderHouseActivity={renderHouseActivity} onOpenModule={openHouseModule} onOpenWork={openWorkCase} onOpenEngineeringReport={openEngineeringReport}/>}
@@ -755,7 +758,7 @@ export default function CityApp({signOutPath}:{signOutPath:string}){
  {page==='my-work'&&<MyWorkPanel key={activeWorkspaceId+':'+myWorkEntry.nonce} initialView={myWorkEntry.view} state={state} meta={meta} onOpenWork={openWorkCase} onSubmit={mutate} onRefresh={load} onOpenCity={()=>openCityOperations({tab:'summary'})} onOpenIncidentInbox={()=>openCityOperations({tab:'incidents',incidentInbox:true})} onOpenAllWorks={()=>navigatePage('works')} onOpenCalendar={()=>navigatePage('calendar')} onOpenRecord={openWorkspaceRecord} busy={busy} error={error}/>}
  {page==='requests'&&<RequestsPanel onCreateIncident={(sourceRequestId,objectId)=>openCityOperations({tab:'incidents',sourceRequestId,objectId})} key={activeWorkspaceId} state={state} meta={meta} initialRecordId={requestId||undefined} onRecordClosed={()=>goBack()} contextBack={viewBack} viewState={requestView?.scope===routeScope?requestView.preferences:undefined} onViewStateChange={rememberRequestsView} onRecordOpened={id=>{if(!isContextCurrent())return;setRequestId(id);const hash=formatRecordRoute(id,activeWorkspaceId,membershipId||meta.membershipId);writeInternalHash(hash)}} onSubmit={mutate} onRefresh={load} onOpenEntity={openWorkspaceRecord} busy={busy} error={error} overlayActive={!editor&&!documentId}/>}
  {page==='mandates'&&<MandatesPanel key={activeWorkspaceId+':'+mandateSubjectId+':'+mandateHouseId} state={state} meta={meta} initialRecordId={mandateId||undefined} initialEntityId={mandateHouseId||undefined} initialSubjectId={mandateSubjectId||undefined} onRecordOpened={id=>{if(!isContextCurrent())return;setMandateId(id);const hash=formatRecordRoute(id,activeWorkspaceId,membershipId||meta.membershipId);writeInternalHash(hash)}} onSubmit={mutate} onRefresh={load} onOpenEntity={openWorkspaceRecord} onOpenDocument={openDocument} busy={busy} error={error}/>}
- {page==='works'&&<WorkQueue state={state} works={state.works} workspaceId={activeWorkspaceId} onOpenWork={openWorkCase} onCreateWork={state.entities.some(entity=>canEdit(entity.id,'works'))?()=>createWork():undefined} busy={busy}/>}
+ {page==='works'&&<WorkQueue state={state} works={state.works} onOpenWork={openWorkCase} busy={busy} showHeading={false}/>}
  {page==='documents'&&<DocumentLibrary state={state} meta={meta} onSubmit={mutate} onOpenRecord={openWorkspaceRecord} onOpenDocument={openDocument} onUpload={state.entities.some(entity=>canEdit(entity.id,'documents'))?()=>setEditor({kind:'document'}):undefined} busy={busy} error={error}/>}
  {page==='publications'&&<PublicationPanel overlayActive={!editor&&!documentId} key={activeWorkspaceId} state={state} meta={meta} initialPublicationId={publicationId} onSubmit={mutate} onOpenRecord={openWorkspaceRecord} onOpenDocument={openDocument} onUpload={uploadForObject} busy={busy} error={error}/>}
  {page==='governance'&&<GovernancePanel overlayActive={!editor&&!documentId} key={activeWorkspaceId} state={state} meta={meta} initialRecordId={governanceId||undefined} onSubmit={mutate} onOpenEntity={openWorkspaceRecord} onOpenWork={openWorkspaceRecord} onOpenDocument={openDocument} onRefresh={load} busy={busy} error={error}/>}

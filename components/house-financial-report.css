@@ -4,6 +4,7 @@
 .hfr-heading p{margin:0;color:#5a7165;font-size:16px;line-height:1.65}
 .hfr-controls{display:grid;grid-template-columns:minmax(240px,2fr) minmax(160px,1fr) minmax(180px,1fr);align-items:end;gap:16px;padding:20px;border:1px solid #d3e2d9;border-radius:12px;background:#fff}
 .hfr-field{display:grid;gap:8px;min-width:0;color:#5b7467;font-size:14px;line-height:1.5}
+.hfr-month-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,7.5em);gap:8px}
 .hfr-field input,.hfr-field select,.hfr-select-label select{min-width:0;width:100%;padding:11px 12px;border:1px solid #cbdcd1;border-radius:8px;background:#fff;color:#2b4d3b;font:inherit;font-size:16px;line-height:1.5;min-height:48px}
 .hfr-report-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:-5px}
 .hfr-panel .button{font-size:16px;line-height:1.5;min-height:44px;padding:10px 15px;gap:8px;white-space:normal}

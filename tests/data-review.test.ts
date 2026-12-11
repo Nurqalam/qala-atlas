@@ -219,7 +219,7 @@ test('payload cannot inject identities, snapshots, versions or unchecked fields 
 });
 
 test('section or entity access revocation removes reviews, snapshots, notes, audit IDs and backlinks from every export', () => {
-  let state = create(fixture(), { section: 'technical', source: 'PRIVATE_TECH_SOURCE', note: 'PRIVATE_TECH_NOTE', documentIds: ['review-public-evidence'] });
+  const state = create(fixture(), { section: 'technical', source: 'PRIVATE_TECH_SOURCE', note: 'PRIVATE_TECH_NOTE', documentIds: ['review-public-evidence'] });
   const secretReview = last(create(state, { entityId: SECRET, source: 'PRIVATE_CHILD_SOURCE' })); state.dataReviews!.push(secretReview);
   const technicalId = state.dataReviews![0].id;
   state.documents[0].linkedRecordIds = [technicalId];

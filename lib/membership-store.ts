@@ -8,6 +8,11 @@ import { assignmentForOrganization, isOrganizationAssignmentActive } from './org
 export interface SqlStatement {bind(...values:unknown[]):SqlStatement;first<T=Record<string,unknown>>():Promise<T|null>;all<T=Record<string,unknown>>():Promise<{results:T[]}>;run():Promise<{meta:{changes:number}}>}
 export interface SqlDatabase {prepare(sql:string):SqlStatement;batch(statements:SqlStatement[]):Promise<Array<{meta:{changes:number};results?:unknown[]}>>}
 type Row=Record<string,unknown>;
+/** Organization of each membership of a workspace, used only to name assigned participants. */
+export async function loadParticipantOrganizations(db:SqlDatabase,workspaceId:string):Promise<Record<string,string>>{
+  const rows=await db.prepare('SELECT id,organization_id FROM workspace_members WHERE workspace_id=? AND organization_id IS NOT NULL').bind(workspaceId).all<Row>();
+  return Object.fromEntries(rows.results.map(row=>[String(row.id),String(row.organization_id)]));
+}
 const invitationColumns = 'id,workspace_id,email,organization_id,role,entity_ids,modules,valid_to,expires_at,created_at,accepted_at,revoked_at';
 const sections:SectionKey[]=['overview','technical','utilities','condition','facade','finance','works','documents','relations','history'];
 const roleSections:Record<string,SectionKey[]>={operator:sections,manager:sections,lift:['overview','technical','utilities','condition','works','documents','history'],resident:['overview','technical','utilities','condition','facade','finance','works','documents'],public:['overview','utilities','condition']};
