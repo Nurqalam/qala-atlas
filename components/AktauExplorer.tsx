@@ -5,7 +5,7 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import { AtlasHomeR13 } from './AtlasHomeR13';
 import {atlasIndex, atlasThemes, type Theme} from './atlas-r13';
 import './atlas-r13.css';
-import { Maximize2, Minimize2, Moon, Sun, Building2, Check, ChevronDown, ChevronRight, Download, ExternalLink, FilePlus2, FileText, Focus, Info, Layers, LoaderCircle, MapPin, Search, ShieldCheck, X } from 'lucide-react';
+import { Maximize2, Minimize2, Moon, Sun, Building2, Check, ChevronDown, ChevronRight, Download, ExternalLink, FilePlus2, FileText, Focus, Info, Layers, LoaderCircle, MapPin, MessageSquare, Search, ShieldCheck, X } from 'lucide-react';
 import { AktauCameraContext, type AktauCameraBookmark } from './aktau-camera-context';
 import { CityEvidence, HouseDossier, PlaceCards, PlaceIcon, SourceLinks } from './AktauDossier';
 import { Modal, date, number } from './ui-helpers';
@@ -539,6 +539,9 @@ export default function AktauExplorer({ workspace, meta, workspaceId, initialNod
     <button type="button" className="button secondary full" onClick={showDistrict}><Focus size={16}/>Показать весь район</button>
     {engineeringKeys.some(key => activeLayerKeys.has(key)) && <button type="button" className="button secondary full" onClick={() => setEngineeringOpen(value => !value)} aria-expanded={engineeringOpen} aria-controls="caspian-engineering"><Layers size={16}/>Настроить коммуникации</button>}
   </>;
+  const incidentRequestIds = new Set(workspace.caseNavigationReferences?.map(incident => incident.sourceRequestId));
+  const trainingRequests = selectedSynthetic ? (workspace.requests ?? []).filter(request =>
+    request.entityId === selectedSynthetic.entityId && incidentRequestIds.has(request.id)) : [];
   const trainingSelection = selectedSynthetic && <>
     <div className="aktau-card-kicker"><span>Учебный · {syntheticKindLabels[selectedSynthetic.kind]}</span>
       <button className="icon-button" aria-label="Закрыть учебный объект" onClick={() => onSelect(null)}><X size={17}/></button></div>
@@ -546,6 +549,7 @@ export default function AktauExplorer({ workspace, meta, workspaceId, initialNod
     {selectedSynthetic.address && <p className="aktau-object-address"><MapPin size={15}/>{selectedSynthetic.address}</p>}
     <div className="aktau-card-primary">
     <button type="button" className="button primary full" onClick={() => onOpenPassport(selectedSynthetic.entityId)}><FileText size={17}/>Открыть рабочий паспорт</button>
+    {trainingRequests.map(request => <button type="button" className="button secondary full" key={request.id} aria-label={`Открыть обращение «${request.title}»`} onClick={() => onOpenPassport(request.id)}><MessageSquare size={17}/>{request.title}</button>)}
     </div>
     {homeFacts&&<><button type="button" className="qa-save" aria-pressed={favorite} onClick={()=>setFavorites({scope:operationalScope,ids:favorite?favoritesHere.filter(b=>b.id!==selectedSynthetic.id).map(b=>b.id):[...favoritesHere.map(b=>b.id),selectedSynthetic.id]})}>{favorite?'★ В избранном':'☆ В избранное'}</button>
     <AtlasHomeR13 key={selectedSynthetic.id} facts={homeFacts} theme={theme} branch={branch} open={onOpenPassport} openWork={onOpenWork} openLine={f=>{quickLayer('water');revealSynthetic(f)}}/></>}
