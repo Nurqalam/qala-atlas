@@ -6,6 +6,7 @@ import ts from 'typescript';
 import React from 'react';
 import { CityClientError, cityDownload, cityRequest } from '../lib/city-client.ts';
 import { cityQuery, type CityRoute } from '../lib/city-route.ts';
+import { incidentPriorityLabels, incidentStatusLabels } from '../lib/city-incident-contracts.ts';
 import { formatAktauRoute, parseAktauRoute } from '../lib/house-passport-route.ts';
 import { createWorkspaceTransport } from '../lib/workspace-context.ts';
 
@@ -84,7 +85,7 @@ function buttons(tree: unknown): SummaryElement[] {
 const summaryFixture = { visibleObjects: 1, missingObjects: 1, activeIncidents: 1, overdueIncidents: 1, soonIncidents: 0, inProgressWorks: 0, awaitingReview: 0, objectsWithIncidents: 1, needsReview: 0, byStatus: { registered: 1 }, byPriority: { high: 1 } };
 test('actual city summary links preserve the filters used by displayed counts', async () => {
   const route: CityRoute = { tab: 'summary', q: 'Насос', geo: 'missing', incidentStatus: 'registered', incidentDue: 'overdue', priority: 'high', organizationId: 'org-a', workStatus: 'completed' }, navigated: CityRoute[] = [];
-  const tree = await exact('CitySummaryView', operationsSource, { React, ChevronRight: () => null })({ snapshot: { summary: summaryFixture }, route, onFilter: (next: Partial<CityRoute>) => navigated.push({ ...route, ...next }) });
+  const tree = await exact('CitySummaryView', operationsSource, { React, ChevronRight: () => null, incidentStatusLabels, incidentPriorityLabels })({ snapshot: { summary: summaryFixture }, route, onFilter: (next: Partial<CityRoute>) => navigated.push({ ...route, ...next }) });
   const rows = buttons(tree);
   rows[0].props.onClick!(); assert.deepEqual(navigated.at(-1), { ...route, tab: 'objects' });
   rows[2].props.onClick!(); assert.deepEqual(navigated.at(-1), { ...route, tab: 'incidents', hasIncident: true });
@@ -95,8 +96,14 @@ test('actual city summary links preserve the filters used by displayed counts', 
   rows[9].props.onClick!(); assert.deepEqual(navigated.at(-1), { ...route, tab: 'incidents', hasIncident: true });
   rows[10].props.onClick!(); assert.deepEqual(navigated.at(-1), { ...route, tab: 'incidents', hasIncident: true });
 });
+test('actual city summary names incident statuses and priorities in Russian, not as raw codes', async () => {
+  const tree = await exact('CitySummaryView', operationsSource, { React, ChevronRight: () => null, incidentStatusLabels, incidentPriorityLabels })({ snapshot: { summary: { ...summaryFixture, byStatus: { in_progress: 1 }, byPriority: { high: 1 } } }, route: { tab: 'summary' }, onFilter: () => {} });
+  const text = JSON.stringify(tree);
+  assert.match(text, /Выполнение/); assert.match(text, /Высокий/);
+  assert.doesNotMatch(text, /"children":"(in_progress|high)"/, 'Row labels are not raw codes (React keys may stay codes)');
+});
 test('actual city summary disables contradictory location drilldown', async () => {
-  const tree = await exact('CitySummaryView', operationsSource, { React, ChevronRight: () => null })({ snapshot: { summary: summaryFixture }, route: { tab: 'summary', geo: 'located' }, onFilter: () => assert.fail('Disabled contradictory criterion') });
+  const tree = await exact('CitySummaryView', operationsSource, { React, ChevronRight: () => null, incidentStatusLabels, incidentPriorityLabels })({ snapshot: { summary: summaryFixture }, route: { tab: 'summary', geo: 'located' }, onFilter: () => assert.fail('Disabled contradictory criterion') });
   assert.equal(buttons(tree)[1].props.disabled, true);
 });
 test('actual city denial retry clears inaccessible selections while preserving registry filters and map layer', async () => {
