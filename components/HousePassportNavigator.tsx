@@ -54,6 +54,7 @@ export interface HousePassportNavigatorProps {
   onOpenDocument?: (id: string) => void;
   renderHouseActivity?: (section: 'publications' | 'governance' | 'regulatory', entityId: string) => ReactNode;
   getDocumentUrl?: (document: DocumentRecord) => string; action?: ReactNode; initialNodeId?: string;
+  headerAction?: ReactNode;
   location?: HousePassportLocation; onLocationChange?: (location: HousePassportLocation) => void;
 }
 
@@ -97,7 +98,7 @@ function PublicDocuments({ documents, sources }: { documents: EvidenceDocument[]
   return <div className="hp-document-list">{documents.map(document => <article key={document.id} id={"hp-publication-" + document.id}><span className="hp-file-icon"><FileText size={23}/><small>{document.kind === 'page' ? 'WEB' : document.kind.toUpperCase()}</small></span><div><div className="hp-document-meta"><span>{evidenceScopeLabels[document.scope]}</span>{document.documentDate && <span>{date(document.documentDate)}</span>}</div><h4>{document.title}</h4><details className="hp-source"><summary>Описание<ChevronDown size={12}/></summary><p>{document.description}</p><span>{sources.find(source => source.id === document.sourceId)?.publisher}</span></details><div className="hp-inline-actions"><a href={document.url} target="_blank" rel="noreferrer"><ExternalLink size={14}/>Открыть</a>{document.localPath && <a href={document.localPath} download><Download size={14}/>Скачать</a>}</div></div></article>)}</div>;
 }
 
-export default function HousePassportNavigator({ building, dossier, guide, workspace, meta, houseId: providedHouseId, onMap, mappedFeatures, onMapFeature, onPlace, onOpenRecord, onOpenWork, onEditRecord, onOpenModule, onOpenDocument, renderHouseActivity, getDocumentUrl, workspaceId, initialNodeId = 'passport', location, onLocationChange }: HousePassportNavigatorProps) {
+export default function HousePassportNavigator({ building, dossier, guide, workspace, meta, houseId: providedHouseId, onMap, mappedFeatures, onMapFeature, onPlace, onOpenRecord, onOpenWork, onEditRecord, onOpenModule, onOpenDocument, renderHouseActivity, getDocumentUrl, headerAction, workspaceId, initialNodeId = 'passport', location, onLocationChange }: HousePassportNavigatorProps) {
   const [localLocation, setLocalLocation] = useState<HousePassportLocation>(() => normalizeHousePassportLocation({ nodeId: initialNodeId }));
   const currentLocation = normalizeHousePassportLocation(location || localLocation);
   const { nodeId, recordId, recordTab: requestedTab = 'properties' } = currentLocation;
@@ -372,6 +373,7 @@ export default function HousePassportNavigator({ building, dossier, guide, works
         {address && <p><MapPin size={14} />{address}</p>}
       </div>
       <div className="hp-header-actions">
+        {headerAction}
         {onMap && <button type="button" className="button secondary" onClick={() => onMap(selectedRecord?.id)}><MapPin size={16} />На карте</button>}
         {(canCreate || (house && canEdit(house))) &&
           <button type="button" className="button primary" onClick={editHouse}><Pencil size={16} />{house ? 'Изменить паспорт' : 'Заполнить паспорт'}</button>}

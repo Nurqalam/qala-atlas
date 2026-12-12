@@ -154,14 +154,14 @@ async function openDemoSession(baseUrl, target, account, onError) {
 }
 
 async function showDemo({ stage, receipt }, noOpen) {
+  const { formatT2DemoMapRoute } = await import('../lib/caspian-t2-demo.ts');
   const importStageScript = name => import(pathToFileURL(path.join(stage, 'scripts', name)).href);
   const { startCaspian029 } = await importStageScript('start-caspian-029.mjs');
   const { caspian029DataRoot, loadCaspianAccounts } = await importStageScript('caspian-029-profile.mjs');
   const credentialFile = path.join(caspian029DataRoot, 'LOCAL_TEST_CREDENTIALS.json');
   const { admin } = await loadCaspianAccounts(credentialFile);
   const { instance, baseUrl, marker } = await startCaspian029({ receipt, port: await freePort() });
-  const query = new URLSearchParams({ building: 'synthetic:caspian-v028:CS28-H2', workspace: marker.workspaceId });
-  const target = baseUrl + '/#aktau/city?' + query;
+  const target = baseUrl + '/' + formatT2DemoMapRoute(marker);
   const manualLogin = () => {
     console.log('Вход вручную ' + baseUrl + '/admin/login');
     console.log('Учебная учётная запись admin указана в ' + credentialFile);
