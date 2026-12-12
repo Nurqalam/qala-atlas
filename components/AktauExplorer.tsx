@@ -15,7 +15,7 @@ import HousePassportNavigator, { type HousePassportEditRequest, type HousePasspo
 import { normalizeHousePassportLocation, type HousePassportLocation } from '@/lib/house-passport-route';
 import { aktauBuildingTitle, createAktauSearchIndex, searchAktau, type AktauSearchResult } from '@/lib/aktau-search';
 import { aktauKindLabels } from '@/lib/aktau-labels';
-import { aktauDossierIdForFeature, FEATURED_HOUSE_ID, localPosition, placeCategoryLabels, type AktauView, type EvidencePlace, type EvidenceSource, type PlaceCategory } from '@/lib/aktau-evidence';
+import { aktauDossierFeatures, aktauDossierIdForFeature, FEATURED_HOUSE_ID, localPosition, placeCategoryLabels, type AktauView, type EvidencePlace, type EvidenceSource, type PlaceCategory } from '@/lib/aktau-evidence';
 import { getT2DemoRequest, T2_DEMO_LABEL } from '@/lib/caspian-t2-demo';
 import type { AktauHeightMode, AktauLayers, MapBounds, MapPoint } from '@/lib/aktau-types';
 import type { WorkspaceMeta, WorkspaceResponse, WorkspaceState } from '@/lib/contracts';
@@ -385,6 +385,13 @@ export default function AktauExplorer({ workspace, meta, workspaceId, initialNod
     return () => { cancelled = true; };
   }, [view, dataset, districtBounds, onSelect, mapRequest, byId, trainingBounds, operationalScope, isContextCurrent, sourceByEntity, syntheticById, applySyntheticReveal, engineeringMode, setQuery]);
 
+  // Real pilot houses with source dossiers: one click from the map header instead of a search
+  // that lists five Green Plaza buildings in a row.
+  const pilotHouses = [
+    { id: aktauDossierFeatures['green-plaza-8'], title: 'ЖК Green Plaza · дом 8', place: '17-й микрорайон' },
+    { id: aktauDossierFeatures['renion-park-27'], title: 'ЖК Renion Park · дом 27', place: '19-й микрорайон' },
+    { id: aktauDossierFeatures['renion-house-43'], title: 'ЖК Renion House · дом 43', place: '19-й микрорайон' },
+  ].filter(house => byId.has(house.id));
   function openHouse(featureId = FEATURED_HOUSE_ID) {
     if (!byId.has(featureId) && featureId !== FEATURED_HOUSE_ID) return;
     const synthetic=syntheticById.get(featureId);
@@ -611,6 +618,12 @@ export default function AktauExplorer({ workspace, meta, workspaceId, initialNod
             ? 'Дома, инфраструктура и документы 17-го микрорайона.' : 'Найдите адрес или выберите объект на карте.'}</p>
         </div>
         <div className="aktau-heading-actions">
+          {mapView && !engineeringMode && !!pilotHouses.length && <details className="aktau-pilot-menu" onKeyDown={closeDetailsOnEscape}>
+            <summary className="button secondary"><Building2 size={17} />Пилотные дома<ChevronDown size={15} /></summary>
+            <div>{pilotHouses.map(house => <button type="button" key={house.id} onClick={event => { event.currentTarget.closest('details')?.removeAttribute('open'); openHouse(house.id); }}>
+              <strong>{house.title}</strong><small>{house.place}</small>
+            </button>)}</div>
+          </details>}
           {!!syntheticFeatures.length && <button type="button" className="button primary" onClick={showDistrict}><MapPin size={17} />Учебный район</button>}
           {!!syntheticFeatures.length && onOpenEngineeringReport && <button type="button" className="button secondary" onClick={() => onOpenEngineeringReport()}><FileText size={17} />Инженерный отчёт</button>}
           {toolbarAction}

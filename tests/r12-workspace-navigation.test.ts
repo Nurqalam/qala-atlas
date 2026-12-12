@@ -167,3 +167,26 @@ test('the city sidebar has no permanent house entry and marks a city item only o
     assert.deepEqual(buttons.map(item=>item.props['aria-current']),nav.map((_,i)=>i===active?'page':undefined));
   }
 });
+
+test('menu sections start a fresh path: no «Назад» until the user goes deeper',()=>{
+  const {city}=readSources();
+  const browser=mockHistory(map);
+  const trail=new WorkspaceNavigationTrail<{page:string}>();
+  const works=formatWorkspaceRoute({page:'works',...workspace});
+  const summary=formatAktauRoute({view:'city',featureId:null,city:{tab:'summary'},location:{nodeId:'passport'},...workspace});
+  trail.adopt(browser.history,map,scope,'Карта',{page:'map'});
+  trail.push(browser.history,map,works,scope,'Карта',undefined,true);
+  trail.adopt(browser.history,works,scope,'Работы и ремонты',{page:'works'});
+  assert.equal(trail.isRoot(browser.current.state,works,scope),true);
+  assert.deepEqual(trail.ancestors(browser.current.state,works,scope),[]);
+  trail.push(browser.history,works,work,scope,'Работы и ремонты');
+  trail.adopt(browser.history,work,scope,'Дело работы',{page:'work'});
+  assert.equal(trail.isRoot(browser.current.state,work,scope),false);
+  assert.deepEqual(trail.ancestors(browser.current.state,work,scope),[{label:'Работы и ремонты',offset:-1}]);
+  assert.equal(trail.travelOffset({state:browser.current.state,hash:work},{state:browser.entries[1].state,hash:works},scope),-1,'Browser Back still returns to the section.');
+  assert.equal(fallbackWorkspaceHash({page:'works',scope:workspace,aktau:parseAktauRoute(map)!}),null,'No invented «Реестр объектов».');
+  assert.equal(fallbackWorkspaceHash({page:'aktau',scope:workspace,aktau:parseAktauRoute(summary)!}),null);
+  assert.equal(fallbackWorkspaceHash({page:'works',scope:workspace,aktau:parseAktauRoute(map)!,dialog:'work'})?.label,'Работы');
+  assert.match(city,/fromMenu\(\(\) => navigatePage\(next\)\)/u);
+  assert.match(expression(city,node=>ts.isCallExpression(node)&&node.expression.getText()==='publicNav.map'),/onClick=\{\(\) => fromMenu\(/u);
+});

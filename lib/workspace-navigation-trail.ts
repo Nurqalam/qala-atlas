@@ -16,6 +16,8 @@ interface Entry<Screen> {
   scope: string;
   label: string;
   previous?: number;
+  /** Opened from the main menu: the menu itself is the way out, so no «Назад» here. */
+  root?: boolean;
   screen?: Screen;
   position?: NavigationPosition;
 }
@@ -50,7 +52,7 @@ export class WorkspaceNavigationTrail<Screen> {
     return id;
   }
 
-  push(history: History, currentHash: string, hash: string, scope: string, currentLabel: string, position?: NavigationPosition) {
+  push(history: History, currentHash: string, hash: string, scope: string, currentLabel: string, position?: NavigationPosition, root = false) {
     if (hash === currentHash) return;
     const previous = this.entry(history.state, currentHash, scope);
     const from = previous?.id ?? this.add({ hash: currentHash, scope, label: currentLabel });
@@ -58,14 +60,14 @@ export class WorkspaceNavigationTrail<Screen> {
     current.label = currentLabel;
     current.position = position;
     if (!previous) history.replaceState(this.stamp(history.state,from), '', currentHash || '#');
-    const next = this.add({ hash, scope, label: '', previous: from });
+    const next = this.add({ hash, scope, label: '', previous: from, root });
     history.pushState(this.stamp(history.state,next), '', hash);
   }
 
   replace(history: History, currentHash: string, hash: string, scope: string) {
     if (hash === currentHash) return;
     const current = this.entry(history.state, currentHash, scope);
-    const next = this.add({ hash, scope, label: '', previous: current?.entry.previous });
+    const next = this.add({ hash, scope, label: '', previous: current?.entry.previous, root: current?.entry.root });
     history.replaceState(this.stamp(history.state,next), '', hash);
   }
 
@@ -112,14 +114,20 @@ export class WorkspaceNavigationTrail<Screen> {
     return back ? -back : distance(destination.entry, origin.id);
   }
 
+  isRoot(state: unknown, hash: string, scope: string) {
+    return this.entry(state, hash, scope)?.entry.root === true;
+  }
+
   ancestors(state: unknown, hash: string, scope: string) {
     const current = this.entry(state, hash, scope)?.entry;
     const result: Array<{ label: string; offset: number }> = [];
+    if (current?.root) return result;
     let currentAncestor = current?.previous;
     while (currentAncestor !== undefined && result.length < 4) {
       const previous = this.entries.get(currentAncestor);
       if (!previous || previous.scope !== scope || !previous.screen) break;
       result.push({ label: previous.label, offset: -(result.length + 1) });
+      if (previous.root) break;
       currentAncestor = previous.previous;
     }
     return result;
@@ -167,9 +175,12 @@ export function fallbackWorkspaceHash(input: {
   if (dialog === 'document') return { hash: formatWorkspaceRoute({ ...scope, page: 'documents', objectId: selectedId }), label: 'Документы' };
   if (dialog === 'work') return { hash: formatWorkspaceRoute({ ...scope, page: 'works', objectId: selectedId }), label: 'Работы' };
   if (page === 'aktau') {
+    // «Сводка по городу» is a menu destination of its own, not a place inside the map.
+    if (!dialog && aktau.view === 'city' && !aktau.featureId && aktau.city?.tab === 'summary' && !aktau.city.objectId && !aktau.city.incidentId) return null;
     const parent = passportParentRoute(aktau);
     return parent ? { hash: formatAktauRoute({ ...parent.route, ...scope }), label: parent.label } : null;
   }
-  if (page !== 'registry') return { hash: formatWorkspaceRoute({ ...scope, page: 'registry' }), label: 'Реестр объектов' };
+  // A menu section opened directly (or after a page refresh) has nowhere to go back to:
+  // the menu is the way out. Earlier this pointed to «Реестр объектов», a page the user never visited.
   return null;
 }

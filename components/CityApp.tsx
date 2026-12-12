@@ -166,12 +166,15 @@ export default function CityApp({signOutPath}:{signOutPath:string}){
    page==='aktau'?(aktauView==='house'?(passportLabel||'Паспорт объекта'):aktauView==='sources'?'Документы города':'Карта Актау'):
    nav.find(item=>item.id===page)?.title||'Рабочее пространство';
  const canNavigate=useCallback(()=>typeof window==='undefined'||canLeaveWorkspaceDraft(document,message=>window.confirm(message)),[]);
+ // Menu clicks start a fresh path: the menu is the way out, so they get no «Назад».
+ const menuNavigation=useRef(false);
+ const fromMenu=(action:()=>void)=>{menuNavigation.current=true;try{action()}finally{menuNavigation.current=false}};
  const writeInternalHash=useCallback((hash:string,replace=false)=>{
    const current=window.location.hash;
    if(current===hash)return;
    synchronizedVisit.current=null;
    if(replace)navigation.replace(window.history,current,hash,routeScope);
-   else navigation.push(window.history,current,hash,routeScope,currentVisit.current?.label||'Рабочее пространство',readWorkspacePosition());
+   else navigation.push(window.history,current,hash,routeScope,currentVisit.current?.label||'Рабочее пространство',readWorkspacePosition(),menuNavigation.current);
  },[navigation,routeScope]);
  const rememberFinanceView=(patch:Omit<FinanceNavigationView,'scope'>)=>setFinanceView(previous=>
    ({...(previous?.scope===routeScope?previous:{}),...patch,scope:routeScope}));
@@ -530,9 +533,10 @@ export default function CityApp({signOutPath}:{signOutPath:string}){
  const selectedDemo=selected?.source.startsWith('Учебный набор')===true;
  const scopeForLink={workspaceId:activeWorkspaceId,membershipId:membershipId||meta.membershipId||undefined};
  const backTrail=typeof window==='undefined'?[]:navigation.ancestors(window.history.state,window.location.hash,routeScope);
+ const openedFromMenu=typeof window!=='undefined'&&navigation.isRoot(window.history.state,window.location.hash,routeScope);
  const reportOpen=engineeringReport?.epoch===workspaceRequest;
  const passportParent=page==='house-operations'?passportParentRoute({view:'house',featureId:null,location:houseLocation}):null;
- const fallback=requestId&&!documentId&&!workCaseId?{
+ const fallback=openedFromMenu&&!requestId&&!documentId&&!workCaseId&&!reportOpen?null:requestId&&!documentId&&!workCaseId?{
    hash:formatWorkspaceRoute({...scopeForLink,page:'requests'}),label:'Обращения',
  }:reportOpen&&!workCaseId&&!documentId?{
    hash:formatWorkspaceRoute({...scopeForLink,page:'networks'}),label:'Инженерные сети',
@@ -666,7 +670,7 @@ export default function CityApp({signOutPath}:{signOutPath:string}){
           <h2>Актау</h2>
           {publicNav.map(item => {const summary=page==='aktau'&&aktauView==='city'&&aktauRoute.city?.tab==='summary';const active=item.id==='summary'?summary:page==='aktau'&&aktauView===item.id&&!(item.id==='city'&&summary);return <button key={item.id} type="button" className={'workspace-nav-item' + (active ? ' active' : '')}
             aria-current={active ? 'page' : undefined}
-            onClick={() => item.id === 'city' ? openCityOverview() : item.id === 'summary' ? openCitySummary() : navigateAktau(item.id)}>
+            onClick={() => fromMenu(() => item.id === 'city' ? openCityOverview() : item.id === 'summary' ? openCitySummary() : navigateAktau(item.id))}>
             <item.icon size={17} /><span>{item.title}</span>
           </button>;})}
         </section>
@@ -674,7 +678,7 @@ export default function CityApp({signOutPath}:{signOutPath:string}){
       <WorkspaceNavigation items={visibleNav.filter(item => item.id !== 'aktau')} current={page} openWork={openWork}
         onNavigate={next => {
           if(!canNavigate())return;
-          navigatePage(next);
+          fromMenu(() => navigatePage(next));
           if (next === 'my-work') setMyWorkEntry(value => ({ view: 'work', nonce: value.nonce + 1 }));
           setSearch('');
           setTypeFilter('all');
