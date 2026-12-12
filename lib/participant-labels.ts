@@ -10,10 +10,10 @@ export function participantLabel(id: string | null, stored: string | null, organ
 }
 
 /**
- * An assignment stores the account email as the participant's label. Readers of a work expect the
- * organization («КСК «Каспий-Тест»»), so the reply names it instead, but only for an organization whose
- * name this reader already receives. Hidden participants stay hidden; stored records and exports keep
- * the original label.
+ * An assignment stores the account email as the participant's label. Readers of a work or a request
+ * expect the organization («КСК «Каспий-Тест»»), so the reply names it instead, but only for an
+ * organization whose name this reader already receives. Hidden participants stay hidden; stored
+ * records and exports keep the original label.
  */
 export function labelAssignedOrganizations(state: WorkspaceState, organizations: ParticipantOrganizations | undefined, names: ReadonlyMap<string, string>): WorkspaceState {
   if (!organizations || !names.size) return state;
@@ -29,5 +29,18 @@ export function labelAssignedOrganizations(state: WorkspaceState, organizations:
     changed = true;
     return { ...work, responsibility: { ...value, executorLabel, reviewerLabel, reviewerDeputyLabel } };
   });
-  return changed ? { ...state, works } : state;
+  const requests = state.requests?.map(request => {
+    const assigneeLabel = label(request.assigneeId, request.assigneeLabel);
+    let historyChanged = false;
+    const history = request.history.map(entry => {
+      const entryLabel = entry.assigneeLabel ? label(entry.assigneeId ?? null, entry.assigneeLabel) : null;
+      if (!entryLabel || entryLabel === entry.assigneeLabel) return entry;
+      historyChanged = true;
+      return { ...entry, assigneeLabel: entryLabel };
+    });
+    if (assigneeLabel === request.assigneeLabel && !historyChanged) return request;
+    changed = true;
+    return { ...request, assigneeLabel, history };
+  });
+  return changed ? { ...state, works, ...(requests ? { requests } : {}) } : state;
 }

@@ -2,16 +2,18 @@
 import { useWorkspaceTransport } from './WorkspaceContext';
 
 import { useEffect, useState, type FormEvent } from 'react';
-import { Bell, Building2, CalendarDays, Check, CheckCheck, Copy, Download, ExternalLink, MapPin, MessageSquare, Plus, RefreshCw, Search, Send, ShieldCheck, UserRound } from 'lucide-react';
+import { Bell, Building2, CalendarDays, Check, CheckCheck, Copy, Download, ExternalLink, Info, MapPin, MessageSquare, Plus, RefreshCw, Search, Send, ShieldCheck, UserRound } from 'lucide-react';
 import { formatT2DemoMapRoute, getT2DemoRequest, T2_DEMO_LABEL } from '@/lib/caspian-t2-demo';
 import type { Mutation, WorkspaceMeta, WorkspaceState } from '@/lib/contracts';
 import type { HouseRequest, RequestApplicantRelation, RequestHistoryKind, RequestInput, RequestKind, RequestMutation, RequestParticipant, RequestPermissions, RequestTeamResponse } from '@/lib/request-contracts';
 import { requestKindLabels, requestRelationLabels, requestStatusLabels } from '@/lib/request-contracts';
 import { formatRecordRoute } from '@/lib/record-tree';
+import { closeDetailsOnEscape } from '@/lib/disclosure-keyboard';
 import { isHouseEntity } from '@/lib/house-scope';
 import { getServicedObjectScopeId } from '@/lib/serviced-object';
 import { date, Empty, Field, Modal } from './ui-helpers';
 import './requests.css';
+import './record-identity.css';
 
 type Submit = (mutation: Mutation) => Promise<boolean>;
 type Action = 'assign' | 'basis' | 'info' | 'supplement' | 'respond' | 'close' | 'reopen';
@@ -184,7 +186,8 @@ function RequestIdentity({ record, workspaceId }: { record: HouseRequest; worksp
     try { await navigator.clipboard.writeText(kind === 'id' ? record.id : new URL(href, window.location.origin + '/').href); setCopied(kind); }
     catch { setError('Скопируйте ID или адрес страницы вручную.'); }
   }
-  return <div className="request-identity"><span>ID</span><code>{record.id}</code><span>Версия {record.version}</span><button type="button" onClick={() => void copy('id')}><Copy size={15} />{copied === 'id' ? 'ID скопирован' : 'Скопировать ID'}</button><button type="button" onClick={() => void copy('link')}><Copy size={15} />{copied === 'link' ? 'Ссылка скопирована' : 'Скопировать ссылку'}</button><a href={href} target="_blank" rel="noreferrer"><ExternalLink size={15} />Открыть отдельно</a>{error && <span role="status">{error}</span>}</div>;
+  // Same disclosure as works: ID, version and link stay one click away for staff.
+  return <details className="record-identity-disclosure" onKeyDown={closeDetailsOnEscape}><summary><Info size={15} aria-hidden="true"/>Сведения о записи</summary><div className="request-identity"><span>ID</span><code>{record.id}</code><span>Версия {record.version}</span><button type="button" onClick={() => void copy('id')}><Copy size={15} />{copied === 'id' ? 'ID скопирован' : 'Скопировать ID'}</button><button type="button" onClick={() => void copy('link')}><Copy size={15} />{copied === 'link' ? 'Ссылка скопирована' : 'Скопировать ссылку'}</button><a href={href} target="_blank" rel="noreferrer"><ExternalLink size={15} />Открыть отдельно</a>{error && <span role="status">{error}</span>}</div></details>;
 }
 
 function RequestDetail({ record, state, meta, busy, onSubmit, onOpenEntity, onRefresh, onCreateIncident }: { record: HouseRequest; state: WorkspaceState; meta: WorkspaceMeta; busy: boolean; onSubmit: Submit; onOpenEntity: (id: string) => void; onRefresh?: () => Promise<unknown> | void; onCreateIncident?: (requestId: string, entityId: string) => void }) {
@@ -203,7 +206,7 @@ function RequestDetail({ record, state, meta, busy, onSubmit, onOpenEntity, onRe
     </header>
     <dl className="request-facts"><div><dt>Заявитель</dt><dd>{record.applicantLabel}</dd></div><div><dt>Поступило в кабинет</dt><dd>{at(record.createdAt)}</dd></div><div><dt>Ответственный</dt><dd>{record.assigneeLabel || 'Ожидает назначения'}</dd></div><div><dt>Контрольная дата</dt><dd className={overdue ? 'request-overdue' : ''}>{date(record.dueDate)}{overdue ? ' · срок прошёл' : ''}</dd></div><div><dt>Проверка основания</dt><dd>{basisLabels[record.basisDecision]}</dd></div><div><dt>Обновлено</dt><dd>{at(record.updatedAt)}</dd></div></dl>
     {incidents.length > 0 && <section><h4>Связанные инциденты</h4><div className="requests-actions">{incidents.map(incident => <button type="button" className="button secondary" key={incident.id} disabled={busy} onClick={() => onOpenEntity(incident.id)}>{incident.title}</button>)}</div></section>}
-    {onCreateIncident && (meta.isOwner || meta.role === 'owner' || meta.permissions?.[record.entityId]?.edit.includes('works')) && <div className="request-note is-info"><button type="button" className="button secondary" disabled={busy} onClick={() => onCreateIncident(record.id, record.entityId)}>Зарегистрировать инцидент по обращению</button><p>Связь сохраняется явно. Заявитель, текст переписки и вложения не копируются: рабочие сведения инцидента заполните отдельно.</p></div>}
+    {onCreateIncident && !incidents.length && (meta.isOwner || meta.role === 'owner' || meta.permissions?.[record.entityId]?.edit.includes('works')) && <div className="request-note is-info"><button type="button" className="button secondary" disabled={busy} onClick={() => onCreateIncident(record.id, record.entityId)}>Зарегистрировать инцидент по обращению</button><p>Связь сохраняется явно. Заявитель, текст переписки и вложения не копируются: рабочие сведения инцидента заполните отдельно.</p></div>}
     <section><h4>Содержание обращения</h4><p className="request-prose">{record.text}</p></section>
     <section><h4>Отношение к объекту и основание</h4><p className="request-prose"><b>{requestRelationLabels[record.applicantRelation]}</b> · указано заявителем</p><p className="request-prose">{record.relationBasis}</p>{record.basisReason && <div className="request-note"><b>Результат проверки основания</b><p className="request-prose">{record.basisReason}</p></div>}</section>
     {(record.ruleSnapshot || record.deadlineBasis) && <section><h4>Основание и срок рассмотрения</h4>{record.ruleSnapshot && <div className="request-note is-info"><p><b>{record.ruleSnapshot.title}</b> · {record.ruleSnapshot.period}</p><p>{record.ruleSnapshot.applicability}</p><p><a href={record.ruleSnapshot.sourceUrl} target="_blank" rel="noreferrer">{record.ruleSnapshot.article}</a> · основание сохранено {at(record.ruleSnapshot.capturedAt)}</p></div>}{record.deadlineBasis && <p className="request-prose">{record.deadlineBasis}</p>}<p className="form-note">Контрольная дата вводится с основанием. Изменения срока и прежние объяснения сохраняются в истории.</p></section>}
