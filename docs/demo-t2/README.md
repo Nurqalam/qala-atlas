@@ -10,7 +10,7 @@
 
 ## Материалы
 
-- [Excel-шаблон пилота с карточкой Green Plaza](pilot-template.xlsx)
+- [Excel-реестр трёх пилотных домов Актау](pilot-template.xlsx)
 - [Короткий протокол прогона Т-2](rehearsal-protocol.pdf)
 - [Видео прогона Т-2, 35 секунд](rehearsal.mp4)
 

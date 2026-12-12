@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     checkOrigin(request);
     requireOwner(context);
     const input = validateAktauEvidencePassportInput(await readJson(request, 4_096));
-    const dossier = await loadAktauDossier(env.ASSETS);
+    const dossier = await loadAktauDossier(env.ASSETS, input.dossierId);
     const selection = await loadAktauPassportFeature(env.ASSETS, dossier.featureId);
     const previous = await loadWorkspace(context.ownerId);
     const result = enrichAktauEvidencePassport(previous, input, dossier, selection, context);

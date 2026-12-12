@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "green-plaza-8",
-  "title": "Green Plaza · дом 8",
+  "title": "ЖК Green Plaza · дом 8",
   "address": "Актау, 17-й микрорайон, дом 8",
   "district": "17-й микрорайон",
   "featureId": "overture:ae270f99-39ae-42e9-b53b-ce37373a00ac",
@@ -12,7 +12,7 @@
     "overture:ae270f99-39ae-42e9-b53b-ce37373a00ac",
     "overture:afcabe6e-b38f-4b3a-ae3e-0e28a8792f90"
   ],
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-11",
   "intro": "Жилой дом в 17-м микрорайоне Актау, рядом с Halyk Arena. Адрес и связь с ОСИ найдены в официальных публикациях; геометрия и этажность — в открытой карте. Ниже отдельно показаны сведения о самом доме, всём комплексе и соседней инфраструктуре.",
   "photo": {
     "url": "/data/aktau/evidence/green-plaza-courtyard-preview.jpeg",
@@ -260,6 +260,16 @@
       "publishedAt": "2026-11-24",
       "checkedAt": "2026-11-26",
       "note": "Официальное сообщение о мероприятии на территории комплекса. Конкретный корпус и геометрия площадки в тексте не указаны; не акт проверки дома 8."
+    },
+    {
+      "id": "pilot-map-catalog",
+      "title": "Геоданные QALA Atlas",
+      "publisher": "QALA Atlas",
+      "url": "https://github.com/Nurqalam/qala-atlas/blob/34ad9e8169cd358b07093fe9bc36e0b104018399/docs/AKTAU_EVIDENCE.md",
+      "kind": "map",
+      "publishedAt": "2026-11-18",
+      "checkedAt": "2026-12-11",
+      "note": "Релиз Overture"
     }
   ],
   "facts": [
@@ -300,6 +310,18 @@
         "map-house"
       ],
       "note": "В исходной записи OpenStreetMap: building=apartments."
+    },
+    {
+      "id": "map-contour",
+      "label": "Контур на карте",
+      "value": "overture:ae270f99-39ae-42e9-b53b-ce37373a00ac",
+      "section": "identity",
+      "scope": "building",
+      "status": "mapped",
+      "note": "В наборе QALA Atlas есть один контур с этим ID и адресом дома 8.",
+      "sourceIds": [
+        "pilot-map-catalog"
+      ]
     },
     {
       "id": "levels",

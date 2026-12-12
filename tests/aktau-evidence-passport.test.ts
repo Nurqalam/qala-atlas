@@ -18,7 +18,7 @@ const owner: WorkspaceSession = {
 };
 function dossier(): AktauDossier {
   return {
-    schemaVersion: 1, id: 'green-plaza-8', title: 'Green Plaza · дом 8', address: 'Актау, 17 микрорайон, 8',
+    schemaVersion: 1, id: 'green-plaza-8', title: 'ЖК Green Plaza · дом 8', address: 'Актау, 17 микрорайон, 8',
     district: '17 микрорайон', featureId: FEATURED_HOUSE_ID, complexFeatureIds: [FEATURED_HOUSE_ID], checkedAt: '2026-11-26',
     intro: 'Адрес дома установлен по открытому официальному перечню. Характеристики комплекса отделены от сведений дома.',
     sources: [{ id: 'official', title: 'Официальный перечень', publisher: 'Государственный орган', url: 'https://example.test/official', kind: 'official', checkedAt: '2026-11-26', publishedAt: '2024-09-10' },
@@ -48,11 +48,12 @@ function run(state = createSeedState(), bundle: unknown = dossier()) {
 }
 function error(status: number, code?: string) { return (e: unknown) => e instanceof ApiError && e.status === status && (!code || e.code === code); }
 
-test('dossier mutation accepts only the fixed dossier identity and safe revision', () => {
+test('dossier mutation accepts only registered dossier identities and safe revisions', () => {
   const valid = { dossierId: 'green-plaza-8', expectedRevision: 7 };
   assert.deepEqual(validateAktauEvidencePassportInput(valid), valid);
+  assert.deepEqual(validateAktauEvidencePassportInput({ ...valid, dossierId: 'renion-park-27' }), { ...valid, dossierId: 'renion-park-27' });
   for (const value of [null, [], {}, { ...valid, featureId: FEATURED_HOUSE_ID }, { ...valid, dossierId: '../private' },
-    { ...valid, dossierId: 'https://attacker.test/x' }, { ...valid, expectedRevision: '7' }, { ...valid, expectedRevision: -1 },
+    { ...valid, dossierId: 'https://attacker.test/x' }, { ...valid, dossierId: '__proto__' }, { ...valid, expectedRevision: '7' }, { ...valid, expectedRevision: -1 },
     { ...valid, expectedRevision: 1.5 }, { ...valid, expectedRevision: Number.MAX_SAFE_INTEGER + 1 }]) {
     assert.throws(() => validateAktauEvidencePassportInput(value), error(422, 'GEO_DOSSIER_INPUT'));
   }

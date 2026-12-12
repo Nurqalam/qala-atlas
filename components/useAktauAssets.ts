@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { FEATURED_HOUSE_ID, validateEvidenceReferences, type AktauCityGuide, type AktauDossier, type AktauPlaces, type AktauView } from '@/lib/aktau-evidence';
+import { aktauDossierIdForFeature, FEATURED_HOUSE_ID, validateEvidenceReferences, type AktauCityGuide, type AktauDossier, type AktauPlaces, type AktauView } from '@/lib/aktau-evidence';
 import { isSyntheticMapId } from '@/lib/synthetic-map-sync';
 import type { AktauDataset } from '@/lib/aktau-types';
 
@@ -38,8 +38,10 @@ export function primeAktauCity() {
   return release;
 }
 
-function useAsset<T extends { schemaVersion: number }>(needed: boolean, filename: string, validate: (body: T) => void): AktauAsset<T> {
-  const [value, setValue] = useState<{ phase: 'loading' | 'error'; data?: undefined } | { phase: 'ready'; data: T }>({ phase: 'loading' });
+function useAsset<T extends { schemaVersion: number }>(needed: boolean, filename: string, validate: (body: T, filename: string) => void): AktauAsset<T> {
+  type Result = { phase: 'loading' | 'error'; data?: undefined } | { phase: 'ready'; data: T };
+  const [result, setResult] = useState<{ filename: string; value: Result } | null>(null);
+  const value: Result = result?.filename === filename ? result.value : { phase: 'loading' };
   useEffect(() => {
     if (!needed || value.phase !== 'loading') return;
     const early = filename === cityFile ? pendingCity : null;
@@ -49,21 +51,21 @@ function useAsset<T extends { schemaVersion: number }>(needed: boolean, filename
     }
     const controller = early?.controller ?? new AbortController();
     const { signal } = controller;
-    const timeout = setTimeout(() => { setValue({ phase: 'error' }); controller.abort(); }, readTimeout);
+    const timeout = setTimeout(() => { setResult({ filename, value: { phase: 'error' } }); controller.abort(); }, readTimeout);
     const read = async () => {
       const body = await (early?.body ?? fetchAsset(filename,signal)) as T;
       if (signal.aborted) return;
       if (!body || body.schemaVersion !== 1) throw Error('Invalid Aktau asset');
-      validate(body);
-      setValue({ phase: 'ready', data: body });
+      validate(body, filename);
+      setResult({ filename, value: { phase: 'ready', data: body } });
     };
     void read().catch(() => {
-      if (!signal.aborted) setValue({ phase: 'error' });
+      if (!signal.aborted) setResult({ filename, value: { phase: 'error' } });
     }).finally(() => clearTimeout(timeout));
     return () => { clearTimeout(timeout); controller.abort(); };
   }, [needed, filename, value.phase, validate]);
   return { ...value, retry: () => {
-    if (needed && value.phase === 'error') setValue({ phase: 'loading' });
+    if (needed && value.phase === 'error') setResult(null);
   } };
 }
 
@@ -72,8 +74,9 @@ function validateMap(body: AktauDataset) {
       !Array.isArray(body.labels) || !Array.isArray(body.initialBounds) || !body.manifest?.datasetId ||
       !Array.isArray(body.manifest.origin) || !body.manifest.statistics) throw Error('Invalid Aktau map');
 }
-function validateDossier(body: AktauDossier) {
-  if (body.featureId !== FEATURED_HOUSE_ID || !Array.isArray(body.complexFeatureIds) || !Array.isArray(body.places)) {
+function validateDossier(body: AktauDossier, filename: string) {
+  if (aktauDossierIdForFeature(body.featureId) !== body.id || filename !== `${body.id}.json` ||
+      !Array.isArray(body.complexFeatureIds) || !Array.isArray(body.places)) {
     throw Error('Invalid Aktau dossier');
   }
   validateEvidenceReferences(body);
@@ -93,7 +96,8 @@ export function useAktauAssets(view: AktauView, selectedId: string | null) {
   // Workspace and synthetic-layer data come through their own scoped, revision-checked clients.
   // The map and public materials only request the files used by their active view.
   const city = useAsset<AktauDataset>(map || publicPassport, cityFile, validateMap);
-  const dossier = useAsset<AktauDossier>(map || publicPassport && (!selectedId || selectedId === FEATURED_HOUSE_ID), 'green-plaza-8.json', validateDossier);
+  const dossierId = map ? 'green-plaza-8' : aktauDossierIdForFeature(selectedId || FEATURED_HOUSE_ID);
+  const dossier = useAsset<AktauDossier>((map || publicPassport) && !!dossierId, `${dossierId || 'green-plaza-8'}.json`, validateDossier);
   const guide = useAsset<AktauCityGuide>(view === 'sources' || publicPassport, 'city-guide.json', validateGuide);
   const places = useAsset<AktauPlaces>(map, 'places.json', validatePlaces);
   return { city, dossier, guide, places };
