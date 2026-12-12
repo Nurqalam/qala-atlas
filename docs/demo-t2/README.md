@@ -16,16 +16,14 @@
 
 ## Локальный запуск
 
-В свежем checkout этой ветки используйте Node.js 24.22.3. Подготовка создаёт учебный профиль и закрывает сценарий Т-2 через штатные операции QALA Atlas.
+Скачайте ZIP ветки `main`, распакуйте его и откройте терминал в папке с `package.json`. Нужны Node.js 22.13 или новее и npm. Первый запуск требует интернета и может занять несколько минут. [Скачать ZIP](https://github.com/Nurqalam/qala-atlas/archive/refs/heads/main.zip)
 
 ```sh
-npm run install:ci
-npm run build:node
-node scripts/prepare-caspian-029.mjs fresh-install --build outputs/latest-build-v029-node.json --publish
-node scripts/prepare-t2-water-demo.mjs --build outputs/latest-build-v029-node.json
-node scripts/start-caspian-029.mjs --build outputs/latest-build-v029-node.json
+npm run demo:t2
 ```
 
-Откройте `/admin/login` по адресу из сообщения запуска. Учебные учётные данные создаются в `.selfhost-test-v029-caspian/LOCAL_TEST_CREDENTIALS.json`. Для просмотра под жителем используйте `/login` и учётную запись `resident@synthetic.invalid` из этого файла.
+Команда установит зависимости, подготовит учебный сценарий и откроет дом Т-2 в браузере. На карте нажмите «Учебная утечка собственного водяного ввода». Чтобы остановить демо, нажмите Ctrl+C в терминале.
+
+Если нужен ручной вход, выполните `npm run demo:t2 -- --no-open`. Терминал напечатает адрес входа и путь к файлу с учебными учётными данными. Для просмотра под жителем откройте `/login` и войдите под `resident@synthetic.invalid` из этого файла.
 
 Протокол и видео относятся к прогону 11 декабря 2026 года. При новом запуске идентификаторы и даты операций создаются локально для вашего учебного профиля.
