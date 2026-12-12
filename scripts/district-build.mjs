@@ -10,7 +10,8 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const version='0.29.0';
 const sourceIdentity=inventory=>({files:inventory.sourceFiles,treeSha256:inventory.sourceTreeSha256});
-async function sourceInventory() {
+async function sourceInventory(sourceArchive) {
+ if (sourceArchive) return inventory(root, { sourceArchive });
  try{await fs.stat(path.join(root,'.git'));return inventory(root);}catch(error){if(error.code!=='ENOENT')throw error;}
  // An unpacked Linux kit is deliberately not a Git checkout. Its generated,
  // pinned release manifest is the authoritative source set, never node_modules.
@@ -35,10 +36,10 @@ async function linkDependencies(target) {
  }
  for(const name of ['.vite','.vite-temp','.cache'])await fs.mkdir(path.join(target,name));
 }
-export async function buildDistrict(profile,{publish,output}={}) {
+export async function buildDistrict(profile,{publish,output,sourceArchive=false}={}) {
  assert.ok(['node','cloudflare'].includes(profile));
  assert.equal(process.versions.node,'24.22.3');
- const source=await sourceInventory();
+ const source=await sourceInventory(sourceArchive);
  const runId=new Date().toISOString().replace(/[:.]/gu,'-')+'-'+randomUUID().slice(0,8);
  const directory=output ? path.resolve(output) : path.join(root,'outputs','v029-'+profile+'-build-'+runId);
  const stage=output ? path.join(directory,'s') : path.join(root,'work',(profile==='node'?'n':'c')+randomUUID().slice(0,8));
@@ -68,7 +69,7 @@ export async function buildDistrict(profile,{publish,output}={}) {
   transforms.push({path:'dist/server/standalone-entry.mjs',copiedFrom:'scripts/standalone-entry.mjs',sha256:sha(await fs.readFile(path.join(stage,'scripts/standalone-entry.mjs')))});
  }
  let built=null;try{built=await artifact(path.join(stage,'dist'));}catch(error){if(error.code!=='ENOENT')throw error;}
- const after=await sourceInventory(),rootDistAfter=await artifact(path.join(root,'dist')).catch(error=>{if(error.code==='ENOENT')return null;throw error;}),rootDistUntouched=rootDistBefore?.treeSha256===rootDistAfter?.treeSha256;
+ const after=await sourceInventory(sourceArchive),rootDistAfter=await artifact(path.join(root,'dist')).catch(error=>{if(error.code==='ENOENT')return null;throw error;}),rootDistUntouched=rootDistBefore?.treeSha256===rootDistAfter?.treeSha256;
  const result={format:'qala-v029-staged-build-v1',version,profile,command:[process.execPath,...args],cwd:stage,sourceRoot:root,source:sourceIdentity(source),sourceBefore:sourceIdentity(source),sourceAfter:sourceIdentity(after),sourceManifest:path.join(directory,'source-manifest.json'),snapshotManifest,stageSourceIdentity:{files:stageFiles.length,treeSha256:sha(stageFiles.map(f=>f.path+'\0'+f.sha256+'\0'+f.bytes+'\n').join(''))},sourceStable:after.sourceTreeSha256===source.sourceTreeSha256,transforms,startedAt,finishedAt,...exit,spawnError,logs,stage,artifact:built,rootDistBefore:rootDistBefore?{files:rootDistBefore.files,treeSha256:rootDistBefore.treeSha256}:null,rootDistAfter:rootDistAfter?{files:rootDistAfter.files,treeSha256:rootDistAfter.treeSha256}:null,rootDistUntouched};
  if (built) await fs.writeFile(path.join(directory,'artifact-manifest.json'),JSON.stringify(built,null,2)+'\n',{flag:'wx'});
  const receipt=path.join(directory,'build.json');await fs.writeFile(receipt,JSON.stringify(result,null,2)+'\n',{flag:'wx'});

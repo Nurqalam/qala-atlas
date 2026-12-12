@@ -2,7 +2,8 @@
 import { useWorkspaceTransport } from './WorkspaceContext';
 
 import { useEffect, useState, type FormEvent } from 'react';
-import { Bell, Building2, CalendarDays, Check, CheckCheck, Copy, Download, ExternalLink, Info, MessageSquare, Plus, RefreshCw, Search, Send, ShieldCheck, UserRound } from 'lucide-react';
+import { Bell, Building2, CalendarDays, Check, CheckCheck, Copy, Download, ExternalLink, Info, MapPin, MessageSquare, Plus, RefreshCw, Search, Send, ShieldCheck, UserRound } from 'lucide-react';
+import { formatT2DemoMapRoute, getT2DemoRequest, T2_DEMO_LABEL } from '@/lib/caspian-t2-demo';
 import type { Mutation, WorkspaceMeta, WorkspaceState } from '@/lib/contracts';
 import type { HouseRequest, RequestApplicantRelation, RequestHistoryKind, RequestInput, RequestKind, RequestMutation, RequestParticipant, RequestPermissions, RequestTeamResponse } from '@/lib/request-contracts';
 import { requestKindLabels, requestRelationLabels, requestStatusLabels } from '@/lib/request-contracts';
@@ -194,7 +195,15 @@ function RequestDetail({ record, state, meta, busy, onSubmit, onOpenEntity, onRe
   const rights = meta.requests?.permissions[record.id];
   const overdue = isOpen(record) && !!record.dueDate && record.dueDate < calendarDay();
   const incidents = state.caseNavigationReferences?.filter(item => item.sourceRequestId === record.id) ?? [];
-  return <div className="request-detail"><header><div className="request-badges"><span className={'request-status status-' + record.status}>{requestStatusLabels[record.status]}</span><span>{requestKindLabels[record.kind]}</span></div><h3>{record.title}</h3><button type="button" className="text-button" onClick={() => onOpenEntity(record.entityId)}><Building2 size={16} />{state.entities.find(item => item.id === record.entityId)?.name || 'Объект обращения'}</button></header>
+  const isT2Demo = getT2DemoRequest(state)?.id === record.id;
+  return <div className="request-detail"><header>
+      <div className="request-badges">
+        {isT2Demo && <span>{T2_DEMO_LABEL}</span>}<span className={'request-status status-' + record.status}>{requestStatusLabels[record.status]}</span><span>{requestKindLabels[record.kind]}</span></div>
+      <h3>{record.title}</h3><button type="button" className="text-button" onClick={() => onOpenEntity(record.entityId)}><Building2 size={16} />{state.entities.find(item => item.id === record.entityId)?.name || 'Объект обращения'}</button>
+      {isT2Demo && <a className="text-button" href={formatT2DemoMapRoute(meta)}>
+        <MapPin size={16}/>Green Plaza, дом 8 на карте
+      </a>}
+    </header>
     <dl className="request-facts"><div><dt>Заявитель</dt><dd>{record.applicantLabel}</dd></div><div><dt>Поступило в кабинет</dt><dd>{at(record.createdAt)}</dd></div><div><dt>Ответственный</dt><dd>{record.assigneeLabel || 'Ожидает назначения'}</dd></div><div><dt>Контрольная дата</dt><dd className={overdue ? 'request-overdue' : ''}>{date(record.dueDate)}{overdue ? ' · срок прошёл' : ''}</dd></div><div><dt>Проверка основания</dt><dd>{basisLabels[record.basisDecision]}</dd></div><div><dt>Обновлено</dt><dd>{at(record.updatedAt)}</dd></div></dl>
     {incidents.length > 0 && <section><h4>Связанные инциденты</h4><div className="requests-actions">{incidents.map(incident => <button type="button" className="button secondary" key={incident.id} disabled={busy} onClick={() => onOpenEntity(incident.id)}>{incident.title}</button>)}</div></section>}
     {onCreateIncident && !incidents.length && (meta.isOwner || meta.role === 'owner' || meta.permissions?.[record.entityId]?.edit.includes('works')) && <div className="request-note is-info"><button type="button" className="button secondary" disabled={busy} onClick={() => onCreateIncident(record.id, record.entityId)}>Зарегистрировать инцидент по обращению</button><p>Связь сохраняется явно. Заявитель, текст переписки и вложения не копируются: рабочие сведения инцидента заполните отдельно.</p></div>}

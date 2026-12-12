@@ -8,6 +8,7 @@
   "scripts": {
     "install:ci": "node scripts/install-ci.mjs",
     "dev": "node scripts/run-framework.mjs dev",
+    "demo:t2": "node scripts/demo-t2.mjs",
     "build": "node scripts/run-framework.mjs build",
     "build:node": "node scripts/district-build.mjs node",
     "start:node": "node scripts/standalone-server.mjs",

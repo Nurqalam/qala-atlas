@@ -6,15 +6,31 @@ import { spawn, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { exclusionReason } from './package-local-project.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
-export async function inventory(directory=root){
+async function archiveSources(directory, subdirectory = '') {
+ const names = [];
+ for (const entry of await fs.readdir(path.join(directory, subdirectory), { withFileTypes: true })) {
+  const name = subdirectory ? subdirectory + '/' + entry.name : entry.name;
+  if (exclusionReason(name)) continue;
+  if (entry.isDirectory()) names.push(...await archiveSources(directory, name));
+  else if (entry.isFile()) names.push(name);
+  else throw new Error('Unsupported source archive entry: ' + name);
+ }
+ return names;
+}
+
+export async function inventory(directory=root, { sourceArchive = false } = {}) {
  let frozen;
  // A staged build is an explicit, manifest-bound source copy inside work/.
  // Do not accidentally ask the enclosing checkout's Git for that copy's files.
  const frozenPath=process.env.QALA_FROZEN_SOURCE_MANIFEST||path.join(directory,'SNAPSHOT_MANIFEST.json');
  try{const marker=JSON.parse(await fs.readFile(frozenPath,'utf8'));if(!['qala-v027-build-snapshot-v1','qala-v028-build-snapshot-v1','qala-v029-build-snapshot-v1'].includes(marker.format)||path.resolve(marker.root)!==path.resolve(directory)||!Array.isArray(marker.files))throw Error('Invalid staged source inventory');frozen=marker.files;}catch(error){if(error.code!=='ENOENT')throw error;}
- const names=(frozen?frozen.map(f=>f.path):[...new Set(execFileSync('git',['-C',directory,'ls-files','--cached','--others','--exclude-standard','-z'],{encoding:'utf8',windowsHide:true}).split('\0').filter(Boolean))]).filter(n=>!exclusionReason(n)).sort((a,b)=>a.localeCompare(b));
+ const names = frozen ? frozen.map(file => file.path)
+  : sourceArchive ? await archiveSources(directory)
+  : execFileSync('git', ['-C', directory, 'ls-files', '--cached', '--others', '--exclude-standard', '-z'],
+    { encoding: 'utf8', windowsHide: true }).split('\0').filter(Boolean);
+ const sourceNames = [...new Set(names)].filter(name => !exclusionReason(name)).sort((a,b) => a.localeCompare(b));
  const digest=createHash('sha256'),files=[];
- for(const name of names){const bytes=await fs.readFile(path.join(directory,name)),sha256=createHash('sha256').update(bytes).digest('hex');files.push({path:name,bytes:bytes.length,sha256});digest.update(name+'\0'+sha256+'\0'+bytes.length+'\n');}
+ for(const name of sourceNames){const bytes=await fs.readFile(path.join(directory,name)),sha256=createHash('sha256').update(bytes).digest('hex');files.push({path:name,bytes:bytes.length,sha256});digest.update(name+'\0'+sha256+'\0'+bytes.length+'\n');}
  return {sourceFiles:files.length,sourceTreeSha256:digest.digest('hex'),files};
 }
 async function main(){
