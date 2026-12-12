@@ -87,12 +87,13 @@ test('actual city summary links preserve the filters used by displayed counts', 
   const route: CityRoute = { tab: 'summary', q: 'Насос', geo: 'missing', incidentStatus: 'registered', incidentDue: 'overdue', priority: 'high', organizationId: 'org-a', workStatus: 'completed' }, navigated: CityRoute[] = [];
   const tree = await exact('CitySummaryView', operationsSource, { React, ChevronRight: () => null, incidentStatusLabels, incidentPriorityLabels })({ snapshot: { summary: summaryFixture }, route, onFilter: (next: Partial<CityRoute>) => navigated.push({ ...route, ...next }) });
   const rows = buttons(tree);
-  rows[0].props.onClick!(); assert.deepEqual(navigated.at(-1), { ...route, tab: 'objects' });
-  rows[2].props.onClick!(); assert.deepEqual(navigated.at(-1), { ...route, tab: 'incidents', hasIncident: true });
-  rows[3].props.onClick!(); assert.deepEqual(navigated.at(-1), { ...route, tab: 'incidents', hasIncident: true });
-  assert.equal(rows[4].props.disabled, true, 'Soon cannot replace an existing overdue criterion');
-  assert.equal(rows[5].props.disabled, true, 'In-progress cannot replace an explicit completed criterion');
-  assert.equal(rows[6].props.disabled, true, 'Acceptance cannot replace an explicit completed criterion');
+  // Tiles: active, overdue, soon, in progress, acceptance, objects with incidents, visible, without location, review.
+  rows[6].props.onClick!(); assert.deepEqual(navigated.at(-1), { ...route, tab: 'objects' });
+  rows[0].props.onClick!(); assert.deepEqual(navigated.at(-1), { ...route, tab: 'incidents', hasIncident: true });
+  rows[1].props.onClick!(); assert.deepEqual(navigated.at(-1), { ...route, tab: 'incidents', hasIncident: true });
+  assert.equal(rows[2].props.disabled, true, 'Soon cannot replace an existing overdue criterion');
+  assert.equal(rows[3].props.disabled, true, 'In-progress cannot replace an explicit completed criterion');
+  assert.equal(rows[4].props.disabled, true, 'Acceptance cannot replace an explicit completed criterion');
   rows[9].props.onClick!(); assert.deepEqual(navigated.at(-1), { ...route, tab: 'incidents', hasIncident: true });
   rows[10].props.onClick!(); assert.deepEqual(navigated.at(-1), { ...route, tab: 'incidents', hasIncident: true });
 });
@@ -104,7 +105,7 @@ test('actual city summary names incident statuses and priorities in Russian, not
 });
 test('actual city summary disables contradictory location drilldown', async () => {
   const tree = await exact('CitySummaryView', operationsSource, { React, ChevronRight: () => null, incidentStatusLabels, incidentPriorityLabels })({ snapshot: { summary: summaryFixture }, route: { tab: 'summary', geo: 'located' }, onFilter: () => assert.fail('Disabled contradictory criterion') });
-  assert.equal(buttons(tree)[1].props.disabled, true);
+  assert.equal(buttons(tree)[7].props.disabled, true, 'The «without location» tile');
 });
 test('actual city denial retry clears inaccessible selections while preserving registry filters and map layer', async () => {
   const route: CityRoute = { tab: 'incidents', objectId: 'hidden-object', incidentId: 'hidden-case', sourceRequestId: 'private-request', q: 'Насос', priority: 'high', incidentDue: 'overdue', mapLayer: 'incidents' };
