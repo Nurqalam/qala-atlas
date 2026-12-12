@@ -3,3 +3,4 @@
 .city-operations,.city-incident-detail{scroll-margin-top:66px}
 .city-incident-more{margin:14px 0}.city-incident-more>summary{cursor:pointer;color:#50646b;font-weight:600}.city-incident-more .city-actions{margin-top:10px}
 .city-filters-disclosure{margin:14px 0}.city-filters-disclosure>summary{cursor:pointer;font-weight:600;color:#203d56;padding:6px 0}.city-filters-disclosure[open]>summary{margin-bottom:8px}
+.city-incident-detail>details:not(.city-incident-more)>summary{cursor:pointer;display:flex;gap:7px;align-items:center}
