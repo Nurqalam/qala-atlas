@@ -16,6 +16,21 @@ function historyEntry(entry: AuditEntry): AuditEntry {
   return { ...event, ...(before && {previous:before}), ...(after && {current:after}) };
 }
 
+/** Byte limit of a workspace reply that follows a change. */
+export const WORKSPACE_REPLY_LIMIT = 16_000_000;
+
+/**
+ * Serializes the reply to a change. A reply that fits keeps the full audit
+ * snapshots, as before. A reply that would exceed the limit only because of the
+ * accumulated audit carries the same history a page load gets (event and
+ * record ID); the stored audit ledger is untouched.
+ */
+export function workspaceReplyJson<T extends WorkspaceResponse>(reply: T): string {
+  const full = JSON.stringify(reply);
+  if (new TextEncoder().encode(full).byteLength <= WORKSPACE_REPLY_LIMIT) return full;
+  return JSON.stringify({ ...reply, state: { ...reply.state, audit: reply.state.audit.map(historyEntry) } });
+}
+
 const wire = 'view-1';
 const fingerprints = new WeakMap<WorkspaceResponse, string>();
 type Clocks = Record<string, string>;

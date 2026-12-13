@@ -9,14 +9,15 @@ import { prepareDocumentRevision, buildDocumentRevision, buildFirstDocumentRevis
 import { validateWorkspaceStorage } from './workspace-storage-validation';
 import { verifiedPreviewKind } from './document-preview';
 import { validateDocumentDataClass } from './data-governance';
+import { workspaceReplyJson, WORKSPACE_REPLY_LIMIT } from './workspace-view';
 
 const MAX_BYTES=15*1024*1024;
 const mimeByExtension:Record<string,string>={pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',txt:'text/plain',csv:'text/csv',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'};
 const sha256=async(bytes:Uint8Array<ArrayBuffer>)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(v=>v.toString(16).padStart(2,'0')).join('');
 type Context=Awaited<ReturnType<typeof getContext>>;
 function responseJson(context:Context,state:WorkspaceState,documentId:string,replayed=false):string{
-  const json=JSON.stringify({...workspaceResponse(context,state),documentId,replayed});
-  if(new TextEncoder().encode(json).byteLength>16_000_000)throw new ApiError(422,'RESPONSE_LIMIT','Ответ пространства превышает 16 МБ. Файл не сохранён; уточните область доступа.');
+  const json=workspaceReplyJson({...workspaceResponse(context,state),documentId,replayed});
+  if(new TextEncoder().encode(json).byteLength>WORKSPACE_REPLY_LIMIT)throw new ApiError(422,'RESPONSE_LIMIT','Ответ пространства превышает 16 МБ. Файл не сохранён; уточните область доступа.');
   return json;
 }
 const response=(json:string)=>new Response(json,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});

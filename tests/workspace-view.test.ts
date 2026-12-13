@@ -4,7 +4,7 @@ import test from 'node:test';
 import ts from 'typescript';
 import type { WorkspaceResponse } from '../lib/contracts.ts';
 import { createSeedState } from '../lib/seed.ts';
-import { workspaceReadResponse, workspaceViewHeaders, readWorkspaceView } from '../lib/workspace-view.ts';
+import { workspaceReadResponse, workspaceViewHeaders, readWorkspaceView, workspaceReplyJson, WORKSPACE_REPLY_LIMIT } from '../lib/workspace-view.ts';
 
 const ws = 'ws_' + 'a'.repeat(32);
 const endpoint = 'https://test.invalid/api/workspace';
@@ -118,4 +118,21 @@ test('only one in-flight city fetch is consumed by the map and abandoned reads a
     assert.deepEqual(reads.slice(1).map(read=>read.url),['/data/aktau/city.json','/data/aktau/green-plaza-8.json','/data/aktau/places.json']);
   } finally { cleanups.forEach(stop=>stop()); release?.(); }
   assert.ok(reads.every(row=>row.signal.aborted));
+});
+
+test('a change reply keeps full audit snapshots while it fits and falls back to page-load history when it would not', () => {
+  const small = example();
+  assert.deepEqual(JSON.parse(workspaceReplyJson(small)), JSON.parse(JSON.stringify(small)));
+  const large = example();
+  const padding = 'я'.repeat(1_000_000);
+  large.state.audit = Array.from({ length: 9 }, (_, index) => ({ id: 'bulk' + index, entityId: 'H1', action: 'entity.update', description: 'bulk',
+    actor: 'A', at: '2026-12-11T01:02:03Z', previous: { id: 'H1', note: padding }, current: { id: 'H1', note: padding } }));
+  const json = workspaceReplyJson(large);
+  assert.ok(new TextEncoder().encode(json).byteLength < WORKSPACE_REPLY_LIMIT);
+  const reply = JSON.parse(json) as WorkspaceResponse;
+  assert.equal(reply.state.audit.length, 9);
+  assert.deepEqual(reply.state.audit[0].previous, { id: 'H1' });
+  assert.deepEqual(reply.state.audit[0].current, { id: 'H1' });
+  assert.equal(reply.state.revision, large.state.revision);
+  assert.equal(large.state.audit[0].current && (large.state.audit[0].current as { note: string }).note.length, 1_000_000, 'the stored audit is not changed');
 });
