@@ -1,4 +1,4 @@
-import { workspaceReadResponse } from '@/lib/workspace-view';
+import { workspaceReadResponse, workspaceReplyJson, WORKSPACE_REPLY_LIMIT } from '@/lib/workspace-view';
 import { assertExpectedWorkspaceRevision } from '@/lib/workspace-write-guard';
 import { env } from 'cloudflare:workers';
 import { applyMandateMutation } from '@/lib/mandates';
@@ -83,8 +83,8 @@ export async function POST(request:Request) {
     const mandateMembers=await loadMandateProjectionMemberships(database() as unknown as SqlDatabase,state,ctx);
     // Projection and serialization belong to accepting a command. In particular
     // relation edits must not commit and then fail while preparing their reply.
-    const json=JSON.stringify(workspaceResponse(ctx,state,mandateMembers));
-    if(new TextEncoder().encode(json).byteLength>16_000_000)throw new ApiError(422,'RESPONSE_LIMIT','Ответ пространства превышает 16 МБ. Изменения не сохранены; используйте предметный городской запрос или уточните область доступа.');
+    const json=workspaceReplyJson(workspaceResponse(ctx,state,mandateMembers));
+    if(new TextEncoder().encode(json).byteLength>WORKSPACE_REPLY_LIMIT)throw new ApiError(422,'RESPONSE_LIMIT','Ответ пространства превышает 16 МБ. Изменения не сохранены; используйте предметный городской запрос или уточните область доступа.');
     if(state!==previous)await saveWorkspace(ctx.ownerId,previous,state,ctx,targets);
     return new Response(json,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
   }catch(error){return apiFailure(error);}
