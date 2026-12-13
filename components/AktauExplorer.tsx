@@ -392,6 +392,7 @@ export default function AktauExplorer({ workspace, meta, workspaceId, initialNod
     { id: aktauDossierFeatures['renion-park-27'], title: 'ЖК Renion Park · дом 27', place: '19-й микрорайон' },
     { id: aktauDossierFeatures['renion-house-43'], title: 'ЖК Renion House · дом 43', place: '19-й микрорайон' },
   ].filter(house => byId.has(house.id));
+  const showPilotMenu = mapView && !engineeringMode && !!pilotHouses.length;
   function openHouse(featureId = FEATURED_HOUSE_ID) {
     if (!byId.has(featureId) && featureId !== FEATURED_HOUSE_ID) return;
     const synthetic=syntheticById.get(featureId);
@@ -618,13 +619,14 @@ export default function AktauExplorer({ workspace, meta, workspaceId, initialNod
             ? 'Дома, инфраструктура и документы 17-го микрорайона.' : 'Найдите адрес или выберите объект на карте.'}</p>
         </div>
         <div className="aktau-heading-actions">
-          {mapView && !engineeringMode && !!pilotHouses.length && <details className="aktau-pilot-menu" onKeyDown={closeDetailsOnEscape}>
-            <summary className="button secondary"><Building2 size={17} />Пилотные дома<ChevronDown size={15} /></summary>
+          {/* Pilot houses are the way into the demo, so they get the main button; «Учебный район» stays primary where there is no pilot menu. */}
+          {showPilotMenu && <details className="aktau-pilot-menu" onKeyDown={closeDetailsOnEscape}>
+            <summary className="button primary"><Building2 size={17} />Пилотные дома<ChevronDown size={15} /></summary>
             <div>{pilotHouses.map(house => <button type="button" key={house.id} onClick={event => { event.currentTarget.closest('details')?.removeAttribute('open'); openHouse(house.id); }}>
               <strong>{house.title}</strong><small>{house.place}</small>
             </button>)}</div>
           </details>}
-          {!!syntheticFeatures.length && <button type="button" className="button primary" onClick={showDistrict}><MapPin size={17} />Учебный район</button>}
+          {!!syntheticFeatures.length && <button type="button" className={showPilotMenu ? 'button secondary' : 'button primary'} onClick={showDistrict}><MapPin size={17} />Учебный район</button>}
           {!!syntheticFeatures.length && onOpenEngineeringReport && <button type="button" className="button secondary" onClick={() => onOpenEngineeringReport()}><FileText size={17} />Инженерный отчёт</button>}
           {toolbarAction}
           <button type="button" className="button secondary" onClick={() => setSourcesOpen(true)}><Info size={17} />О карте</button>
