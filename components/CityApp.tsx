@@ -657,7 +657,7 @@ export default function CityApp({signOutPath}:{signOutPath:string}){
 
  return <WorkspaceContextProvider key={workspaceContextKey({workspaceId:activeWorkspaceId,membershipId:meta.membershipId})+":"+workspaceRequest} selection={{workspaceId:activeWorkspaceId,membershipId:meta.membershipId}} onDenied={denyContext}><div className={"city-app workspace-shell "+(page==='aktau'?'public-atlas':'')}><aside id="workspace-sidebar" className={'sidebar workspace-sidebar ' + (mobileNav ? 'mobile-open' : '')}>
     <div className="workspace-brand">
-      <button type="button" className="brand" onClick={openCityOverview} aria-label="Карта Актау QALA Atlas">
+      <button type="button" className="brand" onClick={() => fromMenu(openCityOverview)} aria-label="Карта Актау QALA Atlas">
         <QalaBrand />
       </button>
       <button ref={mobileCloseButton} type="button" className="mobile-close icon-button" aria-label="Закрыть меню" onClick={closeMobileNavigation}><X size={20} /></button>
