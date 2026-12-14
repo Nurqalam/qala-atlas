@@ -189,4 +189,5 @@ test('menu sections start a fresh path: no «Назад» until the user goes de
   assert.equal(fallbackWorkspaceHash({page:'works',scope:workspace,aktau:parseAktauRoute(map)!,dialog:'work'})?.label,'Работы');
   assert.match(city,/fromMenu\(\(\) => navigatePage\(next\)\)/u);
   assert.match(expression(city,node=>ts.isCallExpression(node)&&node.expression.getText()==='publicNav.map'),/onClick=\{\(\) => fromMenu\(/u);
+  assert.match(city,/className="brand" onClick=\{\(\) => fromMenu\(openCityOverview\)\}/u,'The QALA Atlas logo starts a new path, like the menu: no «Назад» on the city map.');
 });
